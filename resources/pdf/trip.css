@@ -1,0 +1,37 @@
+body { font-family: inter; font-size: 10pt; line-height: 1.55; color: #000000; }
+h1 { font-size: 24pt; line-height: 1.15; font-weight: bold; color: #050505; margin: 0 0 8pt 0; }
+h2 { font-size: 14pt; font-weight: bold; color: #050505; margin: 0 0 8pt 0; padding: 0 0 5pt 0; border-bottom: 2pt solid #EFBF04; }
+h3 { font-size: 11pt; font-weight: bold; color: #050505; margin: 10pt 0 4pt 0; }
+h4 { font-size: 10pt; font-weight: bold; color: #050505; margin: 8pt 0 3pt 0; }
+p { margin: 0 0 7pt 0; }
+ul, ol { margin: 0 0 7pt 0; padding-left: 14pt; }
+li { margin: 0 0 3pt 0; }
+a { color: #050505; text-decoration: underline; }
+table { border-collapse: collapse; }
+.lead { font-size: 12pt; line-height: 1.5; color: #000000; margin: 0 0 14pt 0; }
+.sec { margin: 0 0 18pt 0; }
+.fl { font-size: 8pt; font-weight: bold; color: #55554f; padding: 6pt 6pt; border-bottom: 0.6pt solid #e4e4e0; vertical-align: top; }
+.fv { font-size: 10pt; color: #050505; padding: 6pt 6pt; border-bottom: 0.6pt solid #e4e4e0; vertical-align: top; }
+.facts-box { background-color: #f7f5ef; padding: 4pt 6pt; }
+h3.day-t { font-size: 11.5pt; margin: 12pt 0 4pt 0; }
+.spec { background-color: #f5f3ec; padding: 7pt 10pt; font-size: 10pt; font-weight: normal; color: #000000; line-height: 1.7; }
+.faq-q { font-size: 10.5pt; font-weight: bold; color: #050505; margin: 8pt 0 2pt 0; }
+.col-t { font-size: 11pt; font-weight: bold; color: #050505; margin: 0 0 6pt 0; }
+.tick { color: #1a7f55; }
+.price-box { background-color: #050505; color: #ffffff; padding: 14pt 16pt; }
+.price-cell { background-color: #050505; padding: 14pt 16pt; }
+.pb-from { font-size: 8.5pt; font-weight: bold; color: #EFBF04; }
+.pb-amt { font-size: 22pt; font-weight: bold; color: #ffffff; }
+.pb-per { font-size: 9pt; color: #d8d8d2; }
+.pb-old { font-size: 9pt; color: #d8d8d2; }
+.tiers-td { padding: 6pt 8pt; border-bottom: 0.6pt solid #e4e4e0; font-size: 10pt; }
+.tiers-th { padding: 6pt 8pt; text-align: left; font-size: 8.5pt; letter-spacing: 0.05em; text-transform: uppercase; color: #55554f; border-bottom: 1.2pt solid #050505; }
+.note { font-size: 8.5pt; color: #4a4a44; margin-top: 8pt; }
+.price-th { background-color: #fbf3cc; padding: 7pt 8pt; font-size: 8.5pt; font-weight: bold; color: #050505; border-bottom: 1.2pt solid #EFBF04; }
+.book { margin: 10pt 0 0 0; font-size: 10.5pt; color: #050505; }
+.book a { font-weight: bold; }
+/* the notes of the itinerary (helicopter option, flight information, warnings...): a coloured box with a bar on the left */
+.tp-nb { background-color: #e8f0fe; border-left: 3pt solid #2563eb; padding: 7pt 10pt 3pt 10pt; margin: 6pt 0 10pt 0; }
+.tp-nb.tp-warn { background-color: #fff3dc; border-left-color: #d97706; }
+.tp-nb b { display: block; font-size: 10.5pt; color: #050505; margin: 0 0 3pt 0; }
+.tp-nb .tp-nc p, .tp-nb .tp-nc li { font-size: 9.5pt; }

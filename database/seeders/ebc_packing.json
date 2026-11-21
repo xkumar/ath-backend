@@ -1,0 +1,341 @@
+{
+ "intro": "<p>Here is a list of what you might want to pack for the Everest Base Camp hike. Please take this as a starting point. You&rsquo;ll need layers of warmer clothing during the winter.</p><p>We provide a 75 litre duffel bag for you to use for the trek. It will be given to you during your pre-trip meeting in Kathmandu. The duffel bag is yours to keep. You can also rent a sleeping bag and a down jacket from us for an additional USD 35 each, once you are in Kathmandu.</p>",
+ "groups": [
+  {
+   "category": "General",
+   "items": [
+    {
+     "text": "Four-season sleeping bag (zero degree)",
+     "description": "<p>Keeps you warm in unheated teahouse rooms. Rental available for USD 35.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Sleeping bag liner",
+     "description": "<p>Adds warmth and keeps your bag clean between nights.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Puffy down jacket",
+     "description": "<p>Your main warm layer for cold mornings, evenings and altitudes above 4,000 m. Rental available for USD 35.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Daypack with rain cover (35-45 litres)",
+     "description": "<p>Carries what you need each day: water, camera, snacks, sunscreen and documents.</p>",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "category": "Upper Body",
+   "items": [
+    {
+     "text": "Sun hat or cap",
+     "description": "<p>Shields you from the strong sun at altitude. We give you a free Ace the Himalaya baseball cap.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Knitted hat or beanie",
+     "description": "<p>For cold mornings, evenings and the colder months.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Scarf, neck gaiter or buff",
+     "description": "<p>Highly recommended. Protects your face and throat from dust, wind and cold.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Headlamp",
+     "description": "<p>For early starts, power cuts and nights in the lodge.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Sunglasses",
+     "description": "<p>Sun and snow glare are strong up high, so pick a good pair.</p>",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "category": "Torso",
+   "items": [
+    {
+     "text": "Technical fabric base layer",
+     "description": "<p>Wicks sweat away from your skin. Light for warmer months, heavy for colder months.</p>",
+     "quantity": "2"
+    },
+    {
+     "text": "Technical shirts, short and long sleeve",
+     "description": "<p>Quick-drying tops you can mix and re-wear along the trail.</p>",
+     "quantity": "2 + 2"
+    },
+    {
+     "text": "Waterproof, windproof shell",
+     "description": "<p>Blocks rain and wind over your other layers.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Fleece jacket or pullover",
+     "description": "<p>A warm mid-layer for cool days and evenings.</p>",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "category": "Lower Body",
+   "items": [
+    {
+     "text": "Technical fabric base layer",
+     "description": "<p>Worn under your trekking pants on cold days. Light or heavy to suit the season.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Hiking pants",
+     "description": "<p>Comfortable, quick-drying trousers for the trail.</p>",
+     "quantity": "2"
+    },
+    {
+     "text": "Comfortable pants for the teahouses",
+     "description": "<p>Something dry and relaxed to change into at the end of the day.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Waterproof, windproof shell",
+     "description": "<p>Outer trousers for rain, snow and wind.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Hiking shorts",
+     "description": "<p>Handy at the lower, warmer altitudes.</p>",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "category": "Hands",
+   "items": [
+    {
+     "text": "Liner gloves, wool or technical fabric",
+     "description": "<p>Thin gloves that keep your fingers free for the camera and phone.</p>",
+     "quantity": "1 pair"
+    },
+    {
+     "text": "Hard-shell outer gloves",
+     "description": "<p>Windproof and insulated for colder months and high altitudes.</p>",
+     "quantity": "1 pair"
+    }
+   ]
+  },
+  {
+   "category": "Feet",
+   "items": [
+    {
+     "text": "Warm socks, wool or technical fabric",
+     "description": "<p>Thicker pairs for cold nights and the higher stages.</p>",
+     "quantity": "3 pairs"
+    },
+    {
+     "text": "Hiking socks",
+     "description": "<p>Cushioned and breathable for daily walking.</p>",
+     "quantity": "4 pairs"
+    },
+    {
+     "text": "Liner socks (optional, such as silk)",
+     "description": "<p>A thin inner layer that helps prevent blisters.</p>",
+     "quantity": "2 pairs"
+    },
+    {
+     "text": "Trekking or hiking boots",
+     "description": "<p>Well worn-in, with good ankle support. Waterproof is recommended.</p>",
+     "quantity": "1 pair"
+    },
+    {
+     "text": "Ice cleats or micro spikes",
+     "description": "<p>Recommended from November to March to stop you slipping on icy or wet surfaces.</p>",
+     "quantity": "1 pair"
+    },
+    {
+     "text": "Casual shoes",
+     "description": "<p>Light shoes or sandals for the teahouses and Kathmandu.</p>",
+     "quantity": "1 pair"
+    },
+    {
+     "text": "Gaiters",
+     "description": "<p>Keep dust, mud or snow out of your boots. Lightweight for dust, heavy for snow in colder months.</p>",
+     "quantity": "1 pair"
+    }
+   ]
+  },
+  {
+   "category": "Undergarments",
+   "items": [
+    {
+     "text": "Quick-drying underwear",
+     "description": "<p>Technical fabric is best, and you can wash and dry it along the way.</p>",
+     "quantity": "4"
+    },
+    {
+     "text": "Sports bras (women)",
+     "description": "<p>Supportive and breathable for long days of walking.</p>",
+     "quantity": "3"
+    },
+    {
+     "text": "Pajamas or sleeping clothes",
+     "description": "<p>Dry clothes kept just for sleeping help you stay warm at night.</p>",
+     "quantity": "1 set"
+    }
+   ]
+  },
+  {
+   "category": "First aid kits and medications",
+   "items": [
+    {
+     "text": "Sunscreen",
+     "description": "<p>UV is strong at altitude and reflects off the snow.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Lip balm",
+     "description": "<p>Protects against dry, cracked lips in the thin, cold air.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Ointment",
+     "description": "<p>For small cuts, blisters and sore skin.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Cough syrup",
+     "description": "<p>Recommended for the dry “Khumbu cough” that many trekkers get at altitude.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Mosquito repellent cream",
+     "description": "<p>Useful in Kathmandu and Phakding at the lower altitudes.</p>",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "category": "Other Essentials",
+   "items": [
+    {
+     "text": "Passport",
+     "description": "<p>Needed for your permits and the pre-trip meeting. Keep it in a waterproof bag.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Extra passport-sized photos",
+     "description": "<p>Spare copies for permits and paperwork.</p>",
+     "quantity": "4"
+    },
+    {
+     "text": "Reusable water bottle",
+     "description": "<p>Refill from our filtered water instead of buying plastic bottles.</p>",
+     "quantity": "2"
+    },
+    {
+     "text": "Toiletry kit",
+     "description": "<p>Keep it small and light.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Water purification tablets or UV purifier",
+     "description": "<p>Only if you plan to treat water yourself. We provide a water filter where running water is available.</p>",
+     "quantity": "1 pack"
+    },
+    {
+     "text": "Hydration bladder",
+     "description": "<p>A handy way to sip water as you walk.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Towel",
+     "description": "<p>A quick-drying travel towel is enough.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Pillowcase",
+     "description": "<p>Teahouse pillows vary, so a clean cover helps.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Toilet paper",
+     "description": "<p>You can buy it at the guesthouses, but it gets expensive, so bring some.</p>",
+     "quantity": "2 rolls"
+    },
+    {
+     "text": "High protein snacks",
+     "description": "<p>Protein bars or nuts give quick energy between meals.</p>",
+     "quantity": "6 bars"
+    },
+    {
+     "text": "Waterproof or dry bags",
+     "description": "<p>Keep important documents, money and electronics dry.</p>",
+     "quantity": "3"
+    },
+    {
+     "text": "Airline tickets",
+     "description": "<p>Please leave a copy at our Kathmandu office. It helps if your flight date changes.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Earplugs",
+     "description": "<p>Lodges can be noisy at night.</p>",
+     "quantity": "1 pair"
+    },
+    {
+     "text": "Trekking poles",
+     "description": "<p>Take the strain off your knees on long descents.</p>",
+     "quantity": "1 pair"
+    }
+   ]
+  },
+  {
+   "category": "Optional",
+   "items": [
+    {
+     "text": "Power bank or extra batteries",
+     "description": "<p>Charging costs extra on the trail, and power can be limited.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Camera and mobile phone",
+     "description": "<p>For the views, and for keeping in touch.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Cards or a book",
+     "description": "<p>Something for evenings and rest days.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Binoculars",
+     "description": "<p>For distant peaks and wildlife.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Pee bottle or pee funnel for women",
+     "description": "<p>Handy on cold nights.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Whistle",
+     "description": "<p>Small and light, and useful in an emergency.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Thermos for hot water",
+     "description": "<p>Keeps a hot drink warm on cold days.</p>",
+     "quantity": "1"
+    },
+    {
+     "text": "Comb",
+     "description": "<p>A small personal extra.</p>",
+     "quantity": "1"
+    }
+   ]
+  }
+ ],
+ "note": "<ul><li>We give you a free duffel bag and baseball cap during your pre-trip meeting in Kathmandu. The duffel bag will be used to pack your trekking supplies.</li><li>For every two participants, we assign one porter. The duffel bag, which should weigh around 10 kg/22 lbs, will be carried by the porter throughout the walk.</li><li>To carry your daily necessities like cash, crucial papers, a water bottle or bladder, a camera, toiletries, sunscreen, a notebook, clothing, etc., you must have your own daypack (with a waterproof cover).</li><li>You can store your luggage (non-trekking items) at the hotel in Kathmandu.</li><li>Total luggage allotment allowance for the Kathmandu-Lukla flight is 15 kg/33 lbs including both duffel (10 kg/22 lbs) and backpack (5 kg/11 lbs).</li><li>Down jacket with a hood is a must for altitudes above 4,000 m to keep warm. You can rent a down jacket for USD 35. Please note that in case of loss or damage, you need to reimburse the cost of USD 200 per item.</li><li>You can rent a 4-season sleeping bag for USD 35. Please note that in case of loss or damage, you need to reimburse the cost of USD 200 per item.</li></ul><p><strong>Note:</strong> Some clothing, especially form-fitting, figure-hugging items made of elastic material (like yoga pants), may offend locals. Therefore, if you choose to wear these clothes for comfort, please make sure to wear something over them.</p>"
+}

@@ -1,0 +1,375 @@
+{
+ "everest-region-treks": {
+  "lead": "Base camp, the Gokyo lakes and the high passes around Sagarmatha, with Sherpa villages and monasteries on the way.",
+  "body": "<p>The Everest region, also called Khumbu, lies in Sagarmatha National Park. Trails climb from the Dudh Kosi river through Sherpa villages such as Namche Bazaar and Tengboche to base camp, the Gokyo lakes and passes above 5,000 m.</p><p>Most treks use teahouses and start with a flight to Lukla. Our itineraries include acclimatisation days and guides who know the region well.</p>",
+  "trips_heading": "All Everest region treks",
+  "content": [
+   {
+    "title": "Main routes",
+    "text": "Everest Base Camp and Kala Patthar, the Gokyo Lakes, the Three Passes loop and combinations with a climb such as Island Peak."
+   },
+   {
+    "title": "Getting there",
+    "text": "Most trips fly from Kathmandu to Lukla. Because the flight depends on weather, we allow spare days, and some routes use a helicopter or a road start instead."
+   },
+   {
+    "title": "Best seasons",
+    "text": "March to May and late September to November are the most reliable months. Winter is cold and the summer monsoon brings clouds and rain."
+   },
+   {
+    "title": "Altitude",
+    "text": "Base camp is at about 5,360 m. Itineraries add a rest day at Namche Bazaar and another at Dingboche so your body can adjust."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How hard is the Everest Base Camp trek?",
+    "answer": "It is a demanding trek because of the altitude, with six to eight hours of walking on several days. Good fitness and a gradual pace make it achievable for most people."
+   },
+   {
+    "question": "When is the best time to trek in the Everest region?",
+    "answer": "Spring and autumn."
+   },
+   {
+    "question": "Do I need a permit?",
+    "answer": "Yes, a Sagarmatha National Park permit and a local permit, both arranged by us."
+   },
+   {
+    "question": "What if the Lukla flight is delayed?",
+    "answer": "We keep spare days in the plan and can use a helicopter if needed."
+   }
+  ],
+  "seo": {
+   "title": "Everest Region Treks",
+   "description": "Everest region treks: Everest Base Camp, Gokyo Lakes, the Three Passes and more, with local guides."
+  }
+ },
+ "annapurna-region-treks": {
+  "lead": "The circuit, the sanctuary and Poon Hill, with teahouses and mountain views all the way.",
+  "body": "<p>The Annapurna region in central Nepal has some of the most varied treks anywhere, from short walks to sunrise viewpoints to the long circuit over the Thorong La pass.</p><p>Roads and teahouses reach much of the area, so trips can be tailored from five days to three weeks.</p>",
+  "trips_heading": "All Annapurna region treks",
+  "content": [
+   {
+    "title": "Main routes",
+    "text": "Ghorepani Poon Hill, Mardi Himal, Annapurna Base Camp, the Annapurna Circuit and combinations with Tilicho Lake or Nar Phu."
+   },
+   {
+    "title": "Variety",
+    "text": "Rice terraces, forests of rhododendron, high alpine valleys and the dry landscape of the Kali Gandaki valley."
+   },
+   {
+    "title": "Best seasons",
+    "text": "March to May and October to November. The northern side beyond the passes is also good in the monsoon."
+   },
+   {
+    "title": "Permits",
+    "text": "An Annapurna Conservation Area permit is needed, which we arrange."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Which Annapurna trek is best for a first trek?",
+    "answer": "Ghorepani Poon Hill is short and rewarding, and Mardi Himal is a good next step."
+   },
+   {
+    "question": "How high is Thorong La?",
+    "answer": "About 5,416 m, the high point of the Annapurna Circuit."
+   },
+   {
+    "question": "Is Annapurna Base Camp hard?",
+    "answer": "It is a moderate to hard trek of about ten days with a steady climb to 4,130 m."
+   }
+  ],
+  "seo": {
+   "title": "Annapurna Region Treks",
+   "description": "Annapurna region treks: Poon Hill, Mardi Himal, Annapurna Base Camp and the Annapurna Circuit."
+  }
+ },
+ "langtang-region-treks": {
+  "lead": "A quick escape north of Kathmandu through valley villages, with views of the Langtang range.",
+  "body": "<p>Langtang is the closest high mountain region to Kathmandu, reached by road in a day. Treks follow a river valley through forest and villages to Kyanjin Gompa, with side trips to ridges and lakes.</p><p>It is a good choice for people who have a week or ten days and want a shorter trek than Everest or Annapurna.</p>",
+  "trips_heading": "All Langtang region treks",
+  "content": [
+   {
+    "title": "Main routes",
+    "text": "The Langtang Valley, the Gosainkunda lakes and the Helambu circuit."
+   },
+   {
+    "title": "Culture",
+    "text": "The valley is home to Tamang and Tibetan-influenced communities, many of whom were affected by the 2015 earthquake and have since rebuilt."
+   },
+   {
+    "title": "Best seasons",
+    "text": "March to May and October to November."
+   },
+   {
+    "title": "Altitude",
+    "text": "Kyanjin Gompa is at about 3,800 m, so the trek is less high than the big circuits, but acclimatisation still matters."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How long is the Langtang Valley trek?",
+    "answer": "About ten days including the drive from Kathmandu."
+   },
+   {
+    "question": "Is Langtang suitable for beginners?",
+    "answer": "Yes, with good fitness. It is a moderate trek with gradual ascents."
+   },
+   {
+    "question": "Do I need a permit?",
+    "answer": "A Langtang National Park permit and a local permit, which we arrange."
+   }
+  ],
+  "seo": {
+   "title": "Langtang Region Treks",
+   "description": "Langtang region treks near Kathmandu: Langtang Valley, Gosainkunda and Helambu."
+  }
+ },
+ "manaslu-region-treks": {
+  "lead": "A restricted-area circuit round the eighth highest mountain, with Tsum Valley.",
+  "body": "<p>The Manaslu region is quieter than Everest or Annapurna. The circuit follows the Budhi Gandaki river through Gurung and Tibetan-influenced villages, and crosses the Larkya La pass at about 5,160 m.</p><p>The area is restricted, so trekkers need a special permit and must go with a licensed guide.</p>",
+  "trips_heading": "All Manaslu region treks",
+  "content": [
+   {
+    "title": "Main routes",
+    "text": "The Manaslu Circuit and the side valley of Tsum, a sacred valley with monasteries and traditional villages."
+   },
+   {
+    "title": "Permits",
+    "text": "A restricted area permit, a conservation area permit and, on the usual route, an Annapurna permit. We arrange all of them."
+   },
+   {
+    "title": "Teahouses",
+    "text": "Simple lodges in most villages. Rooms and food become more basic at the highest points."
+   },
+   {
+    "title": "Best seasons",
+    "text": "October to November are the most popular, with March to May a good second choice."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How hard is the Manaslu Circuit?",
+    "answer": "It is a strenuous trek with long days and a high pass."
+   },
+   {
+    "question": "Do I need a guide?",
+    "answer": "Yes, a licensed guide is required in restricted areas, and is included in our trips."
+   },
+   {
+    "question": "How many days does it take?",
+    "answer": "Typically 14 to 18 days."
+   }
+  ],
+  "seo": {
+   "title": "Manaslu Region Treks",
+   "description": "Manaslu region treks: the Manaslu Circuit and Tsum Valley with permits and licensed guides."
+  }
+ },
+ "mustang-region-treks": {
+  "lead": "The old walled kingdom in the rain shadow of the Himalaya.",
+  "body": "<p>Upper Mustang is a high, dry region of red cliffs and Tibetan culture along the Kali Gandaki river. The walled capital Lo Manthang and its monasteries are the main goal.</p><p>Because it lies north of the Himalaya, it is dry even in the monsoon. It is a restricted area and requires a special permit.</p>",
+  "trips_heading": "All Mustang region treks",
+  "content": [
+   {
+    "title": "What you see",
+    "text": "Cliffs, caves, monasteries and the walled city of Lo Manthang, with views of Dhaulagiri and the Annapurnas."
+   },
+   {
+    "title": "Permits",
+    "text": "A restricted area permit and a licensed guide are needed."
+   },
+   {
+    "title": "Ways to travel",
+    "text": "Trek, drive, or ride a bike, depending on the time you have."
+   },
+   {
+    "title": "Best seasons",
+    "text": "March to November, including the monsoon months."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Is Upper Mustang a hard trek?",
+    "answer": "It is moderate, with long days and strong winds in the afternoon."
+   },
+   {
+    "question": "Can I go in the monsoon?",
+    "answer": "Yes. It is dry in the rain shadow."
+   },
+   {
+    "question": "How many days does it take?",
+    "answer": "About 12 to 16 days depending on the route."
+   }
+  ],
+  "seo": {
+   "title": "Mustang Region Treks",
+   "description": "Mustang region treks: Upper Mustang and Lo Manthang with permits and guides."
+  }
+ },
+ "dhaulagiri-region-treks": {
+  "lead": "A rugged circuit round the seventh highest mountain.",
+  "body": "<p>Dhaulagiri (8,167 m) is a hard and remote area. The circuit crosses glaciers and passes such as the French Pass and the Dhampus Pass, and is run as a camping trek.</p><p>It is for experienced trekkers with good fitness and a taste for remote country.</p>",
+  "trips_heading": "All Dhaulagiri region treks",
+  "content": [
+   {
+    "title": "Main route",
+    "text": "The Dhaulagiri Circuit, about three weeks, with camps on moraine and snow."
+   },
+   {
+    "title": "Camping",
+    "text": "Our team carries tents, food and fuel, and provides a cook and porters."
+   },
+   {
+    "title": "Best seasons",
+    "text": "April to May and October to November."
+   },
+   {
+    "title": "Experience",
+    "text": "Previous high-altitude trekking is strongly recommended."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How difficult is the Dhaulagiri Circuit?",
+    "answer": "It is one of Nepal's hardest treks, with high passes and snow."
+   },
+   {
+    "question": "Do I need crampons?",
+    "answer": "Possibly. We advise on the equipment for your dates."
+   },
+   {
+    "question": "How many days does it take?",
+    "answer": "About 20 days."
+   }
+  ],
+  "seo": {
+   "title": "Dhaulagiri Region Treks",
+   "description": "Dhaulagiri region treks: the Dhaulagiri Circuit for experienced trekkers."
+  }
+ },
+ "dolpo-region-treks": {
+  "lead": "Remote Tibetan-style valleys in the far west.",
+  "body": "<p>Dolpo is one of Nepal's most remote regions, with high passes, deep valleys and Bon and Buddhist monasteries. Shey Phoksundo, a deep blue lake, is the best-known sight.</p><p>Upper Dolpo is a restricted area, so trips need a special permit and run as camping treks.</p>",
+  "trips_heading": "All Dolpo region treks",
+  "content": [
+   {
+    "title": "What you see",
+    "text": "Shey Phoksundo Lake, Tibetan-style villages, monasteries and passes above 5,000 m."
+   },
+   {
+    "title": "Permits",
+    "text": "A restricted area permit and a guide are required."
+   },
+   {
+    "title": "Camping",
+    "text": "There are few lodges, so trips are camping treks with a support team."
+   },
+   {
+    "title": "Best seasons",
+    "text": "May to October, as Dolpo lies in the rain shadow."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How hard is Upper Dolpo?",
+    "answer": "It is strenuous and remote, with high passes and long days."
+   },
+   {
+    "question": "How many days does it take?",
+    "answer": "About 25 days, longer than most Nepal treks."
+   },
+   {
+    "question": "Can I go in the monsoon?",
+    "answer": "Yes, it is mostly dry."
+   }
+  ],
+  "seo": {
+   "title": "Dolpo Region Treks",
+   "description": "Dolpo region treks: Upper Dolpo and Shey Phoksundo Lake with permits and camping support."
+  }
+ },
+ "kanchenjunga-region-treks": {
+  "lead": "The far east, below the third highest mountain.",
+  "body": "<p>Kanchenjunga (8,586 m) lies on the border with India and Sikkim. Treks to its base camps pass through rhododendron forest and villages of Rai and Limbu people, and are among the quietest in Nepal.</p><p>It is a restricted area and the trek is long, with few lodges, so it needs time and fitness.</p>",
+  "trips_heading": "All Kanchenjunga region treks",
+  "content": [
+   {
+    "title": "Main routes",
+    "text": "North and south base camp treks, each about three weeks."
+   },
+   {
+    "title": "Permits",
+    "text": "A restricted area permit and a conservation area permit, with a licensed guide."
+   },
+   {
+    "title": "Remoteness",
+    "text": "Facilities are simple and distances are long. We bring most of the supplies we need."
+   },
+   {
+    "title": "Best seasons",
+    "text": "April to May and October to November."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Is the Kanchenjunga trek hard?",
+    "answer": "It is long and remote, with several high passes."
+   },
+   {
+    "question": "How many days does it take?",
+    "answer": "About 22 days."
+   },
+   {
+    "question": "Are there lodges?",
+    "answer": "A few simple ones, so camping is often used."
+   }
+  ],
+  "seo": {
+   "title": "Kanchenjunga Region Treks",
+   "description": "Kanchenjunga region treks: base camp trek below the third highest mountain."
+  }
+ },
+ "kathmandu-valley-treks": {
+  "lead": "Short hill walks that start at the edge of the city.",
+  "body": "<p>The hills around the Kathmandu Valley have short walks that take a day to a few days, through forest and villages with views of the Himalaya. Shivapuri Nagarjun National Park and Chisapani are the best known.</p><p>They are a good way to stretch your legs before a longer trek, or as a trek for people with little time.</p>",
+  "trips_heading": "All Kathmandu Valley treks",
+  "content": [
+   {
+    "title": "Main routes",
+    "text": "Shivapuri to Chisapani and Nagarkot, with walks to hilltop temples."
+   },
+   {
+    "title": "Time needed",
+    "text": "From one day to four days, with transfers from your hotel."
+   },
+   {
+    "title": "Best seasons",
+    "text": "October to April for clear views."
+   },
+   {
+    "title": "Easy to extend",
+    "text": "Combine a short walk with sightseeing in Kathmandu."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How hard is the Shivapuri-Chisapani trek?",
+    "answer": "It is easy to moderate, with a steady climb."
+   },
+   {
+    "question": "Are these treks good for beginners?",
+    "answer": "Yes."
+   },
+   {
+    "question": "Do I need a permit?",
+    "answer": "A Shivapuri park fee, which we arrange."
+   }
+  ],
+  "seo": {
+   "title": "Kathmandu Valley Treks",
+   "description": "Short treks near Kathmandu: Shivapuri, Chisapani and Nagarkot walks."
+  }
+ }
+}

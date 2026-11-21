@@ -1,0 +1,1159 @@
+{
+  "source_url": "https://www.acethehimalaya.com/trip/yala-peak-climbing/",
+  "title": "Yala Peak Climbing",
+  "slug": "yala-peak-climbing",
+  "seo": {
+    "title": "Yala Peak Climbing | Ace the Himalaya",
+    "description": "Explore Yala Peak Climbing: Novice-friendly ascent, expert guidance, and awe-inspiring Himalayan vistas. Your gateway to mountaineering"
+  },
+  "lead": "This Yala Peak Climbing offers you a spectacular view of Langtang, Lirung, Langsisha Ri, Gangchepo, Dorche Pakpa and many more mountain ranges from Nepal and Tibet.",
+  "facts": {
+    "Country": {
+      "value": "Nepal",
+      "tip": null
+    },
+    "Duration": {
+      "value": "13 Days",
+      "tip": null
+    },
+    "Difficulty": {
+      "value": "Beginner",
+      "tip": "No prior climbing experience is required. Climbers should be in good physical & mental condition and it is highly recommended that they have high-altitude trekking experience up to the base camp level of any famous peak is the best recommendation."
+    },
+    "Activity": {
+      "value": "Trekking/Climbing & Camping",
+      "tip": "High Altitude Trekking/ Climbing / Camping"
+    },
+    "Max. altitude": {
+      "value": "5,500 m/18,044 ft",
+      "tip": null
+    },
+    "Best season": {
+      "value": "Mar-May, Sep-Nov",
+      "tip": null
+    },
+    "Accomodation": {
+      "value": "Hotel, Tea House & Tented camp",
+      "tip": "3-star hotel in Kathmandu for 2 nights & 9 nights guesthouse and 1 night in a tented camp in the mountains"
+    },
+    "Meals": {
+      "value": "Included",
+      "tip": "Breakfast at the hotel in Kathmandu. Breakfast, Lunch, Dinner during trek days"
+    },
+    "Start/End Point": {
+      "value": "Kathmandu",
+      "tip": null
+    }
+  },
+  "price_tiers": [],
+  "price": 2210,
+  "wetravel_uuid": null,
+  "highlights": [
+    "Visiting Langtang village & Kyangjin Gompa",
+    "Panoramic view of mountain from top of the Tserko Ri",
+    "Hiking up to Tserko Ri",
+    "Summit of Yala Peak",
+    "Yak Cheese factory"
+  ],
+  "overview_html": "<p>Embark on the ultimate Himalayan adventure with Yala Peak Climbing! Nestled within Nepal’s captivating <a href=\"/region/langtang-region/\">Langtang region</a>, this 13-day expedition is a harmonious blend of adrenaline-pumping ascent and mesmerizing natural beauty. The journey begins in Kathmandu, from where you’ll traverse through a captivating trail that leads to the Yala Peak Base Camp.</p>\n<p>However, Yala Peak Climbing isn’t just about conquering heights; it’s an immersive cultural experience. As you trek through picturesque landscapes, you’ll have the opportunity to engage with local Tamang communities. Witness their age-old traditions, gain insight into their way of life, and create cherished memories that extend beyond the climb itself.</p>\n<p>At an elevation of 5,500 meters (18,045 feet), Yala Peak’s summit unveils an awe-inspiring panorama. <a href=\"/meanings-names-himalayan-mountains/\">Shishapangma</a>, Dorje Lakpa, Ganchenpo, Naya Kang, Tserko Ri, and <a href=\"https://nepalhimalpeakprofile.org/langtang-lirung\">Langtang Lirung</a> majestically grace the horizon.</p>\n<p>The feeling of accomplishment as you stand atop this majestic peak, surrounded by the Himalayan giants, is an indescribable moment that will forever stay etched in your memory.</p>\n<p>One of the remarkable aspects of Yala Peak Climbing is its accessibility to climbers of varying skill levels. Whether you’re a seasoned mountaineer or a novice seeking a thrilling introduction to the world of climbing, Yala Peak offers a manageable yet exhilarating challenge.</p>\n<p>Our experienced guides are dedicated to ensuring your safety and success, providing essential training in ice-climbing techniques and guiding you through the ascent.</p>\n<p>This 13-day journey isn’t just an ascent; it’s an adventure that encapsulates the spirit of the Himalayas. It’s a chance to connect with nature, immerse yourself in local traditions, and push your boundaries. The fusion of challenging climbs, cultural exploration, and awe-inspiring views makes Yala Peak Climbing an experience of a lifetime.</p>\n<p>Are you ready to take on the Himalayan heights and make your mark on Yala Peak? Whether you seek a transformative adventure or an adrenaline-packed challenge, Yala Peak Climbing has it all. Book your expedition now and embark on an unforgettable journey that will leave you with memories to cherish for years to come.</p>",
+  "itinerary": [
+    {
+      "day_no": 1,
+      "title": "Arrive in Kathmandu",
+      "summary": "Arrival in Kathmandu airport (1,400 m/4,593 ft). Overnight at hotel.",
+      "body": "<p>Our airport representative will be receiving you at Tribhuvan International airport, Kathmandu and s/he will be displaying an Ace the Himalaya signboard outside the airport terminal. You will be then transferred to your respective hotel in our private tourist vehicle.</p>",
+      "photos": []
+    },
+    {
+      "day_no": 2,
+      "title": "Drive to Syabru Besi by Local Bus",
+      "summary": "Drive to Syabru Besi (1,462 m/4,796 ft) by Local Bus – 7 to 8 hours. Overnight at guesthouse.",
+      "body": "<p>Drive from Kathmandu to Syabru Besi takes about eight to nine hours by bus. You head north out of Kathmandu driving through scenic foothills and ridgeline vistas to Syabru Besi passing through Dhunche.</p>\n<p>While passing along the road at the bank of Trishuli river you catch a glimpse of Ganesh Himal, terraces and green hills. As you pass through Dhunche you feel as if you are heading towards deep land. At the same time, you notice that the road is still under construction.</p>",
+      "photos": [
+        {
+          "path": "imports/yala-peak-climbing/IMG_0135_1.jpg",
+          "alt": "Road to Syabrubesi"
+        },
+        {
+          "path": "imports/yala-peak-climbing/IMG_0139_1.jpg",
+          "alt": "Syabru Besi Bazaar"
+        }
+      ]
+    },
+    {
+      "day_no": 3,
+      "title": "Trek to Lama Hotel",
+      "summary": "Trek to Lama Hotel (2,500 m/8,202 ft) – 5 to 6 hours. Overnight at guesthouse.",
+      "body": "<p>Today, the first part of the trail crosses through Bhote Koshi and follows the Langtang Khola. This trail gradually climbs to Bamboo passing through the landslide area.</p>\n<p>Afterward, your trek ascends gently to Rimche (2,400 m/7,874 ft) through Bamboo (1,960 m/6,430 ft) which lies at the bank of Langtang Khola. You can have lunch at this place if you like. Your trail is leveled to the Lama Hotel. En route, you could see red pandas, monkeys, and bears if you’re lucky.</p>",
+      "photos": [
+        {
+          "path": "imports/yala-peak-climbing/IMG_0202_1.jpg",
+          "alt": ""
+        },
+        {
+          "path": "imports/yala-peak-climbing/IMG_0179_1.jpg",
+          "alt": "Trail to Lama Hotel"
+        }
+      ]
+    },
+    {
+      "day_no": 4,
+      "title": "Trek to Langtang Village",
+      "summary": "Trek to Langtang Village (3,400 m/11,154 ft) – 5 to 6 hours. Overnight at guesthouse.",
+      "body": "<p>The trek route follows Gumanechok, Ghoda Tabela literally it means the Horse Stable. After this, the trail is slightly gradual and beautiful in the valley with the grazing Yaks.</p>\n<p>Langtang village is one of the very local and old villages along this trekking route and the view from here is more spectacular as we get closer to the mountain.</p>",
+      "photos": [
+        {
+          "path": "imports/yala-peak-climbing/IMG_0281_1.jpg",
+          "alt": ""
+        },
+        {
+          "path": "imports/yala-peak-climbing/IMG_0291_1.jpg",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "day_no": 5,
+      "title": "Trek to Kyanjin Gompa",
+      "summary": "Trek to Kyanjin Gompa (3,830 m/12,565 ft) – 4 to 5 hours. Overnight at guesthouse.",
+      "body": "<p>Today is a shorter walk but enough for acclimatization. The surroundings are interesting and we pass the famous Cheese factory. This beautiful valley lies in the lap of the Langtang Lirung, a valley worth exploring and lots of small peaks to climb.</p>",
+      "photos": [
+        {
+          "path": "imports/yala-peak-climbing/DSC2626.jpg",
+          "alt": "Kyanjin Gompa"
+        },
+        {
+          "path": "imports/yala-peak-climbing/DSC2632_1.jpg",
+          "alt": "kyanjin gompa"
+        }
+      ]
+    },
+    {
+      "day_no": 6,
+      "title": "Kyanjin Gompa exploration day",
+      "summary": "Kyanjin Gompa exploration and acclimatization day. Overnight at guesthouse.",
+      "body": "<p>Today is a day to rest and explore the area. You can visit the monastery and cheese factory then take a walk up the moraine to see the spectacular ice faces and tumbling glaciers of Langtang Lirung or ascend Kyangjin Ri (4,350 m/14,271 ft) which is the highest point of this trek, directly behind the village, for a breath-taking panorama of the Langtang peaks.</p>",
+      "photos": [
+        {
+          "path": "imports/yala-peak-climbing/IMG_0544_1.jpg",
+          "alt": "Yak Cheese Factory at Kyanjin"
+        },
+        {
+          "path": "imports/yala-peak-climbing/IMG_6119_1.jpg",
+          "alt": "Kyanjin Village"
+        }
+      ]
+    },
+    {
+      "day_no": 7,
+      "title": "Trek to Yala peak Base camp",
+      "summary": "Trek to Yala peak Base camp (4,500 m/14,763 ft) – 5 to 6 hours. Overnight at Tented camp.",
+      "body": "<p>To reach Yala Base Camp, you trek along the rocky glacier trail. You will be quite taken back by the views of Ganchenpo, Naya Kang, Tserko Ri, Yala peak and others. For today the accommodation will be in a tented camp and the food will be cooked by our professional camp cook.</p>",
+      "photos": []
+    },
+    {
+      "day_no": 8,
+      "title": "Summit Yala Peak and back to Kyangjin Gompa",
+      "summary": "Summit Yala Peak (5,500 m/18,044 ft) and back to Kyangjin Gompa – 8 to 9 hours. Overnight at guesthouse.",
+      "body": "<p>Today is our main adventure day. An early start in the morning takes us to climb Pisang peak depending on weather conditions. At the summit of Yala peak, you will be stunned by the panoramic views of Shishapangma, Dorje Lakpa, Ganchenpo, Naya Kang, Tserko Ri, Langtang Lirung and many Tibetan mountains.</p>",
+      "photos": []
+    },
+    {
+      "day_no": 10,
+      "title": "Spare day in case of bad weather to climb Yala Peak.",
+      "summary": "Trek back to Lama Hotel (2,500 m/8,202 ft) 5 to 6 hours. Overnight at guesthouse.",
+      "body": "<p>This is the spare day for the climb just in case of the bad weather. Or we can have the rest day at the Kyanjin Gompa, visit the Langtang Glacier etc.</p>",
+      "photos": []
+    },
+    {
+      "day_no": 10,
+      "title": "Trek back to Lama Hotel",
+      "summary": "Trek back to Lama Hotel (2,500 m/8,202 ft) 5 to 6 hours. Overnight at guesthouse.",
+      "body": "<p>Rejoin the trail to Lama Hotel.</p>",
+      "photos": [
+        {
+          "path": "imports/yala-peak-climbing/IMG_0201_1.jpg",
+          "alt": "Lama Hotel"
+        },
+        {
+          "path": "imports/yala-peak-climbing/IMG_0179_1.jpg",
+          "alt": "Trail to Lama Hotel"
+        }
+      ]
+    },
+    {
+      "day_no": 11,
+      "title": "Trek to Syabru Besi",
+      "summary": "Trek to Syabru Besi (1,462 m/4,796 ft) – 6 to 7 hours. Overnight at guesthouse.",
+      "body": "<p>Leaving the mountains behind us, our descent takes us towards Syabru Besi, where we started the trek about a week ago.</p>",
+      "photos": [
+        {
+          "path": "imports/yala-peak-climbing/IMG_0141_1.jpg",
+          "alt": "Syabru Besi"
+        },
+        {
+          "path": "imports/yala-peak-climbing/IMG_0135_1.jpg",
+          "alt": "Road to Syabrubesi"
+        }
+      ]
+    },
+    {
+      "day_no": 12,
+      "title": "Drive back to Kathmandu by Local bus",
+      "summary": "Drive back to Kathmandu by Local Bus – 7 to 8 hours. Overnight at hotel.",
+      "body": "<p>After breakfast, we drive back to Kathmandu from Syabru Besi which will take some 7-8 hours by bus or Land cruiser depending on the group size.</p>",
+      "photos": []
+    },
+    {
+      "day_no": 13,
+      "title": "Transfer to international airport for your final departure",
+      "summary": "Transfer to international airport for your final departure.",
+      "body": "<p>Today we conclude our trip. One of our airport representatives will accompany you to the International Airport for your flight back home. We bid you farewell and hope you’ll travel to Nepal again.</p>",
+      "photos": []
+    }
+  ],
+  "inclusions_title": "Price Includes",
+  "inclusions": [
+    {
+      "kind": "included",
+      "group": "Accommodation",
+      "text": "Twin-sharing/double accommodation in a 3-star hotel for 2-nights in Kathmandu including breakfast (Private room accommodation can be organized at an extra cost)"
+    },
+    {
+      "kind": "included",
+      "group": "Accommodation",
+      "text": "Twin-sharing guesthouse accommodation during the trek for 9 nights"
+    },
+    {
+      "kind": "included",
+      "group": "Accommodation",
+      "text": "Tented camp accommodation and all meals during the 1/2 nights stay at the Yala Peak Base Camp (We will provide fully water/wind-proof twin-share tents, dining tents, kitchen gear, dining table, chairs, toilet tents, etc.)"
+    },
+    {
+      "kind": "included",
+      "group": "Meals & Drinking Water",
+      "text": "All your standard meals during the trek (Breakfast, Lunch, and Dinner) including a tea or coffee"
+    },
+    {
+      "kind": "included",
+      "group": "Meals & Drinking Water",
+      "text": "Fresh seasonal fruits each day after dinner during the trek."
+    },
+    {
+      "kind": "included",
+      "group": "Meals & Drinking Water",
+      "text": "During camping, meals will be prepared by the climbing guide"
+    },
+    {
+      "kind": "included",
+      "group": "Meals & Drinking Water",
+      "text": "A farewell dinner on the last night in Nepal"
+    },
+    {
+      "kind": "included",
+      "group": "Meals & Drinking Water",
+      "text": "Purified drinking water during the trek using water filter or water purification tablets."
+    },
+    {
+      "kind": "included",
+      "group": "Transportation",
+      "text": "All (international and domestic) airport transfers on a tourist vehicle"
+    },
+    {
+      "kind": "included",
+      "group": "Transportation",
+      "text": "Private Tourist Vehicle transfer between Kathmandu and Syabru Besi"
+    },
+    {
+      "kind": "included",
+      "group": "Guide and Staff",
+      "text": "Experienced, first-aid trained, government licensed, English speaking, and locally recruited Ace the Himalaya’s trekking guide (2 guides for group size more than 7 people)"
+    },
+    {
+      "kind": "included",
+      "group": "Guide and Staff",
+      "text": "Porters during the trek for carrying luggage (1 porter for every 2 clients)"
+    },
+    {
+      "kind": "included",
+      "group": "Guide and Staff",
+      "text": "Climbing Sherpa from Yala Peak Base camp to the Summit and back to Base camp."
+    },
+    {
+      "kind": "included",
+      "group": "Guide and Staff",
+      "text": "Wages, accommodation, meals, gear, insurance, and medications for all staff"
+    },
+    {
+      "kind": "included",
+      "group": "Permits",
+      "text": "Langtang Conservation Area Park permits"
+    },
+    {
+      "kind": "included",
+      "group": "Permits",
+      "text": "Yala Peak Climbing Permit."
+    },
+    {
+      "kind": "included",
+      "group": "Benefits and Takeaways",
+      "text": "1 Ace the Himalaya’s duffel/kit bag, trekking map, sun hat, Buff (Neck Gaiter)"
+    },
+    {
+      "kind": "included",
+      "group": "Benefits and Takeaways",
+      "text": "A comprehensive first aid kit, including an Oximeter to check pulse and oxygen levels daily in the mountains"
+    },
+    {
+      "kind": "included",
+      "group": "Benefits and Takeaways",
+      "text": "Trip completion certificate"
+    },
+    {
+      "kind": "included",
+      "group": "Equipment",
+      "text": "Group climbing equipment (Climbing rope, ice screw, snow bar and ice hammer)"
+    },
+    {
+      "kind": "included",
+      "group": "Administrative & Taxes",
+      "text": "All administrative expenses and government taxes"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "Lunch and dinner in Kathmandu"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "International flight fare and airport departure tax"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "Nepal Entry Visa (Visa can be acquired easily after your arrival at Tribhuvan International Airport in Kathmandu with a fee of USD 30 for 15 days visa, USD 50 for 30 days visa and USD 125 for 90 days visa)"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "Travel insurance along with high-altitude emergency evacuation coverage"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "Any beverages including bottled and boiled water"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "Tips to trekking staff, climbing Sherpa and driver"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "Personal trekking gear and equipment"
+    },
+    {
+      "kind": "excluded",
+      "group": null,
+      "text": "Any expenses other than the Price Include section"
+    }
+  ],
+  "packing_intro": "<p>Here is a list of what you might want to pack for climbing Yala Preak trek. Please take this as a starting point. You’ll need layers of warmer clothing during the winter. We provide a 75 liter duffel bag for you to use for the trek. It will be given to you during your pre-trip meeting in Kathmandu. The duffle bag is yours to keep. Also, you can rent sleeping bag and down jacket with us at the additional fee of USD 35 for each once you are in Kathmandu.</p>",
+  "packing": [
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "1 Pair plastic shell mountaineering boots with high altitude liners"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "1 Pair of crampons (steel, no aluminum)."
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "1 Alpine climbing harness."
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "1 Mountaineering axe with leash (sized properly for your height)"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "1 Ascender (right or left handed as appropriate)"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "1 Belay device (Black Diamond ATC or ATC Guide are good options)"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "2 D-Shaped locking carabiners"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "2 Non-locking carabiners"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "1 Pair expedition style gaiters (ensure fit over your boots)"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "Scarf/Neck Gaiter/Buff (highly recommended)"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "Ski goggles (optional)"
+    },
+    {
+      "category": "Yala Peak Climbing Gear",
+      "icon": "general",
+      "text": "Climbing Helmet (mandatory)"
+    },
+    {
+      "category": "General",
+      "icon": "general",
+      "text": "Four-season (zero degree) sleeping bag (We have rental sleeping bags available for an additional USD 35)"
+    },
+    {
+      "category": "General",
+      "icon": "general",
+      "text": "Puffy down jacket ( We have rental jackets available for an additional USD 35)"
+    },
+    {
+      "category": "General",
+      "icon": "general",
+      "text": "Daypack (35-45 liters recommended) with rain cover"
+    },
+    {
+      "category": "General",
+      "icon": "general",
+      "text": "Sleeping bag liner"
+    },
+    {
+      "category": "Upper Body",
+      "icon": "upper_body",
+      "text": "Sun hat or cap (We'll provide you with a free Ace the Himalaya baseball cap.)"
+    },
+    {
+      "category": "Upper Body",
+      "icon": "upper_body",
+      "text": "Knitted hat/Beanie"
+    },
+    {
+      "category": "Upper Body",
+      "icon": "upper_body",
+      "text": "Headlamp"
+    },
+    {
+      "category": "Upper Body",
+      "icon": "upper_body",
+      "text": "Sunglasses"
+    },
+    {
+      "category": "Torso",
+      "icon": "torso",
+      "text": "Technical fabric base layer (light for warmer months, heavy for colder months)"
+    },
+    {
+      "category": "Torso",
+      "icon": "torso",
+      "text": "Technical fabric short (2) and long sleeve (2) shirts"
+    },
+    {
+      "category": "Torso",
+      "icon": "torso",
+      "text": "Waterproof, windproof shell"
+    },
+    {
+      "category": "Torso",
+      "icon": "torso",
+      "text": "Fleece jacket or pullover"
+    },
+    {
+      "category": "Lower Body",
+      "icon": "lower_body",
+      "text": "Technical fabric base layer (light for warmer months, heavy for colder months)"
+    },
+    {
+      "category": "Lower Body",
+      "icon": "lower_body",
+      "text": "Hiking pants (2)"
+    },
+    {
+      "category": "Lower Body",
+      "icon": "lower_body",
+      "text": "Comfortable pants for inside the teahouses"
+    },
+    {
+      "category": "Lower Body",
+      "icon": "lower_body",
+      "text": "Waterproof, windproof shell"
+    },
+    {
+      "category": "Lower Body",
+      "icon": "lower_body",
+      "text": "Hiking shorts"
+    },
+    {
+      "category": "Hands",
+      "icon": "hands",
+      "text": "Wool or technical fabric liner gloves"
+    },
+    {
+      "category": "Hands",
+      "icon": "hands",
+      "text": "Hard-shell outer gloves (insulated for colder months)"
+    },
+    {
+      "category": "Feet",
+      "icon": "feet",
+      "text": "Wool or technical fabric warm socks"
+    },
+    {
+      "category": "Feet",
+      "icon": "feet",
+      "text": "Hiking socks"
+    },
+    {
+      "category": "Feet",
+      "icon": "feet",
+      "text": "Liner socks (optional such as silk)"
+    },
+    {
+      "category": "Feet",
+      "icon": "feet",
+      "text": "Trekking/hiking boots (waterproof recommended)"
+    },
+    {
+      "category": "Feet",
+      "icon": "feet",
+      "text": "Casual shoes"
+    },
+    {
+      "category": "Feet",
+      "icon": "feet",
+      "text": "Gaiters (lightweight for dust or heavy for snow in colder months)"
+    },
+    {
+      "category": "Feet",
+      "icon": "feet",
+      "text": "Ice Cleats /Micro Spikes"
+    },
+    {
+      "category": "Undergarments",
+      "icon": "undergarments",
+      "text": "Technical fabric/quick drying is best for underwear (opportunities to launder during the trip)"
+    },
+    {
+      "category": "Undergarments",
+      "icon": "undergarments",
+      "text": "Sports bras (women)"
+    },
+    {
+      "category": "Undergarments",
+      "icon": "undergarments",
+      "text": "Pajamas or sleeping clothes"
+    },
+    {
+      "category": "First Aid Kits and Medications",
+      "icon": "first_aid_kits_and_medications",
+      "text": "( Note : Guides carry medications and first aid kits during the trip. However, personal kits and medications are highly recommended.)"
+    },
+    {
+      "category": "First Aid Kits and Medications",
+      "icon": "first_aid_kits_and_medications",
+      "text": "Sunscreen"
+    },
+    {
+      "category": "First Aid Kits and Medications",
+      "icon": "first_aid_kits_and_medications",
+      "text": "Lip balm"
+    },
+    {
+      "category": "First Aid Kits and Medications",
+      "icon": "first_aid_kits_and_medications",
+      "text": "ointment"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Passport"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Extra copies of passport-sized photos"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Reusable water bottle"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Toiletry kits"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Water purification tablets or UV water purifier (if you plan to treat water)"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Hydration bladder"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Towel"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Pillowcase"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Toilet paper (2 rolls)"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "High protein snacks (such as protein bars or nuts)"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Waterproof/dry bags for carrying important documents and money"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Airline tickets (Please leave a copy at our office in Kathmandu. This can be useful if there is a change in the date of the flight.)"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Earplugs"
+    },
+    {
+      "category": "Other Essentials",
+      "icon": "other_essentials",
+      "text": "Trekking poles"
+    },
+    {
+      "category": "Optional",
+      "icon": "optional",
+      "text": "Power bank or extra batteries"
+    },
+    {
+      "category": "Optional",
+      "icon": "optional",
+      "text": "Cameras and mobile phone"
+    },
+    {
+      "category": "Optional",
+      "icon": "optional",
+      "text": "Cards/book"
+    },
+    {
+      "category": "Optional",
+      "icon": "optional",
+      "text": "Binoculars"
+    },
+    {
+      "category": "Optional",
+      "icon": "optional",
+      "text": "Whistle"
+    }
+  ],
+  "map_image": "imports/yala-peak-climbing/Yala-Peak-without-heading.gif",
+  "map_file": "imports/yala-peak-climbing/Yala-Peak-without-heading.gif",
+  "elevation": [
+    {
+      "day": "Day 1",
+      "label": "Kathmandu",
+      "altitude_m": 1400
+    },
+    {
+      "day": "Day 2",
+      "label": "Syabru Besi",
+      "altitude_m": 1462
+    },
+    {
+      "day": "Day 3",
+      "label": "Lama Hotel",
+      "altitude_m": 2500
+    },
+    {
+      "day": "Day 4",
+      "label": "Lantang Village",
+      "altitude_m": 3400
+    },
+    {
+      "day": "Day 5",
+      "label": "Kyanjin Gompa",
+      "altitude_m": 3830
+    },
+    {
+      "day": "Day 6",
+      "label": "Kyanjin Gompa",
+      "altitude_m": 3830
+    },
+    {
+      "day": "Day 7",
+      "label": "Yala Peak Base Camp",
+      "altitude_m": 4500
+    },
+    {
+      "day": "Day 8",
+      "label": "Yala Peak Summit",
+      "altitude_m": 5500
+    },
+    {
+      "day": "Day 9",
+      "label": "Spare Day",
+      "altitude_m": 5500
+    },
+    {
+      "day": "Day 10",
+      "label": "Lama Hotel",
+      "altitude_m": 2500
+    },
+    {
+      "day": "Day 11",
+      "label": "Syabru Besi",
+      "altitude_m": 1462
+    },
+    {
+      "day": "Day 12",
+      "label": "Kathmandu",
+      "altitude_m": 1400
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=DLVoMDgKpdo",
+  "video_title": "Trip Video",
+  "faqs": [
+    {
+      "group": "General",
+      "question": "Why trek with Ace the Himalaya?",
+      "answer": "<p>Ace the Himalaya is widely regarded as one of the best trekking and travel companies in Nepal due to its expert local guides, high safety standards, well-designed trekking packages, and consistent service quality since 2006. With operations based in Kathmandu and across the world with our representatives, we deliver reliable, professionally managed trekking and travel experiences.</p>\n<p>Here are <a href=\"/company/why-ace/\">reasons why you should choose Ace the Himalaya for your next adventure!</a></p>"
+    },
+    {
+      "group": "General",
+      "question": "What additional documents do I need?",
+      "answer": "<ul>\n<li>Two passport-sized photos (2×2 inch) to give to our office staff</li>\n<li>A copy of your international flight ticket to give to our office staff</li>\n<li>A copy of travel insurance to give to our office staff</li>\n</ul>"
+    },
+    {
+      "group": "General",
+      "question": "What should I know about booking my flights to/from Nepal? Do I need to plan extra days in case of delays?",
+      "answer": "<p>The best course of action is to add a day or two before and after your intended trek days in case of flight delays or cancellations. It also gives you time to buy clothing equipment and gear required before your trip.</p>\n<p>Please be aware that Ace the Himalaya is not responsible for any inconveniences or missed international flights resulting from unforeseen events like airport changes, flight delays or cancellations, etc.</p>"
+    },
+    {
+      "group": "General",
+      "question": "Are your climbing guides trained and have done the Yala peak previously?",
+      "answer": "<p>Yes, all our climbing guides hold license from Nepal Mountaineering Association. They are experienced in many 6,000 and 7,000 meters peaks and have also been to 8,000 meters peaks a few times.</p>"
+    },
+    {
+      "group": "General",
+      "question": "Can the guide speak English?",
+      "answer": "<p>Yes, our guides can speak English. Most of them start their careers as porters and work for 3 to 4 years before becoming trekking guides. Their English skills are based on real-world experience rather than formal education. While they are able to communicate effectively, please note that English is not their first language, so their fluency may not be on par with native speakers. They will also assist with communication, especially since many locals, like shopkeepers and teahouse hosts, may not speak English.</p>"
+    },
+    {
+      "group": "Weather and Temperature",
+      "question": "What is the best time for Climbing Yala Peak?",
+      "answer": "<p>The best seasons are autumn (Mid-September to November) and spring (March to early June). This trip is possible year-round, and we can organize it when it suits your schedule.</p>\n<p>However, we generally suggest doing this trek in the favorable seasons and keeping away from the rainstorm season (July and August). In the cold months of January and February, the temperature can be a little harsh in the mountains.</p>\n<p>However, some prefer to travel during these months as it is less crowded given that you are well prepared with appropriate winter wear and other gear.</p>"
+    },
+    {
+      "group": "Weather and Temperature",
+      "question": "What kind of weather and temperature can I expect while trekking?",
+      "answer": "<p>One of the most unpredictable elements of the Mountains is the weather. If you’re not properly prepared for the twists, turns, and volatility of the conditions that can occur in this breathtaking region, you might find yourself in an uncomfortable and unpleasant situation. Here are some weather basics to help ensure that you come to the Himalayas as well-equipped and prepared to face anything.</p>\n<p>Generally speaking, the nights are much cooler than the daytime hours in the Langtang region. Many first-time trekkers are surprised to learn about the incredible range that may occur on a given day. During the day, the thermometer could reach temps as high as 25 degrees C (77 Degrees F), only to dip down as low as -20 degrees C (-4 Degrees F) in less than 24 hours. While there’s no way to know exactly what each day in the mountains will bring, the weather and temperature ranges tend to be somewhat predictable based on the month and season.</p>\n<p><strong>Spring – March/April/May/June</strong><br/>\nSpring happens to be one of the best times of the year to visit the Langtang region, although because of this, it can become somewhat crowded. The beautiful clear blue sky can be seen and the many different species of flowers are visible at the lower altitude.</p>\n<p>During springtime, the average temperature is 20 degrees C (68 Degrees F), with a maximum of 25 degrees C (77 Degrees F), during sunny days and a minimum of -15 degrees C (5 Degrees F), in the morning and at night for areas above 4000 meters.</p>\n<p><strong>Monsoon Season – July/August through Mid-September </strong><br/>\nThis season is not really recommended to travel as it rains in the lower altitudes, below 3500 meters. In areas above 4000 meters, it rains sometimes and although it is also sometimes dry, very few people travel during this season. There are positive sides of trekking during the monsoon months as the excess rainfall can provide ample chance to see spectacular views of the waterfall and it’s also the best season to avoid the crowds.</p>\n<p>During Monsoon, the average temperature is 22 degrees C (71.6 Degrees F), with a maximum of 30 degrees C (86 Degrees F), during sunny days and a minimum of -5 degrees C (23 Degrees F), in the morning and at night for areas above 4000 meters.</p>\n<p><strong>Autumn – End of September/October/November</strong><br/>\nSimilar to springtime, autumn in the Langtang region is also a crowded season, but it’s one of the best times to trek. While it lacks the beauty of flowers, the clear blue sky can be seen, affording incredible views from just about every angle.</p>\n<p>The average temperature during the fall is 17 degrees C (62.6 Degrees F), with a maximum temp of 20 degrees C (68 Degrees F), during sunny days and a minimum of -15 degrees C (5 Degrees F), in the morning and night, for areas above 4000 meters altitude.</p>\n<p><strong>Winter – December/January/February</strong><br/>\nWinter starts from mid-December till mid-February. People still like to trek this month due to fewer crowds. The view is still good but foggy so having extra days is highly recommended during this period.</p>\n<p>The average temperature during the winter is 10 degrees C (50 Degrees F), with a maximum temp of 17 degrees C (62.6 Degrees F), during sunny days and a minimum of -20 degrees C (-4 Degrees F), in the morning and night, for areas above 4000 meters altitude.</p>\n<p>The above temperature is based on the outside of the guesthouse temperature. No need to worry about the cold temperature as we provide the sleeping bag plus the extra blanket to make sure our clients are warm enough during their time of need.</p>"
+    },
+    {
+      "group": "Weather and Temperature",
+      "question": "What is the temperature rating of the sleeping bag that you lend to trekkers?",
+      "answer": "<p>The temperature rating of the sleeping bags that we rent to trekkers is about -15 °C (5 °F). Also, our guides can obtain extra blankets if needed at the teahouses.</p>"
+    },
+    {
+      "group": "Arrival and Visas",
+      "question": "Is it possible to obtain a visa for Nepal upon arrival at the airport?",
+      "answer": "<p>Yes, you can obtain a Nepal visa upon your arrival at the airport. There are kiosks in the arrival hall that you use to complete the necessary forms. The cost is USD 30 for a 15-day tourist visa, including numerous entries, or USD 50 and USD 125 for a 30-day or 90-day tourist visa including numerous entries respectively. You should carry cash (USD) with you to pay your visa fees quickly and easily, as digital payments are frequently unavailable.</p>\n<p>To save time, we recommend filling out the online visa application form in advance. Applying online 2 weeks before your arrival will expedite the process at the airport. For detailed guidelines, please refer to our blog titled <a href=\"/guidelines-for-online-tourist-visa-form-in-nepal/\">Guidelines for Online Tourist Visa Form in Nepal</a>.</p>"
+    },
+    {
+      "group": "Arrival and Visas",
+      "question": "Who will come to pick me up at the airport upon my arrival?",
+      "answer": "<p>Our staff will be waiting for you outside the airport terminal with our signboard (Ace the Himalaya). You will be accompanied to a hotel in a private tourist vehicle.</p>"
+    },
+    {
+      "group": "Payments and Extra Costs",
+      "question": "Can I rent climbing equipment's from your company?",
+      "answer": "<p>Yes, you can rent the needed climbing equipment at the additional cost of USD 250 per person.</p>"
+    },
+    {
+      "group": "Payments and Extra Costs",
+      "question": "How much additional money do I need per day?",
+      "answer": "<p>Typically, USD 15 to 20 per person per day will be sufficient. This is to purchase water, tea/espresso, snacks, and hot showers in the mountains and for lunch or dinner in Kathmandu. Additionally, if you want to buy souvenirs or native Nepali goods, you can bring extra cash with you.</p>"
+    },
+    {
+      "group": "Payments and Extra Costs",
+      "question": "Is it possible to use credit cards in the places I visit during the trek?",
+      "answer": "<p>Nepalese Rupees cash is preferred to a credit card while trekking in the mountain region. Exchanging your cash into Nepali Rupees in Kathmandu before the beginning of the trek is ideal. This can be accomplished at the airport, at banks, or at your hotel. Please note the hotels will exchange up to about USD 100 for each transaction only. There are ATMs up to Namche Bazaar but can be unreliable. The currency exchange rate is better in Kathmandu.</p>"
+    },
+    {
+      "group": "Payments and Extra Costs",
+      "question": "Is it possible to reserve a trip now and pay a deposit later, or do I have to pay a deposit at booking/reservation?",
+      "answer": "<p>When you book, you must pay a 20% deposit to secure your itinerary. The remaining balance can be paid upon your arrival at Kathmandu or before arrival. US Dollars cash and credit cards (Visa, Mastercard, and American Express) are accepted once in Nepal. Please note a 4% transaction fee will be added for all credit card transactions.</p>"
+    },
+    {
+      "group": "Payments and Extra Costs",
+      "question": "How do I pay the remainder of my balance upon arrival in Kathmandu? US Dollars cash or credit card?",
+      "answer": "<p>You can make payments via US Dollars cash or credit card (Visa, Master, and American Express). A 4% transaction fee is added if paying with a credit card. Thus, we encourage you to pay with USD cash if you are planning to pay upon your arrival in Kathmandu.</p>\n<p>We prefer you pay with larger bills (USD 50 or 100). Please note that the cash <strong>should not be older than 2009</strong> and in good condition, as banks do not accept worn, torn, or crumpled bills.</p>"
+    },
+    {
+      "group": "Payments and Extra Costs",
+      "question": "How are the ATM and money exchange facilities in Kathmandu?",
+      "answer": "<p>There are ATM and money exchange facilities almost every few meters in Thamel, where you will be staying in Kathmandu. So, you can easily use your cards to cash out limited sum of money to which a minimum charge is deducted by the ATM facility itself. You can easily exchange your foreign currencies in currency exchange centers for an exact rate.</p>"
+    },
+    {
+      "group": "Who Can Trek?",
+      "question": "Do I need any prior climbing experience?",
+      "answer": "<p>Yala Peak climbing involves trekking as well as climbing with all the expedition equipment. Though previous climbing experience certainly helps yet no prior experience is required for Yala Peak climbing.</p>\n<p>However, anyone with a knee, ankle, heart, or lung pre-medical history needs to seek medical consent before considering Yala Peak. Moreover, at Yala base camp our climbing Sherpa guide will organize a basic climbing training session on required climbing skills and the use of climbing equipment.</p>"
+    },
+    {
+      "group": "Who Can Trek?",
+      "question": "Is trekking to mountain regions safe for solo female travelers?",
+      "answer": "<p>It is safe for a female to trek alone in Nepal. Nepal is usually regarded as a safe nation for female visitors traveling alone. It is entirely safe for a solo woman to trek with Ace the Himalaya on any of our treks.</p>"
+    },
+    {
+      "group": "Physical Fitness",
+      "question": "How challenging is Yala Peak Climbing?",
+      "answer": "<p>This is not really a technical peak but you need good stamina for a long day’s effort while climbing it. You can climb Yala peak without any previous climbing experience and skills in using climbing equipment but knowledge of using equipment and previous experience would be beneficial although not mandatory because basic pre-ice climbing training is provided to you in Base Camp to make you skillful in using climbing gears such as ropes, ice pick, harness, and crampons.</p>"
+    },
+    {
+      "group": "Physical Fitness",
+      "question": "How quickly do you walk on the trail?",
+      "answer": "<p>The average walking speed for a reasonably fit person is 4 kilometers per hour. At higher elevations, it is highly recommended that you walk slowly to help with acclimatization.</p>"
+    },
+    {
+      "group": "Physical Fitness",
+      "question": "What kind of physical training is necessary for trip preparation?",
+      "answer": "<p>To prepare for a challenging trip like this you should begin training at least two to three months before your departure. As a guideline, an hour of aerobic exercise three to four times per week would be considered a minimum requirement. The best preparation is bushwalking involving relatively steep ascents and descents.</p>"
+    },
+    {
+      "group": "Physical Fitness",
+      "question": "What are the physical standards that I need for the trek?",
+      "answer": "<p>Participants in good physical condition should be able to complete this trek. If you are not physically active, we advise starting an exercise regimen two months before the trek that includes at least an hour of walking at an incline, running, or biking four to five times a week.</p>\n<p>Incorporating hiking into your workouts is ideal. It is advised to speak with a doctor before making travel arrangements if you have any health conditions that could affect your ability to complete the trek.</p>"
+    },
+    {
+      "group": "Trek Preparation and Packing",
+      "question": "What are the procedures after I make my deposit?",
+      "answer": "<p>After making the deposit, one of our staff will email you for further information. We will require a copy of your passport photo page and your arrival/departure flight details. We will also provide you with additional trip information.</p>"
+    },
+    {
+      "group": "Trek Preparation and Packing",
+      "question": "What sort of insurance do I need? How can I obtain a policy?",
+      "answer": "<p>Travel insurance is mandatory for our hiking itineraries. We require your policy have medical evacuation coverage for the maximum elevation of your itinerary. Insurance may also cover additional costs in the event of a flight delay or cancellation caused by bad weather, medical costs, theft, loss, and damage to your items while traveling.</p>\n<p>Travel insurance can be obtained online by one of several travel insurance companies. Please note that insurance obtained from an airline at the time of booking your flight may not cover medical evacuation coverage.</p>"
+    },
+    {
+      "group": "Trek Preparation and Packing",
+      "question": "What are the necessary items that I should pack for my trip?",
+      "answer": "<p>You can find the necessary items to pack for the trek on the Equipment Tab. Gear and equipment can be bought or rented upon your arrival in Kathmandu. If you plan on buying or renting gear in Kathmandu, please allow extra time.</p>"
+    },
+    {
+      "group": "Trek Preparation and Packing",
+      "question": "Do you provide sleeping bags or down jackets for rent?",
+      "answer": "<p>Yes, we do provide sleeping bags or down jackets for rental costs of USD 35 each. Do let us know before initiating the trek and we shall provide items. You can view the photos of the gear at this link: <a href=\"https://photos.app.goo.gl/B75yeBHGZBLChuNw8\">Photos of the Gear</a>.</p>"
+    },
+    {
+      "group": "Trek Preparation and Packing",
+      "question": "What type of bag will the porters carry?",
+      "answer": "<p>We provide you with a free duffel bag of 70 to 80-liter capacity that our porters will carry. The maximum weight that porters can safely carry is 30kg, and each porter is assigned to two people.</p>\n<p>However, each porter carries a maximum of 25 kg/55 lbs in total during the trek period. Your duffel bag, which should weigh no more than 12.5 kg/27.56 lbs per client, will be carried by the porter throughout the trek.</p>"
+    },
+    {
+      "group": "Trek Preparation and Packing",
+      "question": "What type of daypack should I bring?",
+      "answer": "<p>We suggest a 30 to 40-liter capacity daypack. Wider straps and hip belts are recommended to assist you in carrying weight evenly and reduce pain.</p>"
+    },
+    {
+      "group": "Trek Preparation and Packing",
+      "question": "What about my passport, medications, and belongings?",
+      "answer": "<p>Bring copies of your passport, insurance papers, and other essential items in your carry-on during your flight. If you need to take medications daily, keep them in your daypack with your other essential possessions. You can store other non-trekking essentials in the office of Ace the Himalaya or at the hotel in Kathmandu.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "What kind of accommodation is available on this trip?",
+      "answer": "<p>In Kathmandu, we use three-star hotels including breakfast. We use Hotel Thamel House, Gaju Suite Hotel, Hotel Jampa, or comparable-class lodging in Kathmandu. Teahouses with clean rooms are used during the trek.</p>\n<p>For the night spent in Yala peak base camp, shared tented accommodation is provided (Two Persons at each tent). You can book a private tent by paying an additional cost of USD 200 for the nights you spend in base camp at Yala peak.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "Is it possible to have private rooms while trekking or while in Kathmandu?",
+      "answer": "<p>A private room in the teahouses cannot be guaranteed during peak season. During the non-peak season, the teahouses may provide a private room without any additional cost. The accommodation during the trek will remain very basic with twin sharing rooms and occasionally dormitory rooms for our trekkers.</p>\n<p>We can arrange for a private room while in Kathmandu for an additional cost of USD 35 per room per night.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "What happens if I end up staying an extra night/s in Kathmandu due to an unforeseen delay or cancelation?",
+      "answer": "<p>In case of unforeseen circumstances such as flight cancellation, your health, or for any reason you decide to discontinue the trip and arrive early in Kathmandu then you will need extra accommodations in Kathmandu. The cost of the teahouses in the mountains is not equivalent to the cost of a hotel in Kathmandu. In such cases, we will arrange your accommodations, but you will need to pay a supplemental charge.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "Is it necessary to bring toilet paper for the trek?",
+      "answer": "<p>You can buy toilet paper in the guesthouses during the trek, but it can be expensive, so we suggest you bring some with you. You also need to bring personal items such as towels, soap, hand sanitizers, and so on.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "Are there restrooms along the trail?",
+      "answer": "<p>There are toilet facilities in the teahouses/lodges during the trek. Trekkers can also find private areas along the trail for emergencies.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "What sort of food can I expect in trekking?",
+      "answer": "<p>Most teahouses (lodges) in this trail cook a delicious range of mostly vegetarian fare. Pasta, tuna bakes, noodles, potatoes, eggs, daal bhat(rice and lentils), bread, soup, fresh vegetables (variety depends on the season), and even some desserts like apple pies, pancakes, and some interesting attempts at custard. You will find a lot of garlic on the menu because it assists with acclimatization – eat some every day.</p>\n<p>Each day dinner and breakfast will be at a lodge you’ll stay at while for the lunch you would be stopping by on the way where you can order your meals as per your choice. The guide will help you to stop by the best possible places to eat.</p>\n<p>At Tented camp stay while in Yala Peak Base Camp, our professional cook/ guide will provide you with the best veg delights according to your advice and this is all included in your trip price.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "I'm a vegetarian. Is that a problem?",
+      "answer": "<p>Most of the teahouses in the mountains offer vegetarian meals. So, being a vegetarian is not a problem. Vegetarian meals are preferable to avoid food poisoning and indigestion.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "Is the water okay to drink? Do I need to bring purifying tablets or filters?",
+      "answer": "<p>Natural spring water or tap water can be found along the trek and in guesthouses but must be treated. We use <a href=\"https://www.katadyngroup.com/us/en/brands/Katadyn~b4906/overview/listing\">Katadyn filters</a> or water purification tablets to purify the natural water sources to make them safe to drink. This way, it is sustainable and pocket friendly as you need not buy bottled mineral water. You must carry a water bottle that can hold both hot and cold water and a hydration pack.</p>\n<p>If the temperature drops too low for the Katadyn filter to function properly or if any technical issues occur, it is recommended to buy boiled water from the teahouse to ensure safe drinking water as an alternative.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "Can we get hot or boiled drinking water? Does it cost extra?",
+      "answer": "<p>Yes, teahouses do provide hot boiled water for an extra charge of USD 2 to 5 per liter. The cost varies and increases at higher altitudes.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "Can I shower/bathe during the trek?",
+      "answer": "<p>Depending on the location, it will cost an additional USD 5 to USD 8 for each shower during the trip.</p>"
+    },
+    {
+      "group": "Accommodation",
+      "question": "Can I charge my electronic equipment during the trek?",
+      "answer": "<p>Yes, you can charge your equipment during the trek for an additional cost. The cost will vary but is around USD 1-5 per charge. Two pins (type C) and three pins (type D) adaptors are highly recommended. Bring these adaptors or purchase them while you are in Kathmandu.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "Do your guides have the trekking guide certificates from the Hotel Management and Tourism Center? Have they received first aid training for high altitudes?",
+      "answer": "<p>We provide licensed trekking guides with fluent English. Our guides are certified by the Hotel Management and Tourism Center after receiving 45 days of training. Similarly, the guides receive high-altitude training from Kathmandu Environmental Education Project (KEEP).</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "What are safety measures in place? What safety equipment do your guides carry on the trek to deal with sickness/accidents?",
+      "answer": "<p>Our guides are well trained and certified in first aid. Throughout the journey, our guides will evaluate your condition and your oxygen level using an oximeter. Our head office receives continuous updates on your condition and location through the guides. In places without a phone signal, your situation will be updated through a satellite phone during emergencies.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "How do you allocate guides and porters in a group?",
+      "answer": "<p>We allocate one guide for groups of up to 7 participants. For groups of over 7 participants, we allot an associate guide. As per the size of the group, we may add more guides or divide them into sub-groups.</p>\n<p>We provide one porter for every two clients. Two clients’ duffel bags will be carried by one porter. The weight limit is 25 kg (55 lbs) or 12.5 kg (27.56 lbs) for each client. For an additional cost, we can arrange for one porter to carry one participant’s duffel.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "Is Ace the Himalaya's staff insured?",
+      "answer": "<p>Our company insures all our trekking staff members, including guides, cooks, Sherpa, and porters. Please browse through our <a href=\"/company/legal-document/\">legal docment page</a> to view insurance details.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "What vaccinations will I need?",
+      "answer": "<p>While no vaccinations are strictly mandatory for travel to Nepal, it is highly advisable to take precautionary measures to protect your health. To ensure a safe and enjoyable trip, we recommend the following vaccinations: Routine Vaccines, Malaria, Japanese Encephalitis, Hepatitis A, Hepatitis B, Typhoid, Rabies, Cholera, etc.</p>\n<p>It is also helpful if you inform us of any medical condition that is relevant so we may convey this information in the event of an emergency. Ace the Himalaya keeps your medical condition confidential unless treatment is necessary.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "What if I am very sick in the mountain?",
+      "answer": "<p>Our guides are 24 hours available for the services during the trek. They are trained to use first aid kit and have knowledge to use Oxy meter. They are very much aware that higher the altitude the oxygen level gets lesser so to get updated on the oxygen level of our client and to know whether they are fit enough or needs extra precautions to continue.</p>\n<p>Guides carry local sim cards both Nepal Telecom and Ncell in order to update whereabouts and situation of our every client. During the time of emergency our guides are alert and keeps updated to head office in Kathmandu that is available 24 /7 to arranging from horse to mules or helicopters in the must needed cases especially when client is seriously sick in the mountain and needed to be hospitalized.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "Do you guys have a PAC (Portable Altitude Chamber)?",
+      "answer": "<p>Yes, we have access to a portable altitude chamber in case of an emergency. It is not essential to carry during the trek. Though, we can use arrange it upon request for an extra cost of USD 200.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "How are acclimatization and altitude related?",
+      "answer": "<p>Air at higher elevations has less oxygen available. To avoid altitude sickness, acclimatization days and slow climbs are recommended at higher elevations. Along the trek, you’ll be assisted by our professional guides in recognizing and preventing altitude sickness.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "What kind of trekking boot would be best for the trek?",
+      "answer": "<p>An important piece of equipment is your trekking boots. Invest in a durable and comfortable pair, preferably with water-proof lining. Boots that provide ankle support on rough ground and have stiff soles are recommended.</p>"
+    },
+    {
+      "group": "Health and Safety",
+      "question": "What is necessary for sun protection during the trek?",
+      "answer": "<p>Even when the sun isn’t shining, sun protection is essential. UV rays are reflected by the snow and the harshness of the sun will damage your skin before you notice it at high elevations. Therefore, proper clothing and sunblock are necessary. Hat, sunscreen, sunglasses, clothes, etc. are vital for sun protection.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "What is your cancellation policy?",
+      "answer": "<p>Notice should be provided 20 days before the trip start date in case of cancellation. The trip can be canceled for justifiable reasons. Once the trip is canceled, a fee of 20% of the trip cost is retained for administrative costs.</p>\n<p>However, the trip amount is entirely non-refundable if the cancellation is not made before the 20 days as per our terms and conditions. For submitting a claim to your insurance company after the cancellation, we can assist with documentation such as a receipt of monies paid. Refund will not be provided for unused accommodation in case of trip cancellation caused by personal reasons/sickness/weather.</p>\n<p>More information about our cancellation policy can be found here in <a href=\"/terms-and-conditions/\">Terms and Conditions</a> page.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "Do I need to tip my guide and porter? How much would that be?",
+      "answer": "<p>Tipping is both expected and appreciated, and it reflects your satisfaction and enjoyment of the trek. We recommend tipping based on the number of participants in your trekking group and the duration of the trek. As a general guideline, consider allocating at least 10% of your total trek cost for tipping. Detailed tipping recommendations for your guides and porters will be provided during our pre-trip briefing in Kathmandu.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "Is there any communication while we are trekking?",
+      "answer": "<p>Yes. The guides carry local cell phones, so you can use their cell phones if necessary and reimburse them. Assuming you have brought your cell phone, you can obtain a local SIM card and use it. Our guides or representatives can help you get a local SIM card after your arrival. There is the availability of Wi-Fi at most teahouses for an additional cost. We utilize satellite telephones for emergencies.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "Does it cost an extra amount if I am a solo traveler?",
+      "answer": "<p>If you are a solo traveler and book one of our published dates, there is no additional fee. If you sign up for a private trip, you will be charged an additional fee.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "Is there a provision for a refund policy if I don't accomplish the trek?",
+      "answer": "<p>Trekkers occasionally fail to complete the journey for medical or personal reasons. In this situation, be aware that we do not issue any refunds for products purchased or unused trek days. We must pay our administration staffs, guides, and porters, purchase trekking permits, and all other booked accommodations in advance, so our expenses remain the same.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "Who else will be joining my trekking group?",
+      "answer": "<p>If there are any, you will be allocated to a trekking group. The details of the personal data of your group members cannot be disclosed. However, feel free to contact us if you have queries about other trekkers in the group and we shall give you a general idea of the ages, nationality, and sex of your group members. Chances are you will be trekking with others unless you have booked a private trip.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "Can I add extra days to my trekking trip?",
+      "answer": "<p>You can extend your trekking trip for an additional cost. Potential arrangements will be made if we get a request from your guide. This is applicable for private or solo trips as the itinerary can be easily adjusted. The addition of extra days is bound by time when you are in a group. Therefore, discuss with your group and guide, what changes can possibly be made.</p>"
+    },
+    {
+      "group": "Practical Matters",
+      "question": "I want to extend my holiday, any recommendations?",
+      "answer": "<p>Yes, you can extend your holiday. Ace the Himalaya offers many options and alternatives for your holiday extension. For more information, you can visit our <a href=\"/activity/day-trips/\">Day trips</a> pages.</p>"
+    },
+    {
+      "group": "Transportation and Flights",
+      "question": "Do I need to book my international flights for the travel to Nepal?",
+      "answer": "<p>Yes, you must book your international flights. We are a local agency and do not make international flight arrangements. You can easily browse through flight tickets in airlines sites to book ones most feasible for you.</p>"
+    },
+    {
+      "group": "Transportation and Flights",
+      "question": "What form of transportation do you utilize?",
+      "answer": "<p>We utilize private tourist vehicles for touring, city visits, and airport pickups. Based on the group size, we use cars, minibusses, or vans. We use 4WD SUVs when necessary.</p>"
+    }
+  ],
+  "good_to_know_intro": "",
+  "different": {
+    "title": "Our CSI with Sambhav Nepal",
+    "body": "<p>Ace the Himalaya supports the communities that make tourism in Nepal possible. Since 2007, we have partnered with <a href=\"https://www.sambhavnepal.org/\">Sambhav Nepal</a> a local NGO, founded by our MD &amp; CEO Prem Khatry, supporting education, health, women’s empowerment, disaster relief, and <a href=\"/nepal/voluntourism-nepal/\">community volunteer programs</a>.</p>\n<p><strong>Sambhav Nepal Major Works (Till October 2026)</strong></p>\n<ul>\n<li>Supported 25,000+ students in Gorkha District community schools with winter clothing, school bags, and other supplies.</li>\n<li>Established and supported 10 health laboratories, benefiting 230,000+ people.</li>\n<li>Empowered 8,000+ women through cultural promotion and livelihood development projects.</li>\n<li>Provided 13 ambulances and served as a frontline responder during the 2015 earthquake, COVID-19, floods, landslides, and other disasters.</li>\n<li>Supported 34+ students in pursuing PCL-level higher education.</li>\n<li>Built or supported 75+ houses for earthquake-affected households, and rebuilt school buildings and hostels benefiting 4,500+ students.</li>\n</ul>"
+  },
+  "notices": [],
+  "gallery": [
+    {
+      "path": "imports/yala-peak-climbing/yala-peak-expedition.jpg",
+      "alt": "Yala Peak climbing"
+    },
+    {
+      "path": "imports/yala-peak-climbing/DSC2626.jpg",
+      "alt": "Kyanjin Gompa"
+    },
+    {
+      "path": "imports/yala-peak-climbing/IMG_6119_1.jpg",
+      "alt": "Kyanjin Exploration"
+    },
+    {
+      "path": "imports/yala-peak-climbing/IMG_0313_1.jpg",
+      "alt": "Kyanjin"
+    },
+    {
+      "path": "imports/yala-peak-climbing/IMG_0544_1.jpg",
+      "alt": "Kyanjin Cheese Factory"
+    }
+  ],
+  "card_image": "imports/yala-peak-climbing/yala-peak-expedition-thumbnail.jpg",
+  "reviews": [
+    {
+      "name": "Alice W",
+      "title": "ABC trek",
+      "url": "https://www.acethehimalaya.com/testimonial/abc-trek-3/",
+      "body": "We had a fantastic experience trekking to Annapurna Base Camp with Ace Himalayas. From start to finish, everything was so well organised, and we always felt safe and well cared for. A special thank you to our wonderful guide, Milan, and our porter, Ting Ting. They were both incredibly kind, caring and friendly, and their English was fantastic. They made the trek so much more enjoyable, and we loved learning Nepalese card games from them along the way! We were sometimes the only guests staying at the tea houses, which made the experience feel really special. The local families welcomed us so warmly, and it gave us a wonderful opportunity to experience the genuine hospitality of Nepal. Milan and Ting Ting went above and beyond to make our trek memorable. We are so grateful for their company, kindness and support throughout the journey. We would highly recommend Ace Himalayas to anyone considering trekking in Nepal!"
+    },
+    {
+      "name": "Novy C",
+      "title": "We made it",
+      "url": "https://www.acethehimalaya.com/testimonial/we-made-it/",
+      "body": "It was indeed a survival trek and we enjoyed every minute of it. Despite the obstacles- landslides, river crossing, narrow and rocky roads and the 4 elements of nature- we succeeded and finished our trekWe cannot do it without our supportive guide Raj and friends Ramish, Kalish and Kalikha. They were very helpful in meeting our goal and needs. Despite all the challenges every trek can encounter, Raj faced them with well."
+    },
+    {
+      "name": "Denzel",
+      "title": "Great support from the team throughout the hike",
+      "url": "https://www.acethehimalaya.com/testimonial/great-support-from-the-team-throughout-the-hike/",
+      "body": "booked the trip only a few weeks prior and was unprepared for the trip. However, I did not suffer due to my unpreparedness due to the team that I went with Pasang as a guide was great as he would check in with me regularly to know how I was feeling at higher altitudes and suggested ways to improve my current issues with the altitude. The porters Lochon and Krishna were very helpful and attentive to me as well especially during the last stretch to EBC, following closely to me and guided me through every step."
+    },
+    {
+      "name": "Mrittika K",
+      "title": "EBC – Solo Trek",
+      "url": "https://www.acethehimalaya.com/testimonial/ebc-solo-trek/",
+      "body": "I recently completed the Everest Base Camp trek as a solo female traveler with Ace the Himalaya, and I genuinely could not have asked for a better experience. Ace the Himalaya Ace was incredibly reliable and well organized from beginning to end. My airport pickup was on time, the hotels and tea houses were well arranged, and I appreciated having early flights to and from Lukla. I also loved Ace’s focus on sustainability, particularly providing filtered drinking water throughout the trek, something I noticed many trekkers with other companies had to manage themselves. Most importantly, as a woman traveling alone, I felt completely safe and well cared for throughout the journey. My Guide — Sushant Neupane Sushant is both a terrific guide and an exceptionally kind human being. He always respected my preferences, including letting me choose when I wanted to start each morning, and checked on both my physical and mental wellbeing every day. When I developed mild altitude sickness, he helped me manage it and closely monitored my recovery. His attention to detail was incredible. I once mentioned that I don’t like potatoes, and afterward he remembered to tell every tea house not to serve them with my meals. He learned exactly how strong I liked my coffee and would sometimes make it for me in the mornings. He also always tried to get me the best available room, even securing me a complimentary upgrade in Dingboche. Sushant consistently went beyond what was expected. On our 4 a.m. Kala Patthar hike, despite feeling under the weather himself, he came with me, lent me his trekking pole, and stayed at the summit for as long as I wanted despite being extremely cold. On my final trekking day, when I was exhausted, he insisted on carrying my daypack in addition to his own. What impressed me most was that his kindness extended to people who weren’t even his clients. He routinely helped friends I made along the trail with meals, flights, and logistics, to the point that one joked Sushant had “adopted everyone.” At Base Camp, he encouraged other solo trekkers, offered to take their photos, gave them guidance, and helped monitor their oxygen levels simply because they needed help. His knowledge of the Himalayas is also fantastic. He identified seemingly every mountain I asked about and shared history, facts, folklore, and plenty of funny stories along the way. And when I casually told him that petting a baby yak would be the cherry on top of my perfect trip, he somehow made that happen too! Even after my trek ended, he helped arrange a spa appointment for me and secured me a discount. If I return to Nepal for another trek, I would absolutely want Sushant as my guide again. My Porter — Tek Magar Tek was equally wonderful. My luggage always seemed to arrive before I did, and I never once had to wait for it. He speaks great English, regularly checked that I was doing okay, and was always dependable and kind. He even joined us at Everest Base Camp and on our acclimatization hike above Dingboche when he didn’t need to carry my luggage, simply to accompany us. I really appreciated getting to know him beyond his role as my porter. Everest Base Camp was one of the most incredible experiences of my life, and Sushant and Tek were a huge part of what made it so special. I came to Nepal alone, but I never felt alone in the Himalayas."
+    },
+    {
+      "name": "Paul B",
+      "title": "60th. Birthday at EBC",
+      "url": "https://www.acethehimalaya.com/testimonial/60th-birthday-at-ebc/",
+      "body": "I booked a EBC trek for my 60th Birthday early September with ACE the Himalayas , everything was perfect from the moment I landed in Kathmandu until the tour ended. My guide. Sunil Neupane and my porter Jabon magar were. Both excellent, they made it so I arrived at EBC on my birthday and even brought a cake to base camp where they sung happy birthday and I cut the cake. Also the sky’s were blue so it was prefect . I would highly recommend Ace the Himalayas and Sunil and Jabon who where the prefect guides and went above what was needed to ensure I was safe and made it to EBC."
+    },
+    {
+      "name": "Joe S",
+      "title": "Recommend to anyone and everyone who reads this!",
+      "url": "https://www.acethehimalaya.com/testimonial/recommend-to-anyone-and-everyone-who-reads-this/",
+      "body": "We had a fantastic trip. We went very early in the season (the first trek) and pretty much had the mountain to ourselves. It was incredibly well organised, with great accommodation. Sunil Ghale was our guide and he was very helpful with his advice about food choices, clothing and altitude sickness! I also appreciate how Sunil was on hand to video me proposing to my girlfriend in front of Everest – he really went above and beyond for us! Bikas and Lopchan were our porters and were very friendly and lugged around a lot of weight at high altitude! Bikas also took us up to Kalar Patthar for sunrise where we saw Everest in all its glory! All the staff at Ace the Himilayas made us feel safe and ensured the trip was seamless from start to finish. I would strongly recommend this trek to anyone and I hope you have the pleasure of going with our guide and porters."
+    },
+    {
+      "name": "Stuart C",
+      "title": "Amazing trip to EBC with Ace the Himalayas",
+      "url": "https://www.acethehimalaya.com/testimonial/amazing-trip-to-ebc-with-ace-the-himalayas/",
+      "body": "Ace the Himalayas was an awesome company to go with and deal with. Their attention to detail was exceptional. Quick to answer questions prior and during the trip and were able to pivot to our every need. Susant was our main guide but then we split part way through and went with Soman and Deepak. I cannot thank the 3 of them enough. I became ill on the way back from EBC and Deepak was there all the way with me as well as Soman. Susant from a distance always made sure everything was okay. Delays at either end (due to Lukla weather) was handled really well by the 3 of them – professional, respectful, attentive and we had a laugh! I couldn’t have wanted anymore from the 3 of them or Ace – and the accommodation and food was exceptional, far above my expectations. Thanks to Ace and particularly Susant, Deepak and Soman"
+    },
+    {
+      "name": "Holly M",
+      "title": "Amazing!! Highly recommend!",
+      "url": "https://www.acethehimalaya.com/testimonial/amazing-highly-recommend/",
+      "body": "Amazing experience!! Our guide Raj was fantastic, alongside his assistant guide and a fabulous team of porters. They made sure we were kept safe at high altitude, and made it a once in a lifetime experience!"
+    },
+    {
+      "name": "Faith Rose X",
+      "title": "Highest Hiking",
+      "url": "https://www.acethehimalaya.com/testimonial/highest-hiking/",
+      "body": "Rose X My first of many experiences in Nepal. I truly enjoyed the challenge and Ace the Himalaya was well organized and made it easy for me to concentrate on the hike as all details were well taken care of. Janardan our kind was knowledgeable, caring and took care of all the details and kept us well informed. Janardan is the best trekking guide and the best Sherpa. He was like our friend and family was taking very good care of us. We all will miss him. We loved our Porters Indra and Basil. They worked hard with a smile and always accommodating."
+    },
+    {
+      "name": "Mark H",
+      "title": "Outstanding Experience with Ace the Himalaya",
+      "url": "https://www.acethehimalaya.com/testimonial/outstanding-experience-with-ace-the-himalaya/",
+      "body": "We had a great experience with Ace the Himalaya. Our guide, Ram, was outstanding. He shared his extensive knowledge of the area, trek and mountains. He supported us in time of need. He provided excellent guidance. In addition, our porters were wonderful, consistently going above and beyond to help us out."
+    },
+    {
+      "name": "Wannapa E",
+      "title": "Very professional company with excellent guides",
+      "url": "https://www.acethehimalaya.com/testimonial/very-professional-company-with-excellent-guides/",
+      "body": "Very professional company from start to finish. Everything was well organized, and they were extremely helpful with everything along the way. Our guide, Ram, was outstanding – calm, experienced, and always focused on our safety and well-being. He adjusted the pace perfectly and made sure everyone felt good throughout the trek. The porters were also incredible – hardworking and always positive. Highly recommended."
+    },
+    {
+      "name": "Sven L",
+      "title": "Amazing experience",
+      "url": "https://www.acethehimalaya.com/testimonial/amazing-experience-16/",
+      "body": "Very good experience, thanks to Sunil, Kalika and Bir! Would recommend booking with Ace for the Manaslu circuit trek and hopefully you’ll get these guys for your trek!"
+    }
+  ],
+  "video_reviews": [],
+  "related": []
+}

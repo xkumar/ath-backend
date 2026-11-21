@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Payments;
+
+/** What each booking email says until someone edits it in the dashboard. */
+class EmailDefaults
+{
+    public const KEYS = ['booking_paid', 'staff_booking_paid', 'payment_failed', 'staff_payment_failed'];
+
+    public static function get(string $key): array
+    {
+        return self::all()[$key] ?? throw new \InvalidArgumentException("Unknown email template: $key");
+    }
+
+    public static function all(): array
+    {
+        return [
+            'booking_paid' => [
+                'key' => 'booking_paid', 'name' => 'Booking confirmation (to the traveler)', 'audience' => 'customer', 'is_active' => true,
+                'description' => 'Sent to the lead traveler as soon as the bank confirms the deposit. It is their receipt.',
+                'to' => '{email}', 'reply_to' => '{admin_email}',
+                'subject' => 'Your deposit is received: {trip}',
+                'body' => '<h2>Thank you, {first_name}. Your trip is reserved.</h2>'
+                    .'<p>We received your deposit for <strong>{trip}</strong>. A member of our team will be in touch within 24 hours with the next steps. Please keep this email as your receipt.</p>'
+                    .'{all_details_masked}'
+                    .'<p>The balance of <strong>{balance}</strong> is paid at your pre-trip meeting in Kathmandu, or online later. For your safety, passport numbers are partly hidden in this email.</p>'
+                    .'<p>Questions? Just reply to this email and it reaches our team.</p>',
+            ],
+            'staff_booking_paid' => [
+                'key' => 'staff_booking_paid', 'name' => 'New booking alert (to your team)', 'audience' => 'staff', 'is_active' => true,
+                'description' => 'Sent to your team when a deposit is paid. It carries every detail of the booking.',
+                'to' => '{admin_email}', 'reply_to' => '{email}',
+                'subject' => 'New booking {booking_reference}: {trip}, {pax} traveler(s), {start_date}',
+                'body' => '<h2>New paid booking {booking_reference}</h2>'
+                    .'<p><strong>{lead_name}</strong> paid the deposit for <strong>{trip}</strong>, {dates}, {pax} traveler(s).</p>'
+                    .'{all_details}'
+                    .'{booking_button}',
+            ],
+            'payment_failed' => [
+                'key' => 'payment_failed', 'name' => 'Payment did not go through (to the traveler)', 'audience' => 'customer', 'is_active' => true,
+                'description' => 'Sent to the lead traveler when the bank declines or the customer cancels the payment. It tells them we have their details and will contact them.',
+                'to' => '{email}', 'reply_to' => '{admin_email}',
+                'subject' => 'We have your information: {trip}',
+                'body' => '<h2>We have your information</h2>'
+                    .'<p>Hi {first_name}, thank you for booking <strong>{trip}</strong> ({dates}). Your deposit payment did not go through, and <strong>no money was taken</strong>.</p>'
+                    .'<p>We have all the details you entered, so you do not need to fill in the form again. Our team will contact you shortly with an alternative payment method.</p>'
+                    .'<p>Questions? Just reply to this email and it reaches our team.</p>',
+            ],
+            'staff_payment_failed' => [
+                'key' => 'staff_payment_failed', 'name' => 'Payment failed: follow up (to your team)', 'audience' => 'staff', 'is_active' => true,
+                'description' => 'Sent to your team when a traveler\'s payment is declined or cancelled, so someone can contact them with another way to pay.',
+                'to' => '{admin_email}', 'reply_to' => '{email}',
+                'subject' => 'Follow up needed: {trip}, {lead_name}, payment failed',
+                'body' => '<h2>Payment failed: please contact {lead_name}</h2>'
+                    .'<p><strong>{lead_name}</strong> filled in the booking form for <strong>{trip}</strong>, {dates}, {pax} traveler(s), but the deposit payment did not go through. {failure_reason}</p>'
+                    .'<p>They were told that our team will contact them with an alternative payment method. Nothing was charged and no seats were taken.</p>'
+                    .'{all_details}'
+                    .'{booking_button}',
+            ],
+        ];
+    }
+
+    /** The tags an editor can use, grouped for the help box. */
+    public static function tagHelp(): array
+    {
+        return [
+            'Whole sections (every detail)' => [
+                '{all_details}' => 'Everything: booking, travelers (full), extras, price and payment',
+                '{all_details_masked}' => 'The same, with passport numbers partly hidden (for the traveler)',
+                '{booking_details}' => 'Reference, trip, dates, group size, how they found us, notes',
+                '{travelers}' => 'Every traveler: name, email, phone, gender, birth date, nationality, passport',
+                '{travelers_masked}' => 'The same with passport numbers partly hidden',
+                '{addons}' => 'Chosen extras',
+                '{price_breakdown}' => 'Price per person, extras, discount, total, deposit, fee, balance',
+                '{payment_details}' => 'Payment reference, bank reference, amount charged, date',
+            ],
+            'Buttons' => [
+                '{booking_button}' => 'Gold button to the booking in the dashboard (for your team)',
+                '{retry_button}' => 'Gold button back to the trip page (to try booking again)',
+            ],
+            'Single values' => [
+                '{booking_reference}' => 'ATH-XXXXXX', '{payment_reference}' => 'PAY-...', '{lead_name}' => '', '{first_name}' => '', '{email}' => 'Lead traveler email',
+                '{phone}' => '', '{nationality}' => 'Lead traveler nationality', '{trip}' => 'Trip name', '{dates}' => 'Mar 1, 2027 to Mar 14, 2027', '{start_date}' => '', '{end_date}' => '',
+                '{pax}' => 'Number of travelers', '{total}' => 'Trip total', '{deposit}' => 'Deposit', '{fee}' => 'Card processing fee', '{paid}' => 'Charged to the card',
+                '{balance}' => 'Balance still due', '{promo_code}' => '', '{source}' => 'How they found us', '{notes}' => 'Notes from the traveler', '{failure_reason}' => 'Why the payment failed',
+                '{booking_url}' => 'Dashboard link', '{trip_url}' => 'Trip page link', '{admin_email}' => 'Team address from Ace settings', '{site_name}' => '',
+            ],
+        ];
+    }
+}

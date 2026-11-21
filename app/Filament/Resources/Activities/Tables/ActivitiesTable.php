@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Filament\Resources\Activities\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\RestoreBulkAction;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Table;
+
+class ActivitiesTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->defaultSort('sort')
+            ->columns([
+                \Filament\Tables\Columns\ImageColumn::make('image'),
+                \Filament\Tables\Columns\TextColumn::make('name')->searchable(),
+                \Filament\Tables\Columns\TextColumn::make('destination.name')->sortable(),
+                \Filament\Tables\Columns\TextColumn::make('slug'),
+                \Filament\Tables\Columns\TextColumn::make('trips_count')->counts('trips')->label('Trips'),
+                \Filament\Tables\Columns\IconColumn::make('is_active')->boolean()
+            ])
+            ->filters([
+                \Filament\Tables\Filters\TrashedFilter::make(),
+            ])
+            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), \Filament\Actions\EditAction::make(), \App\Filament\Resources\Activities\ActivityResource::duplicateAction()])
+            ->toolbarActions([\Filament\Actions\BulkActionGroup::make([\Filament\Actions\DeleteBulkAction::make()])]);
+    }
+}

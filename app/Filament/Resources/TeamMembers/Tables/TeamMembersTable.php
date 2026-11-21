@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Filament\Resources\TeamMembers\Tables;
+
+use Filament\Tables\Table;
+
+class TeamMembersTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->defaultSort('sort')
+            ->reorderable('sort')
+            ->columns([
+                \Filament\Tables\Columns\ImageColumn::make('photo')->circular(),
+                \Filament\Tables\Columns\TextColumn::make('name')->searchable(),
+                \Filament\Tables\Columns\TextColumn::make('designation'),
+                \Filament\Tables\Columns\TextColumn::make('categories')->badge()->formatStateUsing(fn ($state) => \App\Models\TeamMember::CATEGORIES[$state] ?? $state),
+                \Filament\Tables\Columns\IconColumn::make('is_active')->boolean()
+            ])
+            ->filters([
+                \Filament\Tables\Filters\TrashedFilter::make(),
+            ])
+            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), \Filament\Actions\EditAction::make(), \App\Filament\Resources\TeamMembers\TeamMemberResource::duplicateAction()])
+            ->toolbarActions([\Filament\Actions\BulkActionGroup::make([\Filament\Actions\DeleteBulkAction::make()])]);
+    }
+}

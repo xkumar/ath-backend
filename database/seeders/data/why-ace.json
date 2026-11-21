@@ -1,0 +1,186 @@
+[
+ {
+  "title": "Local Himalayan Experts",
+  "icon": "why-mountain",
+  "description": "<p>To provide you with an authentic Nepalese experience, our local experts are residents of the places we offer travel to and only work for Ace the Himalaya. To ensure that every part of your journey is enjoyable and memorable, our office staff and skilled crews are always on hand.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "High Standard of Safety prioritized",
+  "icon": "why-shield",
+  "description": "<p>Your safety is our top priority. Our guides and staff are trained in first aid to take care of you throughout the journey. Safety in the mountains is taken very seriously. The guides constantly govern the rate of ascent during high-altitude trekking to ensure you are well acclimatized before climbing higher. Precautions are utilized to prevent high altitude sickness.</p><p>Using reputable cell networks and satellite phones, our home office in Kathmandu is in constant contact with trekking guides. We keep an eye on every detail, including any weather that may impact your trek. When necessary, evacuation by helicopter or assistance via pony is arranged. To prevent illness, we make sure that food while trekking is fresh and hygienically prepared.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Unbeatable Value",
+  "icon": "why-tag",
+  "description": "<p>Ace the Himalaya works with various local experts who make it possible to provide better pricing, more flexible booking options, and liberal cancellations/ postponement policies. We at Ace, believe this provides unbeatable values to our trips while ensuring you have the greatest experience.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Top-Notch Service",
+  "icon": "why-star",
+  "description": "<p>Our knowledgeable, skilled teams are at your disposal to give you the best possible experience. We collaborate with service providers who not only offer first-rate service but also strive to have a positive influence on the community.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Ecotourism",
+  "icon": "why-leaf",
+  "description": "<p>Our practices continue to deliver improved ways of traveling by minimizing our impact on the environment. Ace the Himalaya is one of the few Travelife Certified companies in Nepal that follow the principles of sustainability in tourism.</p><p>We are committed to organizing ethical excursions in the most socially and environmentally responsible way possible. A new addition to our efforts towards sustainability is the use of  water filters or water purification tablets during our Nepal treks to avoid the one-time use of plastic water bottles.</p><p>As a member of the Adventure Travel Conservation Fund (ATCF), Ace the Himalaya actively supports global conservation efforts. Demonstrating this commitment, we have donated an Everest Base Camp trek for one person to the 2025 ATCF Auction, helping fund projects that protect threatened communities, cultures, and wild places around the world.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Socially Responsible",
+  "icon": "why-heart",
+  "description": "<p>Ace believes in giving back to the communities through various charity works and encouraging local participation in social causes.</p>",
+  "emphasis": [
+   {
+    "icon": "why-heart",
+    "title": "Sambhav Nepal",
+    "description": "<p>We provide logistic support and collaborate with a non-profit organization called Sambhav Nepal.  Sambhav’s projects include maintenance of school buildings, building toilets, drinking water facilities, sponsoring the education of students from disadvantaged backgrounds, etc. in Nepal’s remote villages. The Ace team has assisted the victims of the 2015 earthquake and supported those affected by COVID-19 in Nepal.</p>",
+    "show_as": "row"
+   },
+   {
+    "icon": "why-globe",
+    "title": "Support Rotary International",
+    "description": "<p>Ace the Himalaya together with Rotary International takes many initiatives to help the community. We organize logistics for teacher training and trekking trips for the Rotarians of rotary clubs in Australia and Canada. In addition, we have contributed to the annual Kalamalka Rotary Dream Auction in the years 2017, 2018, and 2019 where funds were raised through our trip donations. Our managing director Prem Khatry is a Rotarian who also served as the president of the Rotary Club of Mount Everest from 2021-2022.</p>",
+    "show_as": "row"
+   },
+   {
+    "icon": "why-users",
+    "title": "Voluntourism",
+    "description": "<p>We design trips to mobilize coordinated efforts to advance the idea of “travel with a cause” to complement the common objective of community development. The voluntourism program consists of activities like teaching in a school, renovating the physical structure of school buildings and houses, working in the field with the local farmers, and providing medical attention in the local health post.</p>",
+    "show_as": "row"
+   }
+  ]
+ },
+ {
+  "title": "Ethical Treatment of Employees",
+  "icon": "why-team",
+  "description": "<p>Ace the Himalaya believes in sustainable and responsible tourism practices to create a positive impact on team members, clients, and the community. We understand that if we take care of our staff, they will take care of our clients.</p>",
+  "emphasis": [
+   {
+    "icon": null,
+    "title": "Proper Training",
+    "description": "<p>Ace believes regular training for our team is important for efficiency. Hence, Routine language and first aid training are provided to our guides and porters. Furthermore, our excellent team of guides is licensed and trained by top institutions dedicated to producing skilled travel professionals. For the sake of the porters’ safety, we restrict the total weight they can carry to 30 kg. Over time, our porters receive instruction and training to assume the responsibilities of a guide.</p>",
+    "show_as": "col"
+   },
+   {
+    "icon": null,
+    "title": "Well-equipped staff",
+    "description": "<p>We provide accommodation to our crews, with tents and/or sleeping gear during the trek. Staff and guides are outfitted with appropriate clothing, required gear, and equipment for each season and altitude, ensuring protection from cold, rain, and snow.</p>",
+    "show_as": "col"
+   }
+  ]
+ },
+ {
+  "title": "Guaranteed Departures",
+  "icon": "why-check",
+  "description": "<p>Ace offers guaranteed departure dates. Once a booking is confirmed, the trip is guaranteed to run, regardless the quantity of participants. Furthermore, Ace runs the trips even if a single booking is made except for a few selected trips where a minimum of 2 participants is required. If the fixed departure dates do not work for your schedule, please let us know so we can offer alternative individualized departure dates. This often suits couples or families that would prefer a private tour.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Easy booking",
+  "icon": "why-booking",
+  "description": "<p>Booking is made easy through our sales team in Nepal as well as international representatives in Australia, Indonesia, Switzerland, the UK, and the USA who work actively to book and promote trips making the procedure quick and convenient. You can chat with our representatives for any concerns/queries you may have. For Ace, financial data is kept secured as we utilize WeTravel, a fully secure payment platform for a convenient online payment process.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Fast response time",
+  "icon": "why-clock",
+  "description": "<p>Our head office in Kathmandu, Nepal operates 6 days a week. In addition, we have 24-hour customer support for inquiries. Furthermore, clients can be in direct contact with our national and international sales representatives. We answer emails within one business day and frequently answer social media inquiries on the same day.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Award-Winning Company",
+  "icon": "why-users",
+  "description": "<table><thead><tr><th>Year</th><th>Award</th></tr></thead><tbody><tr><th>2026</th><td>Our Everest Base Camp Trek was honored with the Travelers’ Choice Best of the Best Award in the Nature &amp; Outdoor Things to Do category from Tripadvisor, an award given to fewer than 1% of over 8 million listings on the platform.</td></tr><tr><th>2025 · 2024 · 2022</th><td>We have also won the Travelers’ Choice Best of the Best Award for our Everest Base Camp Trek in 2025, 2024, and 2022, further strengthening our position among the world’s top travel experiences.</td></tr><tr><th>2020 · 2023</th><td>In 2020 and 2023, we were honored with the Travelers’ Choice Award from Tripadvisor.</td></tr><tr><th>2012 – 2019</th><td>From 2012 to 2019, we consistently received the Certificate of Excellence from Tripadvisor, reflecting the strong trust and satisfaction of our clients.</td></tr><tr><th>Also</th><td>In addition, we have received various national tourism honors from regional government organizations, along with numerous local awards from government institutions within the country.</td></tr></tbody></table>",
+  "emphasis": []
+ },
+ {
+  "title": "Filtered Drinking Water: More Savings",
+  "icon": "why-drop",
+  "description": "<p>On most of our treks, we provide a Katadyn water filter. Wherever running water is available along the trail, our guides will provide you with filtered drinking water, so you never have to buy single-use plastic bottles, which are hard to dispose of in remote mountain villages. It is one of the ways we put our Travelife Certified sustainability standards into practice.</p><p><em>Please note: In places where running water is not available for filtration, you can buy boiled or bottled water from the teahouses.</em></p>",
+  "emphasis": [
+   {
+    "icon": "why-drop",
+    "title": "Less plastic waste",
+    "description": "<p>Every refill from the filter means one less plastic bottle carried, burned, or left behind in the mountains.</p>",
+    "show_as": "col"
+   },
+   {
+    "icon": "why-coins",
+    "title": "Real savings",
+    "description": "<p>Bottled water gets more expensive the higher you climb, so depending on your trek, the filter can save you USD 50 to USD 200 on drinking water.</p>",
+    "show_as": "col"
+   },
+   {
+    "icon": "why-support",
+    "title": "Effortless for you",
+    "description": "<p>Our guides do the refilling for you. If you’d like, they can also teach you how to use the filter so you can refill your own bottle.</p>",
+    "show_as": "col"
+   }
+  ]
+ },
+ {
+  "title": "Group Discounts",
+  "icon": "why-percent",
+  "description": "<p>For group Travelers, Ace offers discounts based on the quantity of individuals in your group. The group’s pooled costs for the services enables clients for a planned vacation with us while taking advantage of the discounts.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Pre-booked Domestic Flights",
+  "icon": "why-plane",
+  "description": "<p>All your trip flights within our destination countries are pre-booked a few months in advance to avoid any last-minute hassle. We have a well-maintained relationship with domestic airlines, which works in our favor to obtain early tickets and book the best flights. This is an advantage when it comes to flights to and back from Lukla which are hard to secure during the peak trekking season.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Recommended by Independent Travelers",
+  "icon": "why-thumb",
+  "description": "<p>Travelers’ recommendations of Ace the Himalaya can be seen over trusted travel sites like TripAdvisor, Google, Facebook, Trustpilot, and so on. Genuine experiences and feedback from our clients rank at the highest of numbers on Tripadvisor.</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Fully Insured, Fully Protected",
+  "icon": "why-umbrella",
+  "description": "<p>Ace the Himalaya is backed by Public Liability Insurance for our clients. We also insure our office team, trekking leaders, and porters against accidents, medical expenses, and emergency high-altitude evacuation</p>",
+  "emphasis": []
+ },
+ {
+  "title": "Fully-Licensed Operator",
+  "icon": "why-doc",
+  "description": "<p>Ace the Himalaya is the trade name of Ace the Himalaya Trekking Pvt. Ltd. and Ace the Himalaya Tours &amp; Travels Pvt. Ltd., both authorized and government-licensed trekking and tour operators in Nepal. We are committed to providing safe, reliable, and memorable travel experiences, so you can book your adventure with complete confidence.</p><p>We are a proud member of the Trekking Agencies’ Association of Nepal (TAAN), the Nepal Mountaineering Association (NMA), the Pacific Asia Travel Association (PATA), and the Adventure Travel Trade Association (ATTA).</p><p><a href=\"/legal-documents/\">View our legal documents and affiliation page.</a></p>",
+  "emphasis": []
+ },
+ {
+  "title": "Guide-Porter Ratio",
+  "icon": "why-ratio",
+  "description": "<p>For every seven members in a trekking group, we assign one trekking guide and add assistant guides for groups over seven. One porter is assigned to every two trekkers. A porter is added for an odd number of participants. In the case of climbing, we have one climbing guide for every two climbers.</p>",
+  "emphasis": [
+   {
+    "icon": null,
+    "title": "1 : 7",
+    "description": "<p>trekking guide to trekkers</p>",
+    "show_as": "col"
+   },
+   {
+    "icon": null,
+    "title": "1 : 2",
+    "description": "<p>porter to trekkers</p>",
+    "show_as": "col"
+   },
+   {
+    "icon": null,
+    "title": "1 : 2",
+    "description": "<p>climbing guide to climbers</p>",
+    "show_as": "col"
+   }
+  ]
+ },
+ {
+  "title": "Beyond Nepal",
+  "icon": "why-globe",
+  "description": "<p>In addition to our tours and treks within Nepal, we offer trips to Bhutan and Tibet. Together with our team in Nepal, our local representatives in these places work to give you an unforgettable vacation experience wherever you decide to go.</p>",
+  "emphasis": []
+ }
+]
