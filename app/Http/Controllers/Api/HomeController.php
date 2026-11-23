@@ -309,13 +309,19 @@ class HomeController extends Controller
     {
         $file = fn ($v) => ($path = is_array($v) ? ($v[0] ?? null) : $v) ? Storage::url($path) : null;
         $poster = ($id = is_array($d['poster'] ?? null) ? ($d['poster'][0] ?? null) : ($d['poster'] ?? null)) ? Media::find($id) : null;
+        // a video chosen from the media library is used instead of an uploaded one
+        $library = function (string $key) use ($d) {
+            $id = is_array($d[$key] ?? null) ? ($d[$key][0] ?? null) : ($d[$key] ?? null);
+
+            return $id ? Media::find($id)?->url : null;
+        };
 
         return [
             'title' => $d['title'] ?? 'Premier Trekking Company in Nepal',
             'subtitle' => $d['subtitle'] ?? null,
             'search_placeholder' => $d['search_placeholder'] ?? 'Search trips',
-            'video' => $file($d['video'] ?? null),
-            'video_mobile' => $file($d['video_mobile'] ?? null),
+            'video' => $library('video_media') ?: $file($d['video'] ?? null),
+            'video_mobile' => $library('video_mobile_media') ?: $file($d['video_mobile'] ?? null),
             'poster' => $poster?->url,
             'trust' => collect($d['trust'] ?? [])->filter(fn ($t) => filled($t['value'] ?? null))
                 ->map(fn ($t) => ['value' => $t['value'], 'label' => $t['label'] ?? '', 'icon' => $this->trustIcon($t['icon'] ?? null)])->values()->all(),

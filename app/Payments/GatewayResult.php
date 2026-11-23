@@ -17,5 +17,6 @@ final class GatewayResult
         public ?string $providerRef = null, // the bank's own invoice / transaction number
         public ?string $reason = null,
         public array $raw = [],
+        public ?string $code = null,        // the bank's own word for the state, when it gave one (HBL: "PCPS", "A"...)
     ) {}
 }

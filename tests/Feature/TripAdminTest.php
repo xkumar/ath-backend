@@ -408,6 +408,12 @@ class TripAdminTest extends TestCase
     public function test_good_to_know_is_one_tab_with_an_intro_and_a_repeater_of_topics(): void
     {
         $trip = Trip::where('slug', 'langtang-valley-trek')->first();
+        $this->assertSame('Good to know', $this->getJson('/api/trips/'.$trip->slug)->json('data.good_to_know.title'));   // the default
+        Livewire::test(EditTrip::class, ['record' => $trip->id])->assertFormSet(['good_to_know_title' => 'Good to know']);
+        Livewire::test(EditTrip::class, ['record' => $trip->id])->fillForm(['good_to_know_title' => 'Before you go'])->call('save')->assertHasNoFormErrors();
+        $this->assertSame('Before you go', $this->getJson('/api/trips/'.$trip->slug)->json('data.good_to_know.title'));
+        Livewire::test(EditTrip::class, ['record' => $trip->id])->fillForm(['good_to_know_title' => ''])->call('save');
+        $this->assertSame('Good to know', $this->getJson('/api/trips/'.$trip->slug)->json('data.good_to_know.title'));   // empty = the default
         Livewire::test(EditTrip::class, ['record' => $trip->id])->fillForm([
             'good_to_know_intro' => '<p>Read before you book.</p>',
             'goodItems' => [['title' => 'How high?', 'body' => '<p>5,364 m</p>'], ['title' => 'Insurance', 'body' => '<p>Required.</p>']],
@@ -472,7 +478,7 @@ class TripAdminTest extends TestCase
 
         \Illuminate\Support\Facades\Http::assertSentCount(1);
         \Illuminate\Support\Facades\Http::assertSent(fn ($r) => $r->url() === 'http://site.test/api/revalidate/'
-            && $r->hasHeader('x-revalidate-secret', 'secret') && $r['tags'] === ['trip-langtang-valley-trek', 'page-find-trips', 'pages']);   // the Find trips page lists every trip
+            && $r->hasHeader('x-revalidate-secret', 'secret') && $r['tags'] === ['trip-langtang-valley-trek', 'page-find-trips', 'pages', 'sitemap']);   // the Find trips page lists every trip; the sitemaps list every address
     }
 
     public function test_nothing_is_sent_to_the_website_when_it_is_not_configured(): void

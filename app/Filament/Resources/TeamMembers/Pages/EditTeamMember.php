@@ -15,6 +15,7 @@ class EditTeamMember extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Actions\ImportTeamMemberFromSite::review(),
             \App\Filament\Actions\ViewOnSite::make(),
             \App\Filament\Resources\TeamMembers\TeamMemberResource::duplicateAction(),
             DeleteAction::make(),

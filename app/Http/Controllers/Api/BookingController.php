@@ -59,9 +59,21 @@ class BookingController extends Controller
     }
 
     /** Lets the thank-you page show the real result. Only the references, never personal details. */
-    public function status(string $reference): JsonResponse
+    public function status(string $reference, \App\Payments\Gateway $gateway, \App\Payments\PaymentProcessor $processor): JsonResponse
     {
         $p = Payment::where('reference', $reference)->with('booking')->firstOrFail();
+
+        // The customer is back from the bank's page. If the bank's own notification has not reached us yet, ask the bank now
+        // (at most every 8 seconds for a payment), so the result shows within seconds. The bank's answer, not the customer's redirect, decides.
+        if ($p->status === 'initiated' && $p->provider === 'hbl' && $gateway->name() === 'hbl' && (! $p->last_inquiry_at || $p->last_inquiry_at->lt(now()->subSeconds(8)))) {
+            $p->update(['last_inquiry_at' => now()]);
+            try {
+                $processor->apply($gateway->inquire($p), 'inquiry');
+                $p->refresh();
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
 
         return response()->json([
             'payment' => $p->status, 'kind' => $p->kind, 'purpose' => $p->kind === 'pay_page' ? $p->purpose : null, 'failure_reason' => $p->failure_reason, 'booking' => $p->booking?->reference, 'trip' => $p->booking?->snapshot['trip'] ?? null, 'trip_slug' => $p->booking?->snapshot['trip_slug'] ?? null,

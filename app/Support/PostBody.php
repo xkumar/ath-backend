@@ -13,6 +13,63 @@ class PostBody
         return max(1, (int) ceil(str_word_count(strip_tags((string) $html)) / 200));
     }
 
+    /**
+     * The text for the editor: a picture and its caption that sit loose between the paragraphs (<img>Caption, as the importer saves them) are
+     * put in a paragraph of their own (<p><img>Caption</p>), which is how the editor keeps them. A loose picture and caption cannot be edited:
+     * the editor has no place for text outside a paragraph, so the caption could not be clicked.
+     */
+    public static function forEditor(?string $html): ?string
+    {
+        if ($html === null || trim($html) === '' || ! str_contains($html, '<img')) {
+            return $html;
+        }
+        $doc = new \DOMDocument();
+        $prev = libxml_use_internal_errors(true);
+        $doc->loadHTML('<?xml encoding="utf-8" ?><div id="__post">'.$html.'</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        libxml_clear_errors();
+        libxml_use_internal_errors($prev);
+        $root = $doc->getElementById('__post');
+        if (! $root) {
+            return $html;
+        }
+
+        $inline = ['a', 'strong', 'b', 'em', 'i', 'u', 's', 'span', 'br', 'code', 'mark', 'sub', 'sup'];
+        $p = null;
+        $changed = false;
+        foreach (iterator_to_array($root->childNodes) as $n) {
+            $isImg = $n instanceof \DOMElement && $n->tagName === 'img';
+            $isText = $n instanceof \DOMText;
+            $isInline = $n instanceof \DOMElement && in_array($n->tagName, $inline, true);
+            if ($isText && trim($n->textContent) === '' && ! $p) {
+                continue;   // spacing between blocks
+            }
+            if ($isImg || (($isText || $isInline) && $p)) {
+                if ($isImg || ! $p) {
+                    $p = $doc->createElement('p');
+                    $root->insertBefore($p, $n);
+                }
+                $p->appendChild($n);
+                $changed = true;
+            } elseif ($isText) {
+                $p = $doc->createElement('p');   // loose text with no picture before it
+                $root->insertBefore($p, $n);
+                $p->appendChild($n);
+                $changed = true;
+            } else {
+                $p = null;
+            }
+        }
+        if (! $changed) {
+            return $html;
+        }
+        $out = '';
+        foreach ($root->childNodes as $c) {
+            $out .= $doc->saveHTML($c);
+        }
+
+        return $out;
+    }
+
     /** @return array{html:string,toc:list<array{id:string,title:string}>,minutes:int} */
     public static function prepare(?string $html): array
     {

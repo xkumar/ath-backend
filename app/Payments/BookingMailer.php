@@ -17,10 +17,16 @@ class BookingMailer
         return BookingMerge::money($cents);
     }
 
+    /** The person who pays: the booking's lead traveler, or the payer of a /pay/ payment. */
+    private static function payerEmail(Payment $p): string
+    {
+        return (string) ($p->booking ? $p->booking->lead_email : $p->payer_email);
+    }
+
     /** @return list<string> */
     private static function recipients(EmailTemplate $t, Payment $p): array
     {
-        $to = strtr($t->to, ['{email}' => (string) $p->booking->lead_email, '{admin_email}' => MergeTags::adminEmail()]);
+        $to = strtr($t->to, ['{email}' => self::payerEmail($p), '{admin_email}' => MergeTags::adminEmail()]);
 
         return collect(preg_split('/[\s,;]+/', $to, -1, PREG_SPLIT_NO_EMPTY))->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->unique()->values()->all();
     }
@@ -51,18 +57,20 @@ class BookingMailer
     {
         $t = EmailTemplate::forKey($key);
         $b = $p->booking;
-        if (! $b || (! $onlyTo && ! $t->is_active)) {
+        if (! $onlyTo && ! $t->is_active) {
             return;
         }
         [$subject, $html] = self::build($t, $p);
-        $reply = trim(strtr((string) $t->reply_to, ['{email}' => (string) $b->lead_email, '{admin_email}' => MergeTags::adminEmail()]));
+        $reply = trim(strtr((string) $t->reply_to, ['{email}' => self::payerEmail($p), '{admin_email}' => MergeTags::adminEmail()]));
+        // the owner of the log row: the booking, or the payment itself when there is no booking
+        $owner = $b ? ['booking_id' => $b->id] : ['payment_id' => $p->id];
         foreach ($onlyTo ? [$onlyTo] : self::recipients($t, $p) as $to) {
-            // one email of each kind per booking and recipient: a repeated callback must never send it twice
-            if (! $onlyTo && ! in_array($key, ['payment_failed', 'staff_payment_failed'], true) && EmailLog::where('booking_id', $b->id)->where('kind', $key)->where('to_email', $to)->where('status', '!=', 'failed')->exists()) {
+            // one email of each kind per booking (or payment) and recipient: a repeated callback must never send it twice
+            if (! $onlyTo && ! in_array($key, ['payment_failed', 'staff_payment_failed'], true) && EmailLog::where($owner)->where('kind', $key)->where('to_email', $to)->where('status', '!=', 'failed')->exists()) {
                 continue;
             }
-            $log = EmailLog::create([
-                'booking_id' => $b->id, 'kind' => $onlyTo ? 'test' : $key, 'to_email' => $to, 'reply_to' => filter_var($reply, FILTER_VALIDATE_EMAIL) ?: null,
+            $log = EmailLog::create($owner + [
+                'kind' => $onlyTo ? 'test' : $key, 'to_email' => $to, 'reply_to' => filter_var($reply, FILTER_VALIDATE_EMAIL) ?: null,
                 'subject' => ($onlyTo ? '[Test] ' : '').$subject, 'body_html' => $html, 'status' => 'queued',
             ]);
             SendEmailLog::dispatchAfterResponse($log->id);
@@ -72,6 +80,11 @@ class BookingMailer
     public static function paid(Payment $p): void
     {
         if (! $p->booking) {
+            if ($p->kind === 'pay_page') {
+                self::send('pay_receipt', $p);        // the payer's receipt
+                self::send('staff_pay_paid', $p);     // the team's note
+            }
+
             return;
         }
         self::send('booking_paid', $p);
@@ -80,6 +93,11 @@ class BookingMailer
 
     public static function failed(Payment $p): void
     {
+        if (! $p->booking && $p->kind === 'pay_page' && $p->status === 'failed') {
+            self::send('staff_pay_failed', $p);   // the payer is not emailed; only the team hears of it
+
+            return;
+        }
         if ($p->booking && $p->status === 'failed') {
             self::send('payment_failed', $p);         // to the traveler: we have your details, we will contact you
             self::send('staff_payment_failed', $p);   // to the team: someone has to call them

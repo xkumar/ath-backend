@@ -33,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
             }
         });
         // files uploaded in the admin keep their own name as a slug (spaces become hyphens); a name that is taken gets -{time} added, nothing is overwritten
+        \Awcodes\Curator\Facades\Curator::maxSize(20480);   // 20 MB per file in the media library (the default is 5 MB); Livewire's upload rule is 25 MB (config/livewire.php)
         \Awcodes\Curator\Facades\Curator::preserveFilenames();   // the Media library and the text editor's picture button
         \Awcodes\Curator\Components\Forms\CuratorPicker::configureUsing(fn ($picker) => $picker->preserveFilenames());   // every "choose a picture" field and its upload pop-up
         $this->app->booted(fn () => \Livewire\Livewire::component('curator-panel', \App\Filament\Curator\MediaPanel::class));

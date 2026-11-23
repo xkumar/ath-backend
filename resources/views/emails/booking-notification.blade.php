@@ -34,7 +34,7 @@
         {{-- the chips wrap onto the next line on a phone instead of making the email wider than the screen --}}
         <tr><td style="padding:16px 28px 12px;font-size:0;line-height:0">
             @php $chip = 'display:inline-block;margin:0 8px 8px 0;border-radius:8px;padding:8px 14px;'.$font.';font-size:13px;line-height:18px'; @endphp
-            <span style="{{ $chip }};background:#fbf3cc;color:#141414"><b>REF ID</b>&nbsp; {{ $ref }}</span>
+            @if ($ref)<span style="{{ $chip }};background:#fbf3cc;color:#141414"><b>REF ID</b>&nbsp; {{ $ref }}</span>@endif
             @if ($payRef)<span style="{{ $chip }};background:#f4f4f2;color:#444"><b>PAY ID</b>&nbsp; {{ $payRef }}</span>@endif
             <span style="{{ $chip }};background:#f4f4f2;color:#444">{{ $when }}</span>
         </td></tr>

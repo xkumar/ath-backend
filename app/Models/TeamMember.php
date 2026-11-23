@@ -42,6 +42,7 @@ class TeamMember extends Model implements MenuLinkable
             'has_video' => 'boolean',
             'certificates' => 'array',
             'is_active' => 'boolean',
+            'import_report' => 'array',
         ];
     }
 

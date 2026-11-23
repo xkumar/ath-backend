@@ -79,6 +79,9 @@ class BookingMerge
     /** @return array<string,string> tag => plain value */
     public static function values(Payment $p): array
     {
+        if (! $p->booking) {
+            return self::paymentValues($p);   // a payment of the /pay/ page: there is no booking, only the payer
+        }
         $b = $p->booking->loadMissing('travelers', 'addons', 'departure');
         $s = $b->snapshot;
         $lead = $b->travelers->firstWhere('is_lead', true) ?? $b->travelers->first();
@@ -92,7 +95,24 @@ class BookingMerge
             '{pax}' => (string) $b->pax, '{total}' => self::money($b->total_cents), '{deposit}' => self::money($p->amount_cents), '{fee}' => self::money($p->fee_cents), '{paid}' => self::money($p->total_cents),
             '{balance}' => self::money(max(0, $b->total_cents - $b->paid_cents)), '{promo_code}' => (string) $b->promo_code, '{source}' => (string) $b->source, '{notes}' => (string) $b->notes,
             '{failure_reason}' => $p->failure_reason ? $p->failure_reason.'.' : '',
+            '{purpose}' => (string) $p->purpose, '{amount}' => self::money($p->amount_cents), '{remarks}' => '',
             '{booking_url}' => url('/admin/bookings/'.$b->id), '{trip_url}' => rtrim(config('services.frontend.url'), '/').'/trip/'.($s['trip_slug'] ?? '').'/',
+            '{admin_email}' => MergeTags::adminEmail(), '{site_name}' => (string) config('app.name'),
+        ];
+    }
+
+    /** @return array<string,string> the same tags for a payment with no booking: the booking tags are empty, the payer's own are filled */
+    private static function paymentValues(Payment $p): array
+    {
+        $name = trim((string) $p->payer_name);
+        $empty = array_fill_keys(['{booking_reference}', '{phone}', '{dates}', '{start_date}', '{end_date}', '{pax}', '{total}', '{balance}', '{promo_code}', '{source}', '{notes}'], '');
+
+        return $empty + [
+            '{payment_reference}' => $p->reference, '{lead_name}' => $name, '{first_name}' => strtok($name, ' ') ?: $name, '{email}' => (string) $p->payer_email,
+            '{nationality}' => (string) $p->payer_country, '{trip}' => (string) $p->purpose, '{purpose}' => (string) $p->purpose,
+            '{deposit}' => self::money($p->amount_cents), '{amount}' => self::money($p->amount_cents), '{fee}' => self::money($p->fee_cents), '{paid}' => self::money($p->total_cents),
+            '{failure_reason}' => $p->failure_reason ? $p->failure_reason.'.' : '', '{remarks}' => filled($p->note) ? 'Remarks from the payer: '.trim((string) $p->note) : '',
+            '{booking_url}' => url('/admin/payments/'.$p->id), '{trip_url}' => rtrim((string) config('services.frontend.url'), '/').'/',
             '{admin_email}' => MergeTags::adminEmail(), '{site_name}' => (string) config('app.name'),
         ];
     }
@@ -202,17 +222,21 @@ class BookingMerge
             return strtr($text, $v);
         }
         $v = array_map(fn ($x) => nl2br(e($x)), $v);
-        $blocks = [
-            '{all_details}' => self::all($p, false), '{all_details_masked}' => self::all($p, true), '{booking_details}' => self::bookingDetails($p),
-            '{travelers}' => self::travelers($p), '{travelers_masked}' => self::travelers($p, true), '{addons}' => self::addons($p),
-            '{price_breakdown}' => self::priceBreakdown($p), '{payment_details}' => self::paymentDetails($p),
-            '{booking_button}' => self::button('Open the booking in the dashboard', url('/admin/bookings/'.$p->booking_id)),
-            '{retry_button}' => self::button('Try booking again', self::values($p)['{trip_url}']),
-        ];
+        $blocks = ['{payment_details}' => self::paymentDetails($p), '{payment_button}' => self::button('Open the payment in the dashboard', url('/admin/payments/'.$p->id))];
+        if ($p->booking) {
+            $blocks += [
+                '{all_details}' => self::all($p, false), '{all_details_masked}' => self::all($p, true), '{booking_details}' => self::bookingDetails($p),
+                '{travelers}' => self::travelers($p), '{travelers_masked}' => self::travelers($p, true), '{addons}' => self::addons($p),
+                '{price_breakdown}' => self::priceBreakdown($p),
+                '{booking_button}' => self::button('Open the booking in the dashboard', url('/admin/bookings/'.$p->booking_id)),
+                '{retry_button}' => self::button('Try booking again', self::values($p)['{trip_url}']),
+            ];
+        }
         // a block on a line of its own would otherwise sit inside <p></p>
         $text = preg_replace('#<p>\s*(\{(?:'.implode('|', array_map(fn ($k) => preg_quote(trim($k, '{}'), '#'), array_keys($blocks))).')\})\s*</p>#', '$1', $text);
 
-        return self::style(strtr($text, $v + $blocks));
+        // a line that was only a tag with no value (no remarks) leaves no empty paragraph behind
+        return self::style(preg_replace('#<p>\s*</p>#', '', strtr($text, $v + $blocks)) ?? '');
     }
 
     /** The editor strips inline styles, so the basic ones are added back for email programs. */

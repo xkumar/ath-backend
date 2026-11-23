@@ -21,7 +21,11 @@ class EditEmailTemplate extends EditRecord
     /** A real, paid payment to fill the example with: the latest one, or any. */
     private function samplePayment(): ?Payment
     {
-        return Payment::with('booking')->whereNotNull('booking_id')->orderByRaw("status = 'captured' desc")->latest('id')->first();
+        // the payment-page emails are shown with a payment that has no booking; every other email with a booking payment
+        $q = Payment::with('booking');
+        $q = str_contains((string) $this->record->key, 'pay_') ? $q->whereNull('booking_id')->where('kind', 'pay_page') : $q->whereNotNull('booking_id');
+
+        return $q->orderByRaw("status = 'captured' desc")->latest('id')->first();
     }
 
     protected function getHeaderActions(): array

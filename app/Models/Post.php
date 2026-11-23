@@ -25,6 +25,7 @@ class Post extends Model implements MenuLinkable
             'seo' => 'array',
             'tags' => 'array',
             'faqs' => 'array',
+            'import_report' => 'array',
             'published_at' => 'datetime',
         ];
     }

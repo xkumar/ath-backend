@@ -17,8 +17,10 @@ class HomepageSectionForm
             \Filament\Schemas\Components\Group::make([
                 TextInput::make('data.title')->label('Title (H1)')->default('Premier Trekking Company in Nepal')->columnSpanFull(),
                 TextInput::make('data.subtitle')->label('Subheading')->columnSpanFull()->helperText('Put **two stars** around the words that should be bold and gold, e.g. **Experience the Difference** with local Himalayan experts since 2006.'),
-                FileUpload::make('data.video')->label('Background video (MP4, about 2-3 MB)')->directory('home')->acceptedFileTypes(['video/mp4'])->maxSize(20480),
-                FileUpload::make('data.video_mobile')->label('Lighter mobile video')->directory('home')->acceptedFileTypes(['video/mp4'])->maxSize(20480),
+                \Awcodes\Curator\Components\Forms\CuratorPicker::make('data.video_media')->label('Background video from the media library')->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(20480)->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--thumb'])
+                    ->helperText('Choose an MP4 or WebM from the media library (upload it there first: Website > Media library). About 2-3 MB plays best.'),
+                \Awcodes\Curator\Components\Forms\CuratorPicker::make('data.video_mobile_media')->label('Lighter mobile video from the media library')->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(20480)->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--thumb'])
+                    ->helperText('Optional: a smaller video for phones.'),
                 \Awcodes\Curator\Components\Forms\CuratorPicker::make('data.poster')->label('Poster image')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--thumb']),
                 TextInput::make('data.search_placeholder')->default('Search trips'),
                 Repeater::make('data.trust')->label('Trust bar (4 items)')->defaultItems(0)->collapsible()->columnSpanFull()->addActionLabel('Add')->schema([

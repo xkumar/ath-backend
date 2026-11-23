@@ -157,7 +157,7 @@ class TripController extends Controller
             'map' => ['image' => $trip->mapImage?->url, 'file' => $trip->mapImage ? rtrim(config('app.url'), '/').'/api/trips/'.$trip->slug.'/map-download' : null, 'elevation' => $trip->elevation_profile ?? [], 'distance' => $trip->show_distance ? $this->distanceTable($trip) : null],
             'video' => $trip->video_url ? ['url' => $trip->video_url, 'title' => $trip->video_title] : null,
             'faqs' => $this->grouped($trip->faqs, 'group_name', null, ['question', 'answer']),
-            'good_to_know' => ['intro' => $trip->good_to_know_intro, 'items' => $trip->notices->map(fn ($n) => ['title' => $n->title, 'body' => $n->body])->values()],
+            'good_to_know' => ['title' => filled($trip->good_to_know_title) ? $trip->good_to_know_title : 'Good to know', 'intro' => $trip->good_to_know_intro, 'items' => $trip->notices->map(fn ($n) => ['title' => $n->title, 'body' => $n->body])->values()],
             'reviews' => $this->reviews($trip),
             'video_reviews' => $trip->videoReviews->map(fn ($v) => [
                 'title' => $v->title, 'code' => preg_match('~(?:v=|youtu\.be/|embed/)([\w-]{6,})~', (string) $v->youtube_url, $m) ? $m[1] : null, 'thumbnail' => $v->thumbnailMedia?->url,

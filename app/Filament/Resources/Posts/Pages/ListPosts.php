@@ -13,6 +13,7 @@ class ListPosts extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Actions\ImportPostFromSite::make(),
             CreateAction::make(),
         ];
     }

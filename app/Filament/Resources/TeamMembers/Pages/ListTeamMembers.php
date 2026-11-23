@@ -13,6 +13,7 @@ class ListTeamMembers extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Actions\ImportTeamMemberFromSite::make(),
             CreateAction::make(),
         ];
     }

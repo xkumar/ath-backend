@@ -85,6 +85,7 @@ class EditTrip extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Actions\ImportTripFromSite::review(),
             \App\Filament\Actions\ViewOnSite::make(),
             \App\Filament\Resources\Trips\TripResource::duplicateAction(),
             DeleteAction::make(),

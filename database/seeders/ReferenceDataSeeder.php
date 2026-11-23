@@ -41,7 +41,7 @@ class ReferenceDataSeeder extends Seeder
         // The names offered in the trip editor's "Difficulty name" list (edit them in Site settings).
         Setting::firstOrCreate(['key' => 'difficulty_names'], ['value' => ['Easy', 'Moderate', 'Challenging', 'Strenuous', 'Extreme']]);
 
-        foreach (['processing_fee_percent' => 4, 'default_booking_provider' => 'wetravel'] as $key => $value) {
+        foreach (['processing_fee_percent' => 3.5, 'default_booking_provider' => 'wetravel'] as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => $value]);
         }
     }

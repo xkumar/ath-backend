@@ -15,6 +15,7 @@ class EditPost extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Actions\ImportPostFromSite::review(),
             \App\Filament\Actions\ViewOnSite::make(),
             \App\Filament\Resources\Posts\PostResource::duplicateAction(),
             DeleteAction::make(),

@@ -19,7 +19,7 @@ class PaymentCallbackController extends Controller
             $result = $gateway->parseCallback($request);
         } catch (InvalidCallback $e) {
             // keep a record of the rejected call (without trusting any of its content), then refuse it
-            $p = Payment::where('reference', (string) $request->input('reference'))->first();
+            $p = Payment::where('reference', (string) ($request->input('reference') ?? $request->input('orderNo')))->first();
             $p?->logs()->create(['direction' => 'callback', 'http_status' => 400, 'payload' => ['rejected' => $e->getMessage()]]);
 
             return response('invalid', 400);

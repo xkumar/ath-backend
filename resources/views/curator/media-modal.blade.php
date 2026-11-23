@@ -2,6 +2,7 @@
     /** @var \Awcodes\Curator\Models\Media $record */
     $record = $getRecord();
     $isImage = str_starts_with((string) $record->type, 'image');
+    $isVideo = curator()->isVideo($record->ext) || str_starts_with((string) $record->type, 'video');
     $size = $record->size ? \Awcodes\Curator\Facades\Curator::sizeForHumans($record->size) : null;
 @endphp
 
@@ -17,6 +18,8 @@
     <div class="ath-modal-img">
         @if ($isImage)
             <img src="{{ $record->largeUrl ?: $record->url }}" alt="{{ $record->alt }}">
+        @elseif ($isVideo)
+            <video src="{{ $record->url }}" controls preload="metadata" playsinline></video>
         @else
             <div class="ath-file-icon">{{ strtoupper($record->ext) }}</div>
         @endif

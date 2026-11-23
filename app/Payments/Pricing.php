@@ -15,7 +15,7 @@ class Pricing
 {
     public static function feePercent(): float
     {
-        return (float) (Setting::where('key', 'processing_fee_percent')->first()?->value ?? 4);
+        return (float) (Setting::where('key', 'processing_fee_percent')->first()?->value ?? 3.5);
     }
 
     /** @param array<int, int> $addonQty addon id => quantity */

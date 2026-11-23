@@ -56,7 +56,8 @@
     background: var(--gray-950);
 }
 
-.ath-media-card img {
+.ath-media-card img,
+.ath-media-card video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -65,8 +66,32 @@
     transition: transform 0.2s ease;
 }
 
-.ath-media-card:hover img {
+.ath-media-card:hover img,
+.ath-media-card:hover video {
     transform: scale(1.03);
+}
+
+/* a video in the library: its first frame, with a play mark */
+.ath-media-card video {
+    background: #000;
+    pointer-events: none;
+}
+
+.ath-media-card .ath-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.ath-media-card .ath-play svg {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.7rem 0.55rem 0.7rem 0.85rem;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.55);
+    fill: #fff;
 }
 
 .ath-media-card .ath-media-meta {
@@ -133,7 +158,8 @@
     background: var(--gray-950);
 }
 
-.ath-modal-img img {
+.ath-modal-img img,
+.ath-modal-img video {
     width: 100%;
     max-height: 56vh;
     object-fit: contain;
@@ -260,6 +286,8 @@
 .ath-pick .curator-media-picker li > div.checkered > div.absolute { position: static; }
 .ath-pick .curator-media-picker li > div.checkered > div.absolute.bottom-0 { display: none; }
 .ath-pick .curator-media-picker li > div.checkered img { width: auto; object-fit: contain; }
+.curator-media-picker li > div.checkered video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.ath-pick .curator-media-picker li > div.checkered video { width: min(360px, 100%); height: auto; aspect-ratio: 16 / 9; border-radius: 0.5rem; }
 .ath-pick--logo .checkered { background-color: #141414 !important; background-image: none !important; }
 .ath-pick--logo img { height: 64px; }
 .ath-pick--expert img { width: 56px !important; height: 56px; border-radius: 9999px; object-fit: cover !important; object-position: center top; }
@@ -404,4 +432,28 @@ button.ath-cal-h { cursor: pointer; }
 .fi-fo-rich-editor .ProseMirror table tr > *:first-child:nth-last-child(2) {
     width: 1%;
     white-space: nowrap;
+}
+
+/* ---------- Rich editor: a picture and its caption ---------- */
+/* The editor keeps a picture and its caption as one paragraph (<p><img>Caption</p>). The picture is an inline box (inline-flex when it can be
+   resized), so the caption ran on to its right, and a picture saved at a fixed width pushed it out of sight. The picture takes its own line,
+   never wider than the editor, and the caption sits below it. */
+.fi-fo-rich-editor .tiptap img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.fi-fo-rich-editor .tiptap [data-resize-container] {
+    display: flex !important;   /* the editor sets inline-flex on this box itself */
+    max-width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.fi-fo-rich-editor .tiptap [data-resize-wrapper] {
+    max-width: 100%;
+}
+
+.fi-fo-rich-editor .tiptap p > img {
+    margin-bottom: 0.5rem;
 }

@@ -38,7 +38,7 @@ class CustomPaymentTest extends TestCase
         $t = $this->trip();
         $d = $this->getJson('/api/pay')->assertOk()->json('data');
         $this->assertSame([['id' => $t->id, 'title' => 'Everest Base Camp Trek']], $d['trips']);
-        $this->assertEquals(4, $d['fee_percent']);
+        $this->assertEquals(3.5, $d['fee_percent']);
         $this->assertEquals(10, $d['min']);
     }
 
@@ -49,7 +49,7 @@ class CustomPaymentTest extends TestCase
         $p = Payment::where('reference', $r->json('payment'))->firstOrFail();
         $this->assertSame('pay_page', $p->kind);
         $this->assertNull($p->booking_id);
-        $this->assertSame([50000, 2000, 52000], [$p->amount_cents, $p->fee_cents, $p->total_cents]);
+        $this->assertSame([50000, 1750, 51750], [$p->amount_cents, $p->fee_cents, $p->total_cents]);   // 3.5% on top
         $this->assertSame('Everest Base Camp Trek', $p->purpose);
         $this->assertSame('Balance, March group', $p->note);
         $this->assertNotEmpty($r->json('pay_url'));

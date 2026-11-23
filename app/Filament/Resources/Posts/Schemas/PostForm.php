@@ -36,6 +36,7 @@ class PostForm
             \Awcodes\Curator\Components\Forms\CuratorPicker::make('featured_media_id')->label('Featured image')->helperText('The cover of the post, shown 3:1 (for example 2400 x 800 pixels). It is cropped from the centre.'),
             Textarea::make('excerpt')->rows(3)->columnSpanFull(),
             RichEditor::make('body')->columnSpanFull()->minHeight('30rem')
+                ->afterStateHydrated(fn ($component, $state) => is_string($state) ? $component->state(\App\Support\PostBody::forEditor($state)) : null)   // a loose picture and caption are put in a paragraph, so the caption can be edited
                 // images come from the media library (Curator): the photo button opens it, with upload and search
                 ->plugins([\Awcodes\Curator\Components\Forms\RichEditor\AttachCuratorMediaPlugin::make()])
                 ->toolbarButtons([

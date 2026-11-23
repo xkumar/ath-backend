@@ -33,6 +33,7 @@ class Trip extends Model implements MenuLinkable
             'best_months' => 'array',
             'trust_signals' => 'array',
             'seo' => 'array',
+            'import_report' => 'array',
             'allow_private' => 'boolean',
             'show_distance' => 'boolean',
             'distance_table' => 'array',

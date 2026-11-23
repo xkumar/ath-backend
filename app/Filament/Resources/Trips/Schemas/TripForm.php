@@ -348,6 +348,8 @@ class TripForm
     private static function goodToKnow(): Tab
     {
         return Tab::make('Good to know')->icon('heroicon-o-light-bulb')->key('good-to-know-tab')->schema(fn (Schema $schema): Schema => $schema->lazyLoaded()->components([
+            TextInput::make('good_to_know_title')->label('Section title')->default('Good to know')->placeholder('Good to know')->maxLength(255)
+                ->helperText('The heading of this section on the trip page. Leave empty to use "Good to know".'),
             RichEditor::make('good_to_know_intro')->label('Good to know intro')
                 ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('4.5rem')->maxHeight('4.5rem')
                 ->helperText('The text above the topics, about 3 lines.'),

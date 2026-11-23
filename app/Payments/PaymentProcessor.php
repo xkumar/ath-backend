@@ -72,4 +72,25 @@ class PaymentProcessor
 
         return $changed;
     }
+
+    /**
+     * Closes a payment the customer never completed (the bank was asked and has not said it is paid). No email: the customer simply left.
+     * Safe when a callback arrives at the same time: a payment that is no longer "initiated" is left alone.
+     *
+     * @return bool true when the payment was closed
+     */
+    public function abandon(Payment $payment): bool
+    {
+        return DB::transaction(function () use ($payment) {
+            $p = Payment::whereKey($payment->id)->lockForUpdate()->first();
+            if (! $p || $p->status !== 'initiated') {
+                return false;
+            }
+            $p->update(['status' => 'failed', 'failure_reason' => 'Payment not completed']);
+            $p->logs()->create(['direction' => 'response', 'http_status' => 200, 'payload' => ['closed' => 'not completed within '.config('payments.inquire_until_minutes').' minutes']]);
+            $p->booking?->events()->create(['event' => 'payment_failed', 'data' => ['payment' => $p->reference, 'reason' => 'Payment not completed']]);
+
+            return true;
+        });
+    }
 }

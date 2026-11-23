@@ -13,6 +13,7 @@ class ListTrips extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Actions\ImportTripFromSite::make(),
             CreateAction::make(),
         ];
     }

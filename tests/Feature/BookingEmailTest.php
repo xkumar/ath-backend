@@ -185,7 +185,7 @@ class BookingEmailTest extends TestCase
         $p = $this->book();
         $this->pay($p);
 
-        Livewire::test(ListEmailTemplates::class)->assertSuccessful()->assertCountTableRecords(4);
+        Livewire::test(ListEmailTemplates::class)->assertSuccessful()->assertCountTableRecords(7);
         $t = EmailTemplate::forKey('booking_paid');
 
         $page = Livewire::test(EditEmailTemplate::class, ['record' => $t->id])->assertSuccessful();
