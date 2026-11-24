@@ -221,6 +221,24 @@ class TripAdminTest extends TestCase
         $this->assertStringContainsString('New words.', $this->getJson('/api/trips/'.$trip->slug)->json('data.lead'));
     }
 
+    public function test_a_pasted_notice_with_the_title_of_a_site_note_is_shown_as_that_note_on_every_day(): void
+    {
+        \App\Models\Setting::updateOrCreate(['key' => 'site_notes'], ['value' => [
+            ['id' => 'heli', 'title' => 'Helicopter Option', 'style' => 'info', 'icon' => 'heli', 'full' => true, 'text' => '<p>Heli words.</p>'],
+        ]]);
+        \App\Support\TripImport\NoteMarkers::reset();
+        $trip = Trip::where('slug', 'langtang-valley-trek')->first();
+        $trip->itineraryDays()->create(['day_no' => 2, 'title' => 'Fly', 'body' => '<p>Day text</p><p>{{note:heli}}</p>']);
+        $trip->itineraryDays()->create(['day_no' => 13, 'title' => 'Return', 'body' => '<p>Back</p><blockquote><p><strong>Helicopter Option</strong></p><p>Old pasted words.</p></blockquote><blockquote><p><strong>Something else</strong></p><p>Stays a quote.</p></blockquote>']);
+
+        $days = $this->getJson('/api/trips/'.$trip->slug)->json('data.itinerary');
+        $box = fn ($d) => str_contains($d['body'], 'tp-nb') && str_contains($d['body'], 'Heli words.');
+        $this->assertTrue($box($days[0]));
+        $this->assertTrue($box($days[1]));   // day 13 looks like day 2
+        $this->assertStringNotContainsString('Old pasted words.', $days[1]['body']);
+        $this->assertStringContainsString('Stays a quote.', $days[1]['body']);   // a notice that is not a site note is left alone
+    }
+
     public function test_a_trip_can_have_its_own_notes_and_site_notes_use_their_titles(): void
     {
         \App\Models\Setting::updateOrCreate(['key' => 'site_notes'], ['value' => [

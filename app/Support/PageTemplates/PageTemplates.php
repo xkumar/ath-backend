@@ -21,6 +21,7 @@ class PageTemplates
         'legal-documents' => LegalDocumentsTemplate::class,
         'policy' => PolicyTemplate::class,
         'responsible-travel' => ResponsibleTravelTemplate::class,
+        'responsible-project' => ResponsibleProjectTemplate::class,
         'reviews' => ReviewsTemplate::class,
         'newsletter' => NewsletterTemplate::class,
         'find-trips' => FindTripsTemplate::class,

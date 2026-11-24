@@ -35,3 +35,7 @@ h3.day-t { font-size: 11.5pt; margin: 12pt 0 4pt 0; }
 .tp-nb.tp-warn { background-color: #fff3dc; border-left-color: #d97706; }
 .tp-nb b { display: block; font-size: 10.5pt; color: #050505; margin: 0 0 3pt 0; }
 .tp-nb .tp-nc p, .tp-nb .tp-nc li { font-size: 9.5pt; }
+
+/* the team's distance PDF: a table with every border, and a very light grey heading row */
+.grid-th { background-color: #f4f4f2; border: 0.6pt solid #bdbdb6; }
+.grid-td { border: 0.6pt solid #bdbdb6; }

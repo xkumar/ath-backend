@@ -158,7 +158,7 @@ class HomepageSectionForm
                 TextInput::make('data.heading')->default('Speak to an Expert')->columnSpanFull(),
                 Textarea::make('data.text')->rows(3)->columnSpanFull(),
                 TextInput::make('data.button_label')->label('Button text')->placeholder('Schedule a Call'),
-                TextInput::make('data.calendly_url')->label('Button link (e.g. your booking calendar)')->url(),
+                \Filament\Forms\Components\Placeholder::make('cal')->label('Button link')->content('Set in Site settings > Schedule a call (Calendly link).'),
                 \Filament\Forms\Components\Placeholder::make('n')->label('')->content('The experts (name, photo, country and phone) come from Site settings > Ace Experts, in that order.')->columnSpanFull(),
             ])->columnSpanFull()->columns(2)->visible(fn ($get) => $get('type') === 'expert'),
             \Filament\Schemas\Components\Group::make([

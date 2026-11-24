@@ -171,6 +171,10 @@ class TripController extends Controller
         // a marker like {{note:helicopter-option}} in any text becomes that note (Site settings > Notes)
         $data = json_decode(json_encode($data), true);   // lists inside the data are collections: make everything plain arrays so every text is reached
         array_walk_recursive($data, function (&$v) {
+            // a notice pasted into a day as plain text ("Helicopter Option", "Pokhara Road Update") that is also a site note becomes that note, so it looks the same on every day
+            if (is_string($v) && str_contains($v, '<blockquote')) {
+                $v = \App\Support\TripImport\NoteMarkers::apply($v)[0];
+            }
             if (is_string($v) && str_contains($v, '{{')) {
                 $v = \App\Support\ItineraryNotes::expand($v);
             }
@@ -406,6 +410,20 @@ class TripController extends Controller
             // the same file for everyone: browsers and a CDN in front of the site may keep it as long as our own copy
             'Cache-Control' => 'public, max-age='.\App\Support\TripPdf::TTL_SECONDS,
             'Content-Disposition' => 'attachment; filename="'.\Illuminate\Support\Str::slug($trip->title).'-'.$trip->duration_days.'-days.pdf"',
+        ]);
+    }
+
+    /** The map, elevation graph and distance table as a PDF, for the team (not linked from the website): /api/trips/{slug}/distance */
+    public function distancePdf(string $slug)
+    {
+        $trip = Trip::published()->where('slug', $slug)->firstOrFail();
+        $data = $this->show($slug)->getData(true)['data'];
+        abort_unless(\App\Support\TripPdf::hasMapParts($data), 404, 'This trip has no map, elevation or distance yet.');
+
+        return response(\App\Support\TripPdf::renderDistance($data), 200, [
+            'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'no-store',
+            'Content-Disposition' => 'inline; filename="'.\Illuminate\Support\Str::slug($trip->title).'-distance.pdf"',
         ]);
     }
 

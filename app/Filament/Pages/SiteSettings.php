@@ -240,6 +240,9 @@ class SiteSettings extends Page
                 Select::make('default_booking_provider')->options(\App\Support\Options::PROVIDER)->label('Default provider for new trips'),
                 TextInput::make('staff_notification_email')->email()->label('Staff notification email'),
             ]),
+            Section::make('Schedule a call')->columns(2)->schema([
+                TextInput::make('calendly_link')->label('Calendly link')->url()->maxLength(500)->placeholder('https://calendly.com/your-name/meeting')->helperText('The "Schedule a Call" button in "Speak to an Expert" on the home page opens this link in a new tab.')->columnSpanFull(),
+            ]),
         ]);
     }
 
@@ -255,6 +258,7 @@ class SiteSettings extends Page
             // lists from repeaters are saved as plain lists, not keyed by their editor ids
             Setting::updateOrCreate(['key' => $key], ['value' => is_array($value) ? array_values($value) : $value]);
         }
+        \App\Support\FrontendCache::home();
         \App\Support\FrontendCache::allTrips();   // review counts and other settings appear on every trip page
         Notification::make()->title('Settings saved')->success()->send();
     }

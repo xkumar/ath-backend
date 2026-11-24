@@ -39,6 +39,25 @@ class TripPdfTest extends TestCase
         $this->get("/api/trips/{$trip->slug}/pdf")->assertNotFound();
     }
 
+    public function test_the_distance_pdf_is_for_the_team_with_a_contact_footer_of_links(): void
+    {
+        $this->seed([ReferenceDataSeeder::class, TestDataSeeder::class]);
+        $trip = Trip::where('slug', 'langtang-valley-trek')->first();
+        $trip->update(['show_distance' => false, 'elevation_profile' => []]);
+        $this->get('/api/trips/langtang-valley-trek/distance')->assertNotFound();   // nothing to draw yet
+
+        $trip->update(['show_distance' => true, 'distance_table' => [['day' => 'Day 1', 'start' => 'Syabrubesi', 'end' => 'Lama Hotel', 'distance_km' => 8, 'duration' => '5 hours', 'altitude_m' => 2470]]]);
+        $r = $this->get('/api/trips/langtang-valley-trek/distance')->assertOk();
+        $this->assertSame('application/pdf', $r->headers->get('Content-Type'));
+        $this->assertStringContainsString('langtang-valley-trek-distance.pdf', $r->headers->get('Content-Disposition'));
+        foreach (['mailto:info@acethehimalaya.com', 'https://www.acethehimalaya.com', 'https://wa.me/9779851233710', 'https://wa.me/9779851102225'] as $link) {
+            $this->assertStringContainsString($link, $r->getContent());
+        }
+        $this->get('/api/trips/nope/distance')->assertNotFound();
+        $trip->update(['status' => 'draft']);
+        $this->get('/api/trips/langtang-valley-trek/distance')->assertNotFound();
+    }
+
     public function test_the_text_is_cleaned_for_the_pdf(): void
     {
         $this->assertSame('<p>Hello</p>', TripPdf::clean('<p>Hello</p><p>&nbsp;</p><img src="x.jpg"><figure><img src="y.jpg"></figure><script>alert(1)</script>'));

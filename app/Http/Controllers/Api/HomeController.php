@@ -103,7 +103,7 @@ class HomeController extends Controller
             'heading' => $d['heading'] ?? 'Speak to an Expert',
             'text' => $d['text'] ?? null,
             'button_label' => $d['button_label'] ?? 'Schedule a Call',
-            'button_url' => $d['calendly_url'] ?? null,
+            'button_url' => \App\Models\Setting::where('key', 'calendly_link')->value('value') ?: ($d['calendly_url'] ?? null),   // Site settings > Schedule a call (an older link typed in the section still works)
             'experts' => $experts,
         ] : null;
     }

@@ -36,6 +36,7 @@ Route::get('/regions/{slug}', [\App\Http\Controllers\Api\RegionController::class
 Route::get('/site', [\App\Http\Controllers\Api\SiteController::class, 'show']);
 Route::get('/trips', [TripController::class, 'index']);
 Route::get('/trips/{slug}/pdf', [TripController::class, 'pdf'])->middleware('throttle:trip-pdf');
+Route::get('/trips/{slug}/distance', [TripController::class, 'distancePdf'])->middleware('throttle:trip-pdf');   // for the team: map, elevation and distance as a PDF
 Route::get('/trips/{slug}/map-download', [\App\Http\Controllers\Api\TripController::class, 'downloadMap']);
 Route::get('/trips/{slug}', [TripController::class, 'show']);
 Route::get('/menus', [MenuController::class, 'index']);

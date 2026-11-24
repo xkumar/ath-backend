@@ -75,36 +75,7 @@
 </div>
 @endif
 
-@if ($mapFile || $chart || ($distance && count($distance['rows'])))
-{{-- the map is a tall picture: the section starts on a fresh page so its heading is never left alone at the bottom of one --}}
-<div class="sec" @if ($mapFile) style="page-break-before: always;" @endif>
-    <h2>{{ $t['title'] }} map &amp; elevation</h2>
-    @if ($mapFile)<p style="text-align: center;"><img src="{{ $mapFile }}" style="width: 100%;" alt="Trip map"></p>@endif
-    @if ($chart)
-        <div style="page-break-inside: avoid;">
-            <h3>Elevation profile</h3>
-            <img src="{{ $chart }}" style="width: 100%;" alt="Elevation profile">
-        </div>
-    @endif
-    @if ($distance && count($distance['rows']))
-        <h3>{{ $t['title'] }} distance</h3>
-        <table width="100%">
-            <tr><td class="tiers-th" width="9%">DAY</td><td class="tiers-th" width="37%">ROUTE</td><td class="tiers-th" width="22%">DISTANCE</td><td class="tiers-th" width="16%">DURATION</td><td class="tiers-th" width="16%">MAX. ALTITUDE</td></tr>
-            @foreach ($distance['rows'] as $r)
-                @php $route = ($r['start'] && $r['end'] && strtolower($r['start']) !== strtolower($r['end'])) ? $r['start'].' - '.$r['end'] : ($r['start'] ?: $r['end']); @endphp
-                <tr>
-                    <td class="tiers-td">{{ preg_replace('/^day\s*/i', '', $r['day']) }}</td>
-                    <td class="tiers-td">{{ $route ?: '-' }}</td>
-                    <td class="tiers-td">{{ $r['distance'] ? $r['distance']['km'].' km / '.$r['distance']['mi'].' mi' : '-' }}</td>
-                    <td class="tiers-td">{{ $r['duration'] ?? '-' }}</td>
-                    <td class="tiers-td">{{ $r['altitude'] ? number_format($r['altitude']['m']).' m' : '-' }}</td>
-                </tr>
-            @endforeach
-            @if ($distance['total'])<tr><td class="tiers-td" colspan="2"><b>Total distance</b></td><td class="tiers-td" colspan="3"><b>{{ $distance['total']['km'] }} km / {{ $distance['total']['mi'] }} mi</b></td></tr>@endif
-        </table>
-    @endif
-</div>
-@endif
+@include('pdf.map-section', ['breakBefore' => true])
 
 @if (count($faqs))
 <div class="sec">

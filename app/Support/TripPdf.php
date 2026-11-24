@@ -40,15 +40,39 @@ class TripPdf
             ])->all(),
             'groups' => collect($trip['inclusions']['groups'] ?? [])->map(fn ($g) => ['name' => $g['name'], 'html' => self::checklist(self::clean($g['html']), resource_path('pdf/tick.png'))])->filter(fn ($g) => $g['html'] !== '')->values()->all(),
             'excludes' => self::checklist(self::clean($trip['inclusions']['excludes']['html'] ?? ''), resource_path('pdf/cross.png')),
-            'mapFile' => ($trip['map']['image'] ?? null) ? self::photo($trip['map']['image'], 1200, null) : null,
-            'chart' => self::elevationChart($trip['map']['elevation'] ?? []),
-            'distance' => $trip['map']['distance'] ?? null,
+            ...self::mapParts($trip),
             'faqs' => collect($trip['faqs'] ?? [])->map(fn ($g) => ['name' => $g['name'], 'items' => collect($g['items'])->map(fn ($i) => ['question' => $i['question'], 'answer' => self::clean($i['answer'])])->all()])->all(),
             'tiers' => $trip['offer'] ?? null ? ($trip['price']['offer_tiers'] ?? []) : ($trip['price']['tiers'] ?? []),
         ])->render();
     }
 
-    private static function mpdf(array $trip, string $html, array $contact): string
+    /** The map picture, the elevation chart and the distance table of a trip, as the PDF draws them. @return array{mapFile: ?string, chart: ?string, distance: ?array} */
+    private static function mapParts(array $trip): array
+    {
+        return [
+            'mapFile' => ($trip['map']['image'] ?? null) ? self::photo($trip['map']['image'], 1200, null) : null,
+            'chart' => self::elevationChart($trip['map']['elevation'] ?? []),
+            'distance' => $trip['map']['distance'] ?? null,
+        ];
+    }
+
+    /** True when a trip has a map, an elevation profile or a distance table to put in the "distance" PDF. */
+    public static function hasMapParts(array $trip): bool
+    {
+        $m = self::mapParts($trip);
+
+        return $m['mapFile'] || $m['chart'] || ($m['distance'] && count($m['distance']['rows'] ?? []));
+    }
+
+    /** The internal "distance" PDF (/api/trips/{slug}/distance): the map, the elevation graph and the distance table, with the contact line in the footer. @param array<string,mixed> $trip */
+    public static function renderDistance(array $trip): string
+    {
+        $html = view('pdf.trip-distance', ['t' => $trip] + self::mapParts($trip))->render();
+
+        return self::mpdf($trip, $html, self::contact(), 'pdf.footer-distance');
+    }
+
+    private static function mpdf(array $trip, string $html, array $contact, string $footer = 'pdf.footer'): string
     {
         $fonts = (new FontVariables)->getDefaults();
         $mpdf = new Mpdf([
@@ -65,8 +89,8 @@ class TripPdf
         $mpdf->watermarkImgBehind = true;
         $mpdf->SetTitle($trip['display_title'].' | Ace the Himalaya');
         $mpdf->SetAuthor('Ace the Himalaya');
-        $mpdf->SetHTMLHeader(view('pdf.header', ['title' => $trip['display_title'], 'logo' => resource_path('pdf/ace-logo-black.png')])->render());
-        $mpdf->SetHTMLFooter(view('pdf.footer', ['c' => $contact])->render());
+        $mpdf->SetHTMLHeader(view('pdf.header', ['logo' => resource_path('pdf/ace-logo-black.png'), 'slogan' => resource_path('pdf/slogan.png')])->render());
+        $mpdf->SetHTMLFooter(view($footer, ['c' => $contact])->render());
         $mpdf->WriteHTML(file_get_contents(resource_path('pdf/trip.css')), \Mpdf\HTMLParserMode::HEADER_CSS);
         $mpdf->WriteHTML($html, \Mpdf\HTMLParserMode::HTML_BODY);
 
