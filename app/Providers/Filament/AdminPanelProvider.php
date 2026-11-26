@@ -41,6 +41,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
+            // an image chosen from the media library gets its caption typed after it in the text editor (see the view)
+            ->renderHook(\Filament\View\PanelsRenderHook::BODY_END, fn () => view('filament.editor-image-caption'))
             ->login()
             ->brandName('Ace the Himalaya')
             ->colors([
