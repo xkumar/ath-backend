@@ -10,7 +10,7 @@ class PackingIcons
     /** word in the category name => icon of the Icons screen (the matching the trip page used before icons could be chosen) */
     public const BY_WORD = [
         'general' => 'pack-equipment-general', 'climbing' => 'pack-climbing', 'biking' => 'pack-mountain-biking', 'motorcycl' => 'pack-motorcycling',
-        'upper' => 'pack-upper-body', 'torso' => 'pack-torso', 'lower' => 'pack-lower-body', 'feet' => 'pack-feet', 'foot' => 'pack-feet', 'hand' => 'pack-hand-gloves',
+        'head' => 'pack-upper-body', 'upper' => 'pack-torso', 'torso' => 'pack-torso', 'lower' => 'pack-lower-body', 'feet' => 'pack-feet', 'foot' => 'pack-feet', 'hand' => 'pack-hand-gloves',
         'glove' => 'pack-hand-gloves', 'under' => 'pack-undergarments', 'document' => 'pack-documents', 'first' => 'pack-first-aid', 'medical' => 'pack-first-aid',
     ];
 

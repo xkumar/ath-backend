@@ -315,26 +315,26 @@ class TripAdminTest extends TestCase
         Livewire::test(EditTrip::class, ['record' => $trip->id])->fillForm([
             'packing_intro' => '<p>Pack light.</p>',
             'packingGroups' => [
-                ['category' => 'Feet', 'items' => [
+                ['category' => 'Footwear', 'items' => [
                     ['text' => 'Hiking socks', 'quantity' => '4 pairs', 'description' => '<p>Dry feet.</p>'],
                     ['text' => 'Boots', 'quantity' => '1 pair', 'description' => null],
                 ]],
-                ['category' => 'General', 'items' => [['text' => 'Daypack', 'quantity' => '1', 'description' => null]]],
+                ['category' => 'General (Essential Gear)', 'items' => [['text' => 'Daypack', 'quantity' => '1', 'description' => null]]],
             ],
         ])->call('save')->assertHasNoFormErrors();
 
         $p = $this->getJson('/api/trips/'.$trip->slug)->json('data.packing');
         $this->assertSame('<p>Pack light.</p>', $p['intro']);
-        $this->assertSame(['Feet', 'General'], array_column($p['groups'], 'name'));
+        $this->assertSame(['Footwear', 'General (Essential Gear)'], array_column($p['groups'], 'name'));
         $this->assertSame(['Hiking socks', 'Boots'], array_column($p['groups'][0]['items'], 'text'));
         $this->assertSame(['text' => 'Hiking socks', 'quantity' => '4 pairs', 'description' => '<p>Dry feet.</p>'], $p['groups'][0]['items'][0]);
         $this->assertNull($p['groups'][0]['note']);   // no note: nothing is shown
 
         // it loads back as the same categories and items, ready to edit
-        Livewire::test(EditTrip::class, ['record' => $trip->id])->assertFormSet(fn ($state) => collect($state['packingGroups'])->map(fn ($g) => [$g['category'], count($g['items'])])->values()->all() === [['Feet', 2], ['General', 1]]);
+        Livewire::test(EditTrip::class, ['record' => $trip->id])->assertFormSet(fn ($state) => collect($state['packingGroups'])->map(fn ($g) => [$g['category'], count($g['items'])])->values()->all() === [['Footwear', 2], ['General (Essential Gear)', 1]]);
 
         // removing a category removes its items
-        Livewire::test(EditTrip::class, ['record' => $trip->id])->fillForm(['packingGroups' => [['category' => 'General', 'items' => [['text' => 'Daypack', 'quantity' => '1', 'description' => null]]]]])->call('save');
+        Livewire::test(EditTrip::class, ['record' => $trip->id])->fillForm(['packingGroups' => [['category' => 'General (Essential Gear)', 'items' => [['text' => 'Daypack', 'quantity' => '1', 'description' => null]]]]])->call('save');
         $this->assertSame(1, $trip->packingItems()->count());
     }
 
@@ -613,22 +613,22 @@ class TripAdminTest extends TestCase
         $notes = fn () => array_column($this->getJson('/api/trips/'.$trip->slug)->json('data.packing.groups'), 'note', 'name');
 
         $save([
-            ['category' => 'Feet', 'note_on' => true, 'note' => '<p>Break your boots in first.</p>', 'items' => $items],
-            ['category' => 'General', 'note_on' => false, 'note' => '<p>Hidden text.</p>', 'items' => $items],   // switch off: not shown, text kept
+            ['category' => 'Footwear', 'note_on' => true, 'note' => '<p>Break your boots in first.</p>', 'items' => $items],
+            ['category' => 'General (Essential Gear)', 'note_on' => false, 'note' => '<p>Hidden text.</p>', 'items' => $items],   // switch off: not shown, text kept
         ]);
-        $this->assertSame(['Feet' => '<p>Break your boots in first.</p>', 'General' => null], $notes());
+        $this->assertSame(['Footwear' => '<p>Break your boots in first.</p>', 'General (Essential Gear)' => null], $notes());
 
         // it loads back with the switch and the text, so the editor can carry on
         Livewire::test(EditTrip::class, ['record' => $trip->id])->assertFormSet(fn ($state) => collect($state['packingGroups'])->map(fn ($g) => [$g['category'], $g['note_on'], $g['note']])->values()->all()
-            === [['Feet', true, '<p>Break your boots in first.</p>'], ['General', false, '<p>Hidden text.</p>']]);
+            === [['Footwear', true, '<p>Break your boots in first.</p>'], ['General (Essential Gear)', false, '<p>Hidden text.</p>']]);
 
         // on but empty: nothing is shown
-        $save([['category' => 'Feet', 'note_on' => true, 'note' => '', 'items' => $items], ['category' => 'General', 'note_on' => false, 'note' => '<p>Hidden text.</p>', 'items' => $items]]);
-        $this->assertSame(['Feet' => null, 'General' => null], $notes());
+        $save([['category' => 'Footwear', 'note_on' => true, 'note' => '', 'items' => $items], ['category' => 'General (Essential Gear)', 'note_on' => false, 'note' => '<p>Hidden text.</p>', 'items' => $items]]);
+        $this->assertSame(['Footwear' => null, 'General (Essential Gear)' => null], $notes());
 
         // switching it on later shows the text that was kept
-        $save([['category' => 'Feet', 'note_on' => false, 'note' => '', 'items' => $items], ['category' => 'General', 'note_on' => true, 'note' => '<p>Hidden text.</p>', 'items' => $items]]);
-        $this->assertSame(['Feet' => null, 'General' => '<p>Hidden text.</p>'], $notes());
+        $save([['category' => 'Footwear', 'note_on' => false, 'note' => '', 'items' => $items], ['category' => 'General (Essential Gear)', 'note_on' => true, 'note' => '<p>Hidden text.</p>', 'items' => $items]]);
+        $this->assertSame(['Footwear' => null, 'General (Essential Gear)' => '<p>Hidden text.</p>'], $notes());
     }
 
     public function test_an_emptied_packing_note_or_intro_is_not_sent_so_no_empty_box_is_drawn(): void

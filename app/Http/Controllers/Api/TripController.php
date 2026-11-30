@@ -427,6 +427,19 @@ class TripController extends Controller
         ]);
     }
 
+    public function packingPdf(string $slug)
+    {
+        $trip = Trip::published()->where('slug', $slug)->firstOrFail();
+        $data = $this->show($slug)->getData(true)['data'];
+        abort_unless(\App\Support\TripPdf::hasPacking($data), 404, 'This trip has no packing list yet.');
+
+        return response(\App\Support\TripPdf::renderPacking($data), 200, [
+            'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'no-store',
+            'Content-Disposition' => 'inline; filename="'.\Illuminate\Support\Str::slug($trip->title).'-packing-list.pdf"',
+        ]);
+    }
+
     public function downloadMap(string $slug)
     {
         $trip = Trip::published()->where('slug', $slug)->with('mapImage')->firstOrFail();

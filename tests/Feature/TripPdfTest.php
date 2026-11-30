@@ -58,6 +58,29 @@ class TripPdfTest extends TestCase
         $this->get('/api/trips/langtang-valley-trek/distance')->assertNotFound();
     }
 
+    public function test_the_packing_list_pdf_is_for_the_team_and_has_the_contact_footer(): void
+    {
+        $this->seed([ReferenceDataSeeder::class, TestDataSeeder::class]);
+        $trip = Trip::where('slug', 'langtang-valley-trek')->first();
+        $trip->packingItems()->delete();
+        $this->get('/api/trips/langtang-valley-trek/packing-list')->assertNotFound();   // no packing list yet
+
+        $trip->packingItems()->create(['category' => 'General (Essential Gear)', 'text' => 'Sleeping bag', 'quantity' => '1 pc', 'description' => 'Warm bag.', 'sort' => 0]);
+        $r = $this->get('/api/trips/langtang-valley-trek/packing-list')->assertOk();
+        $this->assertSame('application/pdf', $r->headers->get('Content-Type'));
+        $this->assertStringContainsString('langtang-valley-trek-packing-list.pdf', $r->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('mailto:info@acethehimalaya.com', $r->getContent());
+
+        $html = view('pdf.trip-packing', ['t' => ['title' => 'Langtang Valley Trek'], 'intro' => '', 'note' => '', 'groups' => [['name' => 'General (Essential Gear)', 'icon_file' => null, 'note_html' => '', 'items' => [['text' => 'Sleeping bag', 'quantity' => '1 pc', 'description_html' => 'Warm bag.']]]]])->render();
+        $this->assertStringContainsString('Langtang Valley Trek - Packing List', $html);
+        $this->assertMatchesRegularExpression('#Sleeping bag</span> - 1 pc#', $html);   // the quantity is plain text after a dash, not a chip
+
+        $this->get('/api/trips/langtang-valley-trek/packing')->assertOk();   // the short address, like /pdf and /distance
+        $this->get('/api/trips/nope/packing-list')->assertNotFound();
+        $trip->update(['status' => 'draft']);
+        $this->get('/api/trips/langtang-valley-trek/packing-list')->assertNotFound();
+    }
+
     public function test_the_text_is_cleaned_for_the_pdf(): void
     {
         $this->assertSame('<p>Hello</p>', TripPdf::clean('<p>Hello</p><p>&nbsp;</p><img src="x.jpg"><figure><img src="y.jpg"></figure><script>alert(1)</script>'));

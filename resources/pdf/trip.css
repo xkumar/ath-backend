@@ -39,3 +39,7 @@ h3.day-t { font-size: 11.5pt; margin: 12pt 0 4pt 0; }
 /* the team's distance PDF: a table with every border, and a very light grey heading row */
 .grid-th { background-color: #f4f4f2; border: 0.6pt solid #bdbdb6; }
 .grid-td { border: 0.6pt solid #bdbdb6; }
+
+/* the packing list PDF: a note in the light blue box of the website, with a blue bar on the left */
+.pk-note { background-color: #ECF2FE; border-left: 3pt solid #2563eb; padding: 9pt 12pt 3pt 12pt; font-size: 10pt; color: #1f1f1c; }
+.pk-note p, .pk-note li { font-size: 10pt; color: #1f1f1c; }

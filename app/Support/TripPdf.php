@@ -72,7 +72,59 @@ class TripPdf
         return self::mpdf($trip, $html, self::contact(), 'pdf.footer-distance');
     }
 
-    private static function mpdf(array $trip, string $html, array $contact, string $footer = 'pdf.footer'): string
+    /** True when a trip has a packing list to put in the packing list PDF. */
+    public static function hasPacking(array $trip): bool
+    {
+        return collect($trip['packing']['groups'] ?? [])->contains(fn ($g) => count($g['items'] ?? []) > 0);
+    }
+
+    /** The packing list PDF (/api/trips/{slug}/packing-list): "{trip} - Packing List", every category with its icon and every item as "Title - quantity" with its description; the contact line of the distance PDF in the footer. @param array<string,mixed> $trip */
+    public static function renderPacking(array $trip): string
+    {
+        $inline = fn (?string $html) => trim(preg_replace('#</?p\b[^>]*>#i', '', self::clean($html)));
+        $groups = collect($trip['packing']['groups'] ?? [])->map(fn ($g) => [
+            'name' => $g['name'],
+            'icon_file' => self::packingIcon((string) ($g['icon'] ?? '')),
+            'note_html' => self::clean($g['note'] ?? ''),
+            'items' => collect($g['items'] ?? [])->map(fn ($i) => [
+                'text' => $i['text'], 'quantity' => $i['quantity'] ?? null, 'description_html' => $inline($i['description'] ?? ''),
+            ])->all(),
+        ])->filter(fn ($g) => count($g['items']))->values()->all();
+
+        $html = view('pdf.trip-packing', [
+            't' => $trip, 'groups' => $groups,
+            'intro' => self::clean($trip['packing']['intro'] ?? ''), 'note' => self::clean($trip['packing']['note'] ?? ''),
+        ])->render();
+
+        return self::mpdf($trip, $html, self::contact(), 'pdf.footer-distance', 0.04, false);   // a lighter watermark: this list is mostly small text
+    }
+
+    /** A packing icon as an svg file the PDF can draw: the icon in its own colours, centred in a light blue filled circle (as on the trip page). */
+    public static function packingIcon(string $name): ?string
+    {
+        $i = IconRegistry::all()[$name] ?? null;
+        if (! $i) {
+            return null;
+        }
+        $path = storage_path('app/mpdf/icons/packing-circle-'.$name.'-'.substr(md5($i['body'].$i['viewBox']), 0, 8).'.svg');
+        if (! is_file($path)) {
+            @mkdir(dirname($path), 0775, true);
+            [, , $w, $h] = array_map('floatval', preg_split('/[\s,]+/', trim($i['viewBox'])) + [0, 0, 24, 24]);
+            $body = $i['body'];
+            // a picture inside an svg (the "General" icon) is a png: it is drawn as a plain image, which the PDF library handles
+            if (IconRegistry::isPicture($i) && preg_match('#href="(data:image/(?:png|jpe?g);base64,[^"]+)"#', $body, $m)) {
+                $body = '<image x="0" y="0" width="'.$w.'" height="'.$h.'" xlink:href="'.$m[1].'"/>';
+            }
+            $k = 26 / max($w, $h);   // the icon is 26 of the circle's 44
+            file_put_contents($path, '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 44 44" width="44" height="44">'
+                .'<circle cx="22" cy="22" r="22" fill="#EBF1FE"/>'
+                .'<g transform="translate('.round(22 - $w * $k / 2, 3).' '.round(22 - $h * $k / 2, 3).') scale('.round($k, 5).')">'.$body.'</g></svg>');
+        }
+
+        return $path;
+    }
+
+    private static function mpdf(array $trip, string $html, array $contact, string $footer = 'pdf.footer', float $watermark = 0.07, bool $shrinkTables = true): string
     {
         $fonts = (new FontVariables)->getDefaults();
         $mpdf = new Mpdf([
@@ -80,13 +132,14 @@ class TripPdf
             'margin_left' => 16, 'margin_right' => 16, 'margin_top' => 30, 'margin_bottom' => 24, 'margin_header' => 0, 'margin_footer' => 8,
             'tempDir' => storage_path('app/mpdf'),
             'fontDir' => array_merge((new ConfigVariables)->getDefaults()['fontDir'], [resource_path('fonts/inter')]),
-            'fontdata' => $fonts['fontdata'] + ['inter' => ['R' => 'Inter-Regular.ttf', 'B' => 'Inter-Bold.ttf', 'I' => 'Inter-Regular.ttf', 'BI' => 'Inter-Bold.ttf']],
+            'fontdata' => $fonts['fontdata'] + ['inter' => ['R' => 'Inter-Regular.ttf', 'B' => 'Inter-Bold.ttf', 'I' => 'Inter-Regular.ttf', 'BI' => 'Inter-Bold.ttf'], 'intersemi' => ['R' => 'Inter-SemiBold.ttf', 'B' => 'Inter-SemiBold.ttf', 'I' => 'Inter-SemiBold.ttf', 'BI' => 'Inter-SemiBold.ttf']],
             'default_font' => 'inter', 'default_font_size' => 10,
         ]);
         // the logo, faint, in the middle of every page and behind the text
-        $mpdf->SetWatermarkImage(resource_path('pdf/ace-logo-black.png'), 0.07, [110, 67.5], 'P');
+        $mpdf->SetWatermarkImage(resource_path('pdf/ace-logo-black.png'), $watermark, [110, 67.5], 'P');
         $mpdf->showWatermarkImage = true;
         $mpdf->watermarkImgBehind = true;
+        $mpdf->shrink_tables_to_fit = $shrinkTables ? 1 : 0;   // (off for the packing list: a table at the foot of a page must not be drawn smaller than the others)
         $mpdf->SetTitle($trip['display_title'].' | Ace the Himalaya');
         $mpdf->SetAuthor('Ace the Himalaya');
         $mpdf->SetHTMLHeader(view('pdf.header', ['logo' => resource_path('pdf/ace-logo-black.png'), 'slogan' => resource_path('pdf/slogan.png')])->render());
