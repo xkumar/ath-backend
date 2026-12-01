@@ -17,7 +17,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(\App\Payments\Gateway::class, fn () => config('payments.gateway') === 'hbl' ? new \App\Payments\HblGateway : new \App\Payments\MockGateway);
+        $this->app->bind(\App\Payments\Gateway::class, fn() => config('payments.gateway') === 'hbl' ? new \App\Payments\HblGateway : new \App\Payments\MockGateway);
+
+        // Curator image URLs start with APP_URL (live app sits in /backend); signing and the route stay on "curator/..."
+        $this->app->scoped(\Awcodes\Curator\Config\GlideManager::class, fn() => new class extends \Awcodes\Curator\Config\GlideManager {
+            protected function buildSignedUrl(string $path, array $params): string
+            {
+                return rtrim((string) config('app.url'), '/') . parent::buildSignedUrl($path, $params);
+            }
+        });
     }
 
     /**
@@ -35,27 +43,27 @@ class AppServiceProvider extends ServiceProvider
         // files uploaded in the admin keep their own name as a slug (spaces become hyphens); a name that is taken gets -{time} added, nothing is overwritten
         \Awcodes\Curator\Facades\Curator::maxSize(20480);   // 20 MB per file in the media library (the default is 5 MB); Livewire's upload rule is 25 MB (config/livewire.php)
         \Awcodes\Curator\Facades\Curator::preserveFilenames();   // the Media library and the text editor's picture button
-        \Awcodes\Curator\Components\Forms\CuratorPicker::configureUsing(fn ($picker) => $picker->preserveFilenames());   // every "choose a picture" field and its upload pop-up
-        $this->app->booted(fn () => \Livewire\Livewire::component('curator-panel', \App\Filament\Curator\MediaPanel::class));
+        \Awcodes\Curator\Components\Forms\CuratorPicker::configureUsing(fn($picker) => $picker->preserveFilenames());   // every "choose a picture" field and its upload pop-up
+        $this->app->booted(fn() => \Livewire\Livewire::component('curator-panel', \App\Filament\Curator\MediaPanel::class));
 
         // Every rich text editor keeps its toolbar in view (under the top bar) while you scroll through a long text.
-        \Filament\Forms\Components\RichEditor::configureUsing(fn (\Filament\Forms\Components\RichEditor $editor) => $editor->stickyToolbar());
+        \Filament\Forms\Components\RichEditor::configureUsing(fn(\Filament\Forms\Components\RichEditor $editor) => $editor->stickyToolbar());
 
         // Checkout: a handful of attempts per address, so nobody can fill the bookings list with junk.
-        RateLimiter::for('checkout', fn (Request $r) => Limit::perMinutes(10, 8)->by($r->ip()));
+        RateLimiter::for('checkout', fn(Request $r) => Limit::perMinutes(10, 8)->by($r->ip()));
 
         // At most 6 form submissions per 10 minutes from one address, per form.
-        RateLimiter::for('form-submit', fn (Request $r) => Limit::perMinutes(10, 6)->by($r->ip().'|'.$r->route('slug')));
+        RateLimiter::for('form-submit', fn(Request $r) => Limit::perMinutes(10, 6)->by($r->ip() . '|' . $r->route('slug')));
 
         // A saved menu is shown on the website at once (its copy there is cleared).
         foreach ([\Datlechin\FilamentMenuBuilder\Models\Menu::class, \Datlechin\FilamentMenuBuilder\Models\MenuItem::class, \Datlechin\FilamentMenuBuilder\Models\MenuLocation::class] as $menuModel) {
-            $menuModel::saved(fn () => \App\Support\FrontendCache::menus());
-            $menuModel::deleted(fn () => \App\Support\FrontendCache::menus());
+            $menuModel::saved(fn() => \App\Support\FrontendCache::menus());
+            $menuModel::deleted(fn() => \App\Support\FrontendCache::menus());
         }
 
         // Trip PDFs: 10 downloads a minute from one address (the PDF is built once and kept, but each download is about 2 MB).
-        RateLimiter::for('not-found', fn (Request $r) => Limit::perMinute(30)->by($r->ip()));
-        RateLimiter::for('trip-pdf', fn (Request $r) => Limit::perMinute(10)->by($r->ip()));
+        RateLimiter::for('not-found', fn(Request $r) => Limit::perMinute(30)->by($r->ip()));
+        RateLimiter::for('trip-pdf', fn(Request $r) => Limit::perMinute(10)->by($r->ip()));
 
         // Alt text, title, caption and description are the same by default: whichever is filled in first wins, else the file name.
         Media::creating(function (Media $m) {
