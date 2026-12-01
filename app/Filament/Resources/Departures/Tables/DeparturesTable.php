@@ -38,7 +38,7 @@ class DeparturesTable
                     ->query(fn ($query, array $data) => $query->when($data['from'] ?? null, fn ($q, $v) => $q->whereDate('start_date', '>=', $v))->when($data['until'] ?? null, fn ($q, $v) => $q->whereDate('start_date', '<=', $v))),
                 TrashedFilter::make(),
             ])
-            ->recordActions([EditAction::make()])
-            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make(), RestoreBulkAction::make()])]);
+            ->recordActions([EditAction::make(), \Filament\Actions\ActionGroup::make(\App\Filament\Support\Trash::rowActions())->label('Trash')->icon('heroicon-o-trash')->color('gray')])
+            ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 }

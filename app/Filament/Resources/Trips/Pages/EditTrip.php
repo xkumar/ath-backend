@@ -88,9 +88,7 @@ class EditTrip extends EditRecord
             \App\Filament\Actions\ImportTripFromSite::review(),
             \App\Filament\Actions\ViewOnSite::make(),
             \App\Filament\Resources\Trips\TripResource::duplicateAction(),
-            DeleteAction::make(),
-            ForceDeleteAction::make(),
-            RestoreAction::make(),
+            ...\App\Filament\Support\Trash::rowActions(),
         ];
     }
 }

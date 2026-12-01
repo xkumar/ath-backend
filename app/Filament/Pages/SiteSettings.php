@@ -85,6 +85,12 @@ class SiteSettings extends Page
                     ]),
                 TextInput::make('office_hours')->label('Note under the hours (optional)')->placeholder('Closed on public holidays')->columnSpanFull(),
             ]),
+            Section::make('Homepage: search engines')->description('How the home page appears in Google and when it is shared. Left empty, the standard title and description are used.')->columns(1)->schema([
+                TextInput::make('home_seo_title')->label('SEO title')->maxLength(70)->placeholder('Ace the Himalaya | Trekking in Nepal, Bhutan and Tibet')->helperText('About 50 to 60 characters is best.'),
+                Textarea::make('home_seo_description')->label('SEO description')->rows(3)->maxLength(170)->placeholder('Premier trekking company in Nepal. Local Himalayan experts since 2006...')->helperText('About 140 to 160 characters is best.'),
+                CuratorPicker::make('home_seo_image')->label('Share picture')->helperText('The picture shown when the home page is shared (Facebook, WhatsApp...). 1200 x 630 pixels works best.'),
+                Toggle::make('home_seo_noindex')->label('Hide the home page from search engines')->helperText('Leave off for the live site.'),
+            ]),
             Section::make('Search engines')->description('What search engines are told about the business, and which structured-data blocks (schema) are switched on. The phone, e-mail, address, opening hours, social links and logo are taken from the settings above, so they are not asked again.')->columns(2)->collapsible()->collapsed()->schema([
                 TextInput::make('seo_legal_name')->label('Business name')->maxLength(120),
                 TextInput::make('seo_founding_year')->label('Founded in')->numeric()->minValue(1800)->maxValue((int) date('Y')),

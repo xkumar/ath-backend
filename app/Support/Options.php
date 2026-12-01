@@ -6,7 +6,7 @@ namespace App\Support;
 class Options
 {
     public const INCLUSION_ICONS = ['accommodation' => 'Accommodation (bed)', 'meals' => 'Meals & drinking water', 'transport' => 'Transport & flight', 'guide' => 'Guide and staff', 'permits' => 'Permits', 'benefits' => 'Benefits and takeaways', 'admin' => 'Administrative & taxes'];
-    public const TRIP_STATUS = ['draft' => 'Draft', 'published' => 'Published', 'archived' => 'Archived'];
+    public const TRIP_STATUS = ['draft' => 'Draft', 'published' => 'Published'];   // (Trashed is the trash: Move to trash / Restore)
     public const PROVIDER = ['wetravel' => 'WeTravel', 'hbl' => 'HBL (native booking)'];
     public const DEPARTURE_STATUS = ['available' => 'Available', 'guaranteed' => 'Guaranteed', 'selling_fast' => 'Selling fast', 'limited' => 'Limited', 'sold_out' => 'Sold out'];
     public const DEPARTURE_KIND = ['group' => 'Group', 'private' => 'Private'];

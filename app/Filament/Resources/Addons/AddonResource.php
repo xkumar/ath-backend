@@ -68,8 +68,8 @@ class AddonResource extends Resource
             ->filters([
                 \Filament\Tables\Filters\TrashedFilter::make(),
             ])
-            ->recordActions([\Filament\Actions\EditAction::make(), \App\Filament\Resources\Addons\AddonResource::duplicateAction()])
-            ->toolbarActions([\Filament\Actions\BulkActionGroup::make([\Filament\Actions\DeleteBulkAction::make(), \Filament\Actions\RestoreBulkAction::make()])]);
+            ->recordActions([\Filament\Actions\EditAction::make(), \App\Filament\Resources\Addons\AddonResource::duplicateAction(), \Filament\Actions\ActionGroup::make(\App\Filament\Support\Trash::rowActions())->label('Trash')->icon('heroicon-o-trash')->color('gray')])
+            ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 
     public static function getPages(): array

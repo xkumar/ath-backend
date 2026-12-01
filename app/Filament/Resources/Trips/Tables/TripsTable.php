@@ -27,16 +27,15 @@ class TripsTable
                 TextColumn::make('booking_provider')->badge()->formatStateUsing(fn ($state) => Options::PROVIDER[$state] ?? $state),
                 TextColumn::make('departures_count')->counts('departures')->label('Departures')->sortable(),
                 TextColumn::make('import_report')->label('Import')->badge()->color('warning')->state(fn ($record) => $record->import_report ? 'To review' : null)->toggleable(),
-                TextColumn::make('status')->badge()->color(fn ($state) => match ($state) { 'published' => 'success', 'archived' => 'gray', default => 'warning' }),
+                \App\Filament\Support\Trash::stateColumn(),
             ])
             ->filters([
                 SelectFilter::make('destination')->relationship('destination', 'name'),
-                SelectFilter::make('status')->options(Options::TRIP_STATUS),
+                \App\Filament\Support\Trash::stateFilter(),
                 SelectFilter::make('booking_provider')->options(Options::PROVIDER)->label('Provider'),
                 \Filament\Tables\Filters\Filter::make('to_review')->label('Imported, to review')->query(fn (\Illuminate\Database\Eloquent\Builder $query) => $query->whereNotNull('import_report')),
-                TrashedFilter::make(),
             ])
-            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), EditAction::make(), \App\Filament\Resources\Trips\TripResource::duplicateAction()])
-            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make(), RestoreBulkAction::make()])]);
+            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), EditAction::make(), \App\Filament\Resources\Trips\TripResource::duplicateAction(), \Filament\Actions\ActionGroup::make(\App\Filament\Support\Trash::rowActions())->label('Trash')->icon('heroicon-o-trash')->color('gray')])
+            ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 }

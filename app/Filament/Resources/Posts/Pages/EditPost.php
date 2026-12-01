@@ -18,9 +18,7 @@ class EditPost extends EditRecord
             \App\Filament\Actions\ImportPostFromSite::review(),
             \App\Filament\Actions\ViewOnSite::make(),
             \App\Filament\Resources\Posts\PostResource::duplicateAction(),
-            DeleteAction::make(),
-            ForceDeleteAction::make(),
-            RestoreAction::make(),
+            ...\App\Filament\Support\Trash::rowActions(),
         ];
     }
 }

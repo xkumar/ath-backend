@@ -23,7 +23,7 @@ class ImportTripFromSite
             ->icon('heroicon-o-arrow-down-tray')
             ->color('gray')
             ->modalHeading('Import a trip from the current site')
-            ->modalDescription('Paste the address of a trip on acethehimalaya.com. Its content is read into the fields of a new trip, saved as a draft (not published) so you can review it. Pictures already in the media library are reused, not downloaded again. This takes up to a minute.')
+            ->modalDescription('Paste the address of a trip on acethehimalaya.com. Its content is read into the fields of a new trip, saved as a draft (not published) so you can review it. If a trip with the same address is already here, its content is replaced with the new content (its departures, bookings and prices per date stay, and so does its Draft or Published state). Pictures already in the media library are reused, not downloaded again. This takes up to a minute.')
             ->modalSubmitActionLabel('Import trip')
             ->schema([
                 TextInput::make('url')->label('Trip address')->placeholder('https://www.acethehimalaya.com/trip/everest-base-camp-trek/')->url()->required()->maxLength(500),
@@ -32,6 +32,7 @@ class ImportTripFromSite
                 Select::make('region_ids')->label('Regions')->multiple()->options(fn () => Region::orderBy('name')->pluck('name', 'id'))->helperText('The old trip page does not name its region: pick it here if you want it set.'),
             ])
             ->action(function (array $data, Action $action, $livewire) {
+                $existed = \App\Models\Trip::withTrashed()->where('slug', basename(rtrim((string) strtok($data['url'], '?#'), '/')))->exists();   // its content is replaced, not a new draft
                 try {
                     $trip = (new UrlImport)->run($data['url'], $data['destination_id'] ?? null, $data['activity_id'] ?? null, array_map('intval', $data['region_ids'] ?? []));
                 } catch (RuntimeException $e) {
@@ -40,7 +41,7 @@ class ImportTripFromSite
 
                     return;
                 }
-                Notification::make()->title('Trip imported as a draft')->body('Review it below: the "Import review" button lists what was found and what to check.')->success()->send();
+                Notification::make()->title($existed ? 'Trip content replaced' : 'Trip imported as a draft')->body('Review it below: the "Import review" button lists what was found and what to check.')->success()->send();
                 $livewire->redirect(TripResource::getUrl('edit', ['record' => $trip]));
             });
     }

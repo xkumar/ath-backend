@@ -34,7 +34,7 @@ class FormsTable
                     ->url(fn ($record) => FormSubmissionResource::getUrl('index', ['filters' => ['form_id' => ['value' => $record->id]]])),
                 EditAction::make(),
                 \App\Filament\Resources\Forms\FormResource::duplicateAction(),
-            ])
-            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make(), RestoreBulkAction::make()])]);
+            \Filament\Actions\ActionGroup::make(\App\Filament\Support\Trash::rowActions())->label('Trash')->icon('heroicon-o-trash')->color('gray')])
+            ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 }

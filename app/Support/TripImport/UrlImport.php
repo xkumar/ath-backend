@@ -13,7 +13,7 @@ use RuntimeException;
 
 /**
  * "Import from the current site": reads a trip page of the old site and saves it as a DRAFT trip with a review report.
- * Nothing that already exists is changed: a trip with the same address is refused, and pictures that are in the library are reused.
+ * A trip with the same address is not refused: its content is replaced (the trip, its departures and bookings stay). Pictures that are in the library are reused.
  */
 final class UrlImport
 {
@@ -23,15 +23,9 @@ final class UrlImport
         @set_time_limit(300);
         $url = TripExtractor::normalizeUrl($url);
 
-        // refuse before anything is downloaded
+        // a trip with this address (draft, published or in the trash) has its content replaced, so its departures, bookings and prices stay
         $slug = basename(rtrim($url, '/'));
         $old = Trip::withTrashed()->where('slug', $slug)->first();
-        if ($old && ! $old->trashed()) {
-            throw new RuntimeException("This trip is already on the new site (\"{$old->title}\"). Open it from the list to change it.");
-        }
-        if ($old && \App\Models\Booking::where('trip_id', $old->id)->exists()) {
-            throw new RuntimeException("A deleted trip with this address still has bookings, so it cannot be replaced. Restore it from the trash (filter: Deleted) instead.");
-        }
 
         try {
             $res = Http::timeout(60)->withUserAgent('Mozilla/5.0 (Ace the Himalaya trip import)')->get($url);
@@ -76,18 +70,27 @@ final class UrlImport
         $images = new ImageFetcher;
         [$reviewsBefore, $videosBefore] = [Review::count(), VideoReview::count()];
 
-        // a trip that was deleted earlier is cleared out for good in the same step, so a failed import leaves it in the trash
         $trip = DB::transaction(function () use ($old, $images, $d, $destination, $activity, $regionIds, $url) {
-            $old?->forceDelete();
+            // an existing trip keeps its state (a trashed one comes back as a draft) and the date it was published
+            if ($old?->trashed()) {
+                $old->restore();
+                $old->forceFill(['status' => 'draft', 'published_at' => null])->saveQuietly();
+            }
+            $options = ['status' => $old?->status ?? 'draft', 'regions' => $regionIds, 'replace' => (bool) $old];
 
-            return (new TripImporter(fn ($ref, $alt) => $images->media($ref, $alt)))->import($d, $destination, $activity, ['status' => 'draft', 'regions' => $regionIds], ['imported_from' => $url]);
+            $trip = (new TripImporter(fn ($ref, $alt) => $images->media($ref, $alt)))->import($d, $destination, $activity, $options, ['imported_from' => $url]);
+            if ($old?->published_at) {
+                $trip->forceFill(['published_at' => $old->published_at])->saveQuietly();
+            }
+
+            return $trip;
         });
-        $trip->forceFill(['import_report' => $this->report($d, $trip, $images, Review::count() - $reviewsBefore, VideoReview::count() - $videosBefore, (bool) $destinationId, (bool) $activityId)])->saveQuietly();
+        $trip->forceFill(['import_report' => $this->report($d, $trip, $images, Review::count() - $reviewsBefore, VideoReview::count() - $videosBefore, (bool) $destinationId, (bool) $activityId, (bool) $old)])->saveQuietly();
 
         return $trip->fresh();
     }
 
-    private function report(array $d, Trip $trip, ImageFetcher $images, int $newReviews, int $newVideos, bool $pickedDestination, bool $pickedActivity): array
+    private function report(array $d, Trip $trip, ImageFetcher $images, int $newReviews, int $newVideos, bool $pickedDestination, bool $pickedActivity, bool $replaced = false): array
     {
         $count = fn (string $k) => count($d[$k] ?? []);
         $found = [
@@ -128,6 +131,9 @@ final class UrlImport
         }
 
         $check = [];
+        if ($replaced) {
+            $check[] = 'This trip was already here: its content (text, itinerary, packing list, FAQs, gallery, prices) was replaced with the current site\'s. Departures, bookings and the state (Draft or Published) were kept.';
+        }
         $check[] = 'Destination: '.$trip->destination?->name.($pickedDestination ? ' (chosen in the form)' : ' (found from the page)');
         $check[] = $trip->activity ? 'Activity: '.$trip->activity->name.($pickedActivity ? ' (chosen in the form)' : ' (found from the page: check it)') : 'Activity: none found on the page, choose one';
         if (! ($d['facts']['Duration']['value'] ?? null)) {

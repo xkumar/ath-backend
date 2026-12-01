@@ -34,6 +34,21 @@ class HomeController extends Controller
         return is_string($v) && $v !== '' ? $v : null;
     }
 
+    /** Site settings > Homepage: search engines. Empty fields are null: the website then keeps its standard title and description. */
+    private function seo(): array
+    {
+        $get = fn (string $k) => Setting::where('key', $k)->value('value');
+        $img = $get('home_seo_image');
+        $m = Media::find(is_array($img) ? ($img[0] ?? null) : $img);
+
+        return [
+            'title' => ($t = trim((string) $get('home_seo_title'))) !== '' ? $t : null,
+            'description' => ($d = trim((string) $get('home_seo_description'))) !== '' ? $d : null,
+            'image' => $m ? ['url' => $m->url, 'alt' => $m->alt ?: 'Ace the Himalaya', 'width' => $m->width, 'height' => $m->height] : null,
+            'noindex' => (bool) $get('home_seo_noindex'),
+        ];
+    }
+
     public function show(): JsonResponse
     {
         $section = fn (string $type) => HomepageSection::where('type', $type)->where('is_active', true)->value('data') ?: null;
@@ -52,6 +67,7 @@ class HomeController extends Controller
         $blog = $section('blog');
 
         return response()->json(['data' => [
+            'seo' => $this->seo(),
             // the sections that are switched on, in the order set in the admin
             'order' => HomepageSection::where('is_active', true)->orderBy('sort')->orderBy('id')->pluck('type')->all(),
             'hero' => $hero ? $this->hero($hero) : null,

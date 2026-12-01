@@ -14,12 +14,12 @@ class PagesTable
                 \Filament\Tables\Columns\TextColumn::make('title')->searchable(),
                 \Filament\Tables\Columns\TextColumn::make('slug'),
                 \Filament\Tables\Columns\TextColumn::make('template')->badge(),
-                \Filament\Tables\Columns\TextColumn::make('status')->badge()->color(fn ($state) => $state === 'published' ? 'success' : 'warning')
+                \App\Filament\Support\Trash::stateColumn()
             ])
             ->filters([
-                \Filament\Tables\Filters\TrashedFilter::make(),
+                \App\Filament\Support\Trash::stateFilter(),
             ])
-            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), \Filament\Actions\EditAction::make(), \App\Filament\Resources\Pages\PageResource::duplicateAction()])
-            ->toolbarActions([\Filament\Actions\BulkActionGroup::make([\Filament\Actions\DeleteBulkAction::make()])]);
+            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), \Filament\Actions\EditAction::make(), \App\Filament\Resources\Pages\PageResource::duplicateAction(), \Filament\Actions\ActionGroup::make(\App\Filament\Support\Trash::rowActions())->label('Trash')->icon('heroicon-o-trash')->color('gray')])
+            ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 }

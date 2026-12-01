@@ -75,8 +75,8 @@ class ReviewResource extends Resource
                 \Filament\Tables\Filters\TernaryFilter::make('is_featured')->label('On home page'),
                 \Filament\Tables\Filters\TrashedFilter::make(),
             ])
-            ->recordActions([\Filament\Actions\EditAction::make(), \App\Filament\Resources\Reviews\ReviewResource::duplicateAction()])
-            ->toolbarActions([\Filament\Actions\BulkActionGroup::make([\Filament\Actions\DeleteBulkAction::make(), \Filament\Actions\RestoreBulkAction::make()])]);
+            ->recordActions([\Filament\Actions\EditAction::make(), \App\Filament\Resources\Reviews\ReviewResource::duplicateAction(), \Filament\Actions\ActionGroup::make(\App\Filament\Support\Trash::rowActions())->label('Trash')->icon('heroicon-o-trash')->color('gray')])
+            ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 
     public static function getPages(): array

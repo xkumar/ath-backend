@@ -15,7 +15,7 @@ return [
     */
 
     'frontend' => [
-        'url' => env('FRONTEND_URL', 'http://localhost:3000'),
+        'url' => \App\Support\FrontendUrl::resolve(env('FRONTEND_URL'), env('APP_URL'), env('APP_ENV')),
         'revalidate_secret' => env('FRONTEND_REVALIDATE_SECRET'),
     ],
 

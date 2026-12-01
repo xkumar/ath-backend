@@ -91,8 +91,8 @@ class RegionResource extends Resource
             ->filters([
                 \Filament\Tables\Filters\TrashedFilter::make(),
             ])
-            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), \Filament\Actions\EditAction::make()->slideOver()->modalWidth('5xl'), \App\Filament\Resources\Regions\RegionResource::duplicateAction()])
-            ->toolbarActions([\Filament\Actions\BulkActionGroup::make([\Filament\Actions\DeleteBulkAction::make(), \Filament\Actions\RestoreBulkAction::make()])]);
+            ->recordActions([\App\Filament\Actions\ViewOnSite::make(), \Filament\Actions\EditAction::make()->slideOver()->modalWidth('5xl'), \App\Filament\Resources\Regions\RegionResource::duplicateAction(), \Filament\Actions\ActionGroup::make(\App\Filament\Support\Trash::rowActions())->label('Trash')->icon('heroicon-o-trash')->color('gray')])
+            ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 
     public static function getPages(): array

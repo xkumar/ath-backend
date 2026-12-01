@@ -17,9 +17,7 @@ class EditPage extends EditRecord
         return [
             \App\Filament\Actions\ViewOnSite::make(),
             \App\Filament\Resources\Pages\PageResource::duplicateAction(),
-            DeleteAction::make(),
-            ForceDeleteAction::make(),
-            RestoreAction::make(),
+            ...\App\Filament\Support\Trash::rowActions(),
         ];
     }
 }

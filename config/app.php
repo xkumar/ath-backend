@@ -16,7 +16,7 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     // Where the public website lives: used for "live link" previews in the admin.
-    'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
+    'frontend_url' => \App\Support\FrontendUrl::resolve(env('FRONTEND_URL'), env('APP_URL'), env('APP_ENV')),
 
     /*
     |--------------------------------------------------------------------------

@@ -55,7 +55,7 @@ final class TripImporter
     }
 
     /**
-     * @param  array{status?: string, update?: bool, provider?: ?string, regions?: list<int|string>}  $o  `update`: replace the content of a trip that already exists (the command line); otherwise it must be new
+     * @param  array{status?: string, update?: bool, provider?: ?string, regions?: list<int|string>}  $o  `update`: replace the content of a trip that already exists (the command line); `replace`: the same for the admin's import button; otherwise it must be new
      * @param  array<string, mixed>  $extra  more columns for the trip (import_report...)
      */
     public function import(array $d, Destination $destination, ?Activity $activity, array $o = [], array $extra = []): Trip
@@ -65,7 +65,7 @@ final class TripImporter
         if ($slug === '' || blank($d['title'] ?? null)) {
             throw new RuntimeException('The trip has no title.');
         }
-        if (empty($o['update']) && ($old = Trip::withTrashed()->where('slug', $slug)->first())) {
+        if (empty($o['update']) && empty($o['replace']) && ($old = Trip::withTrashed()->where('slug', $slug)->first())) {
             throw new RuntimeException("A trip with the address /trip/{$slug}/ already exists (\"{$old->title}\"). Open it from the list, or change its address first.");
         }
 

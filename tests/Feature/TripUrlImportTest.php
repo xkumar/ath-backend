@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Trips\Pages\EditTrip;
 use App\Filament\Resources\Trips\Pages\ListTrips;
+use App\Models\Departure;
 use App\Models\Trip;
 use App\Models\User;
 use App\Support\TripImport\HtmlCleaner;
@@ -361,38 +362,43 @@ class TripUrlImportTest extends TestCase
         $this->assertSame($base, Media::count());
     }
 
-    public function test_a_trip_that_already_exists_is_refused_and_left_alone(): void
+    public function test_a_trip_that_already_exists_has_its_content_replaced_in_place(): void
     {
         $trip = $this->import('everest-base-camp-trek');
-        $trip->update(['summary' => 'My own text']);
+        $trip->update(['summary' => 'My own text', 'status' => 'published', 'published_at' => '2026-01-05 10:00:00']);
+        $trip->itineraryDays()->first()->update(['title' => 'Edited day']);
+        $departures = Departure::count();
 
-        try {
-            $this->import('everest-base-camp-trek');
-            $this->fail('the second import should be refused');
-        } catch (\RuntimeException $e) {
-            $this->assertStringContainsString('already on the new site', $e->getMessage());
-        }
-        $this->assertSame(1, Trip::count());
-        $this->assertSame('My own text', $trip->fresh()->summary);
-        $this->assertSame(14, $trip->itineraryDays()->count());
+        $again = $this->import('everest-base-camp-trek');
 
+        $this->assertSame($trip->id, $again->id, 'the same trip, not a copy');
+        $this->assertSame(1, Trip::withTrashed()->count());
+        $this->assertNotSame('My own text', $again->summary);
+        $this->assertNotSame('Edited day', $again->itineraryDays()->orderBy('sort')->first()->title);
+        $this->assertSame(14, $again->itineraryDays()->count());
+        $this->assertSame('published', $again->status, 'a published trip stays published');
+        $this->assertSame('2026-01-05 10:00:00', $again->published_at->format('Y-m-d H:i:s'));
+        $this->assertSame($departures, Departure::count());
+        $this->assertStringContainsString('already here', implode(' ', (array) $again->import_report['check']));
     }
 
-    public function test_a_trip_that_was_deleted_can_be_imported_again(): void
+    public function test_a_trip_that_was_deleted_comes_back_as_a_draft_with_the_new_content(): void
     {
         $trip = $this->import('everest-base-camp-trek');
-        $old = $trip->id;
+        $trip->update(['status' => 'published']);
         $trip->delete();   // in the trash
 
         $again = $this->import('everest-base-camp-trek');
 
-        $this->assertNotSame($old, $again->id);
-        $this->assertSame(1, Trip::withTrashed()->count(), 'the trashed copy is gone for good');
+        $this->assertSame($trip->id, $again->id, 'restored, not created again');
+        $this->assertFalse($again->trashed());
+        $this->assertSame(1, Trip::withTrashed()->count());
         $this->assertSame(14, $again->itineraryDays()->count());
         $this->assertSame('draft', $again->status);
+        $this->assertNull($again->published_at);
     }
 
-    public function test_a_deleted_trip_with_bookings_is_kept_and_the_import_refused(): void
+    public function test_a_deleted_trip_with_bookings_is_restored_and_keeps_them(): void
     {
         $trip = $this->import('arupokhari-school-volunteer-program');
         \App\Models\Booking::create([
@@ -401,13 +407,11 @@ class TripUrlImportTest extends TestCase
         ]);
         $trip->delete();
 
-        try {
-            $this->import('arupokhari-school-volunteer-program');
-            $this->fail('should be refused');
-        } catch (\RuntimeException $e) {
-            $this->assertStringContainsString('still has bookings', $e->getMessage());
-        }
-        $this->assertTrue(Trip::onlyTrashed()->whereKey($trip->id)->exists());
+        $again = $this->import('arupokhari-school-volunteer-program');
+
+        $this->assertSame($trip->id, $again->id);
+        $this->assertFalse($again->trashed());
+        $this->assertSame(1, \App\Models\Booking::where('trip_id', $again->id)->count(), 'the booking still belongs to the trip');
     }
 
     public function test_only_trip_pages_of_the_current_site_are_accepted(): void
@@ -537,11 +541,13 @@ class TripUrlImportTest extends TestCase
         $this->assertSame('draft', $trip->status);
         $this->assertNotNull($trip->import_report);
 
-        // the same address again: the pop-up stays and says why
+        // the same address again: the trip's content is replaced (not refused, not copied)
         Livewire::test(ListTrips::class)
             ->callAction('import-from-site', ['url' => $this->url('arupokhari-school-volunteer-program')])
-            ->assertNotified('The trip was not imported');
-        $this->assertSame(1, Trip::count());
+            ->assertNotified('Trip content replaced')
+            ->assertRedirect();
+        $this->assertSame(1, Trip::withTrashed()->count());
+        $this->assertSame($trip->id, Trip::firstOrFail()->id);
 
         Livewire::test(ListTrips::class)->assertTableColumnStateSet('import_report', 'To review', $trip)->filterTable('to_review')->assertCanSeeTableRecords([$trip]);
 
