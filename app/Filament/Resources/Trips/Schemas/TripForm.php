@@ -281,6 +281,7 @@ class TripForm
             Repeater::make('packingGroups')->label('Packing categories')
                 ->afterStateHydrated(fn ($component, $record) => $component->state($record ? PackingSync::load($record) : []))
                 ->defaultItems(0)->addActionLabel('Add a category')->reorderable()->collapsible()->collapsed()
+                ->expandAllAction(fn (\Filament\Actions\Action $action) => $action->hidden())   // opening everything at once builds every editor of the list and slows the page down
                 ->deleteAction(fn (\Filament\Actions\Action $action) => $action->requiresConfirmation()
                     ->modalHeading('Delete this category?')
                     ->modalDescription('The category and all the items in it will be removed when you press Save changes.')
@@ -298,16 +299,16 @@ class TripForm
                         ->helperText('Shown in a highlighted box in this category, under its items. Empty = nothing is shown.'),
 \Filament\Schemas\Components\Group::make()->key('packing-items')->schema(fn (Schema $schema): Schema => $schema->lazyLoaded()->components([
                         Repeater::make('items')->label('Items in this category')->defaultItems(1)->addActionLabel('Add an item')->reorderable()->collapsible()
+                        ->expandAllAction(fn (\Filament\Actions\Action $action) => $action->hidden())
                         ->itemLabel(fn (array $state): ?string => filled($state['text'] ?? null) ? $state['text'].(filled($state['quantity'] ?? null) ? ' ('.$state['quantity'].')' : '') : null)
                         ->schema([
                             Grid::make(['default' => 1, 'md' => 4])->schema([
                                 TextInput::make('text')->label('Item name')->required()->maxLength(255)->columnSpan(['md' => 3]),
                                 TextInput::make('quantity')->placeholder('1 pair')->maxLength(40)->columnSpan(['md' => 1]),
                             ]),
-                            // the description is written right here (no pop-up): a short text for the item, shown under its name on the trip page
+                            // the description is written right here (no pop-up), in a rich text editor
                             RichEditor::make('description')->label('Description')->columnSpanFull()
-                                ->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('4.5rem')->maxHeight('9rem')->maxLength(500)
-                                ->helperText('Shown under the item name on the trip page. One or two lines, 500 characters at most.'),
+                                ->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('4.5rem')->maxHeight('9rem')->maxLength(500),
                         ]),
                     ])),
                 ]),
