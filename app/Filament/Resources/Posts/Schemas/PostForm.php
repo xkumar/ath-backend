@@ -56,8 +56,8 @@ class PostForm
 
             Select::make('status')->options(['draft'=>'Draft','published'=>'Published'])->required()->default('draft'),
             DateTimePicker::make('published_at')->native(false),
-            TextInput::make('seo.title')->label('SEO title'),
-            Textarea::make('seo.description')->label('SEO description')->rows(2)
+            \App\Filament\Support\Seo::title('seo.title'),
+            \App\Filament\Support\Seo::description('seo.description', 2)
         ]);
     }
 }

@@ -68,8 +68,8 @@ class TeamMemberForm
                 Select::make('led_trip_ids')->label('Trips')->multiple()->searchable()->preload()->options(fn () => \App\Models\Trip::orderBy('title')->pluck('title', 'id')->all()),
             ]),
             Section::make('Search engines and order')->collapsed()->columns(2)->components([
-                TextInput::make('seo.title')->label('SEO title'),
-                Textarea::make('seo.description')->label('SEO description')->rows(2),
+                \App\Filament\Support\Seo::title('seo.title'),
+                \App\Filament\Support\Seo::description('seo.description', 2),
                 TextInput::make('sort')->numeric()->default(fn () => ((int) TeamMember::max('sort')) + 1)->helperText('The order on the Meet our team page (lowest first). Drag the rows in the list to change it.'),
                 Toggle::make('is_active')->default(true),
             ]),

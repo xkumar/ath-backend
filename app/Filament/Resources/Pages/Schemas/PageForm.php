@@ -26,8 +26,8 @@ class PageForm
             ]),
             Section::make('Content')->description('Everything shown on this page.')->schema($templates->values()->all()),
             Section::make('Search engines')->collapsed()->columns(1)->schema([
-                TextInput::make('seo.title')->label('SEO title')->maxLength(70),
-                Textarea::make('seo.description')->label('SEO description')->rows(2)->maxLength(170),
+                \App\Filament\Support\Seo::title('seo.title'),
+                \App\Filament\Support\Seo::description('seo.description', 2),
             ]),
         ]);
     }

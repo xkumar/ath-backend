@@ -275,8 +275,8 @@ class TripForm
     {
         return Tab::make('Packing list')->icon('heroicon-o-shopping-bag')->key('packing-tab')->schema(fn (Schema $schema): Schema => $schema->lazyLoaded()->components([
             RichEditor::make('packing_intro')->label('Packing list intro')
-                ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('4.5rem')->maxHeight('4.5rem')
-                ->helperText('The text above the packing list, about 3 lines.'),
+                ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('12rem')->maxHeight('12rem')
+                ->helperText('The text above the packing list, about 8 lines.'),
             // categories first: pick the category once, then repeat name, quantity and short description inside it
             Repeater::make('packingGroups')->label('Packing categories')
                 ->afterStateHydrated(fn ($component, $record) => $component->state($record ? PackingSync::load($record) : []))
@@ -298,14 +298,16 @@ class TripForm
                         ->helperText('Shown in a highlighted box in this category, under its items. Empty = nothing is shown.'),
 \Filament\Schemas\Components\Group::make()->key('packing-items')->schema(fn (Schema $schema): Schema => $schema->lazyLoaded()->components([
                         Repeater::make('items')->label('Items in this category')->defaultItems(1)->addActionLabel('Add an item')->reorderable()->collapsible()
-                        ->extraItemActions([self::editTextAction('description', 'Short description', ['bold', 'italic', 'link'], 200, '4rem')])
                         ->itemLabel(fn (array $state): ?string => filled($state['text'] ?? null) ? $state['text'].(filled($state['quantity'] ?? null) ? ' ('.$state['quantity'].')' : '') : null)
                         ->schema([
                             Grid::make(['default' => 1, 'md' => 4])->schema([
                                 TextInput::make('text')->label('Item name')->required()->maxLength(255)->columnSpan(['md' => 3]),
                                 TextInput::make('quantity')->placeholder('1 pair')->maxLength(40)->columnSpan(['md' => 1]),
-                                \Filament\Forms\Components\Hidden::make('description'),
                             ]),
+                            // the description is written right here (no pop-up): a short text for the item, shown under its name on the trip page
+                            RichEditor::make('description')->label('Description')->columnSpanFull()
+                                ->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('4.5rem')->maxHeight('9rem')->maxLength(500)
+                                ->helperText('Shown under the item name on the trip page. One or two lines, 500 characters at most.'),
                         ]),
                     ])),
                 ]),
@@ -538,8 +540,8 @@ class TripForm
         return Tab::make('Publishing & SEO')->icon('heroicon-o-magnifying-glass')->columns(2)->schema([
             Select::make('status')->options(Options::TRIP_STATUS)->required()->default('draft'),
             DateTimePicker::make('published_at'),
-            TextInput::make('seo.title')->label('SEO title')->maxLength(70),
-            Textarea::make('seo.description')->label('SEO description')->rows(2)->maxLength(170),
+            \App\Filament\Support\Seo::title('seo.title'),
+            \App\Filament\Support\Seo::description('seo.description', 2),
             Toggle::make('seo.noindex')->label('Hide from search engines'),
             TextInput::make('seo.review_count')->label('Review count')->numeric()->integer()->minValue(0)->live(onBlur: true)
                 ->helperText('The number of reviews of this trip (all sites together). Search engines get it in the page data (schema) as the review count, always, even when the page lists fewer reviews.'),

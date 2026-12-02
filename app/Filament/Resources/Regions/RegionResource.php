@@ -73,8 +73,8 @@ class RegionResource extends Resource
                     ->schema([TextInput::make('question')->required()->maxLength(200), Textarea::make('answer')->required()->rows(3)->maxLength(2000)]),
             ]),
             Section::make('Search engines')->columns(2)->columnSpanFull()->collapsible()->collapsed()->schema([
-                TextInput::make('seo.title')->label('SEO title'),
-                Textarea::make('seo.description')->label('SEO description')->rows(2),
+                \App\Filament\Support\Seo::title('seo.title'),
+                \App\Filament\Support\Seo::description('seo.description', 2),
             ]),
         ]);
     }

@@ -61,8 +61,8 @@ class DestinationForm
             ]),
 
             Section::make('Search engines')->columns(2)->columnSpanFull()->collapsible()->collapsed()->schema([
-                TextInput::make('seo.title')->label('SEO title'),
-                Textarea::make('seo.description')->label('SEO description')->rows(2),
+                \App\Filament\Support\Seo::title('seo.title'),
+                \App\Filament\Support\Seo::description('seo.description', 2),
             ]),
         ]);
     }
