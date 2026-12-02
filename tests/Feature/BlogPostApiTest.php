@@ -54,6 +54,10 @@ class BlogPostApiTest extends TestCase
         // a paragraph that ran on after the caption stays a paragraph of its own
         $r = PostBody::prepare('<p><img src="/storage/blog/peak.jpg" alt="The peak">Manaslu from the trailThe next paragraph starts here.</p>');
         $this->assertStringContainsString('<figcaption>Manaslu from the trail</figcaption></figure><p>The next paragraph starts here.</p>', $r['html']);
+        // a caption that goes on after the picture's own text, typed with a space, is one caption
+        $r = PostBody::prepare('<p><img src="/storage/blog/peak.jpg" alt="The peak">Manaslu from the trail during the Manaslu Circuit Trek</p>');
+        $this->assertStringContainsString('<figcaption>Manaslu from the trail during the Manaslu Circuit Trek</figcaption></figure>', $r['html']);
+        $this->assertStringNotContainsString('<p>during', $r['html']);
         // a caption typed in the editor is kept instead
         $r = PostBody::prepare('<p><img src="http://other.test/storage/blog/peak.jpg" alt="x">My own caption</p>');
         $this->assertStringContainsString('<figcaption>My own caption</figcaption>', $r['html']);

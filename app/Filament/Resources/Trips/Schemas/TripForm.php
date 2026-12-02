@@ -481,7 +481,7 @@ class TripForm
                 ->helperText('Used on the trip card, the price card and for bookings, whatever the group size. Leave empty to show "Price on request".'),
             TextInput::make('price_note')->label('Text below the group discount')->maxLength(300)->columnSpanFull()
                 ->placeholder('Group departures on fixed dates. Price is per person, based on group size.')
-                ->helperText('A short plain-text note in the price card, under the group discount list. Leave empty to show the standard text above.'),
+                ->helperText('A short plain-text note in the price card, under the group discount list. Leave empty to show no text there.'),
             Repeater::make('priceTiers')->visible(fn (Get $get) => (bool) $get('group_pricing'))->relationship(modifyQueryUsing: fn ($query) => $query->whereNull('departure_id'))->label('Price per person by group size')->defaultItems(0)
                 ->columnSpanFull()->addActionLabel('Add price')
                 // the group sizes must follow one another: no overlap, no hole, and only the last row open-ended

@@ -151,10 +151,14 @@ class PostBody
             $rest = '';
             // text that runs on after the caption (a paragraph merged into it in the editor): the caption is the library's own text, the rest stays a paragraph
             $own = $library[$path($img->getAttribute('src')) ?? ''] ?? null;
+            // only when the text is stuck straight onto the caption ("...trailThe next paragraph"): a caption typed with a space and going on
+            // ("Rewarding moment at Kyanjin Ri during Langtang Valley Trek") is one caption, not a caption and a paragraph
+            $raw = ltrim(str_replace($img->textContent, '', $p->textContent));
             foreach (array_filter([$own?->caption, $own?->title, $img->getAttribute('alt')]) as $known) {
-                if (mb_strlen($caption) > mb_strlen($known) && str_starts_with($caption, trim($known))) {
-                    $rest = trim(mb_substr($caption, mb_strlen(trim($known))));
-                    $caption = trim($known);
+                $k = trim($known);
+                if (mb_strlen($caption) > mb_strlen($k) && str_starts_with($caption, $k) && str_starts_with($raw, $k) && preg_match('/^[\p{L}\p{N}]/u', mb_substr($raw, mb_strlen($k)))) {
+                    $rest = trim(mb_substr($caption, mb_strlen($k)));
+                    $caption = $k;
                     break;
                 }
             }
