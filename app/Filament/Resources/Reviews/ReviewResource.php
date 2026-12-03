@@ -60,7 +60,8 @@ class ReviewResource extends Resource
     public static function table(\Filament\Tables\Table $table): \Filament\Tables\Table
     {
         return $table
-            ->defaultSort('reviewed_at')
+            // Newest review first; the ones without a date come last, as on the website.
+            ->defaultSort(fn (Builder $query) => $query->orderByRaw('reviews.reviewed_at is null')->orderByDesc('reviews.reviewed_at')->orderByDesc('reviews.id'))
             ->columns([
                 \Filament\Tables\Columns\TextColumn::make('name')->searchable(),
                 \Filament\Tables\Columns\TextColumn::make('country'),

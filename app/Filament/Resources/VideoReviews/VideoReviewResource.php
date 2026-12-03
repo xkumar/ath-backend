@@ -16,6 +16,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class VideoReviewResource extends Resource
 {
@@ -44,7 +45,8 @@ class VideoReviewResource extends Resource
     public static function table(\Filament\Tables\Table $table): \Filament\Tables\Table
     {
         return $table
-            ->defaultSort('sort')
+            // Newest added first; videos imported together keep their Sort order.
+            ->defaultSort(fn (Builder $query) => $query->orderByDesc('video_reviews.created_at')->orderBy('video_reviews.sort')->orderByDesc('video_reviews.id'))
             ->columns([
                 \Filament\Tables\Columns\ImageColumn::make('thumbnail'),
                 \Filament\Tables\Columns\TextColumn::make('title')->searchable(),
