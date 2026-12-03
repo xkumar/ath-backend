@@ -109,6 +109,8 @@ class AboutTemplate extends PageTemplate
             Section::make('Responsible travel')->columns(2)->collapsible()->collapsed()->schema([
                 $h('give_kicker', 'Small heading'), $h('give_heading', 'Heading'),
                 $rich('give_body', 'Text and points')->helperText('Write the text, then put each point as a bullet. The bullets are shown with ticks.'),
+                TextInput::make('sections.give_link_label')->label('Link: text (optional)')->placeholder('Read about responsible travel')->helperText('Fill this in to show a link under the text.'),
+                TextInput::make('sections.give_link_url')->label('Link: address')->placeholder('/responsible-travel/')->helperText('Left empty, the link opens the Responsible travel page.'),
                 CuratorPicker::make('sections.give_media_id')->label('Photo')->columnSpanFull(),
             ])->columnSpanFull(),
 
