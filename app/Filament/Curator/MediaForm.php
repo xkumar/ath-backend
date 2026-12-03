@@ -2,10 +2,12 @@
 
 namespace App\Filament\Curator;
 
+use Awcodes\Curator\Components\Forms\Uploader;
 use Awcodes\Curator\Resources\Media\Schemas\MediaForm as BaseMediaForm;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Support\Str;
@@ -16,6 +18,27 @@ use Illuminate\Support\Str;
  */
 class MediaForm extends BaseMediaForm
 {
+    /**
+     * The form holds two upload boxes (the new file, and "replace" on the edit page), one of them always hidden. Both would note the
+     * chosen file's name in the same place, and a hidden box wipes what it notes there: an upload then failed for want of the name.
+     */
+    public static function getUploaderField(): Uploader
+    {
+        return parent::getUploaderField()->storeFileNamesIn(fn (Uploader $component): string => static::isShown($component) ? 'originalFilename' : 'unusedFilename');
+    }
+
+    /** Whether the box and everything around it (its section or tab) is on the screen. */
+    private static function isShown(Component $component): bool
+    {
+        for ($c = $component; $c; $c = $c->getContainer()->getParentComponent()) {
+            if ($c->isHidden()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static function getAdditionalInformationFormSchema(): array
     {
         return [

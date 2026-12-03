@@ -64,10 +64,11 @@ class FormAdminTest extends TestCase
 
     public function test_editing_the_form_changes_the_labels_and_keeps_the_choices(): void
     {
-        $fields = collect($this->form->fields)->map(fn ($f) => $f['name'] === 'phone' ? array_merge($f, ['label' => 'WhatsApp number', 'placeholder' => 'WhatsApp number']) : $f)->all();
+        $edit = Livewire::test(EditForm::class, ['record' => $this->form->id]);
+        // the fields as the screen holds them (the choices as one text, a line each)
+        $fields = collect($edit->get('data.fields'))->map(fn ($f) => $f['name'] === 'phone' ? array_merge($f, ['label' => 'WhatsApp number', 'placeholder' => 'WhatsApp number']) : $f)->all();
 
-        Livewire::test(EditForm::class, ['record' => $this->form->id])
-            ->fillForm(['fields' => $fields, 'settings.submit_label' => 'Send inquiry'])
+        $edit->fillForm(['fields' => $fields, 'settings.submit_label' => 'Send inquiry'])
             ->call('save')->assertHasNoFormErrors();
 
         $api = $this->getJson('/api/forms/trip-inquiry')->json('data');

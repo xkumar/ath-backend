@@ -28,7 +28,7 @@ class TeamTemplate extends PageTemplate
         return [
             CuratorPicker::make('sections.banner_media_id')->label('Banner image')->columnSpanFull()->helperText('Full width, 3:1 (for example 2400 x 800 pixels).'),
             TextInput::make('sections.heading')->label('Title (H1)')->placeholder(self::DEFAULTS['heading'])->columnSpanFull(),
-            RichEditor::make('sections.intro')->label('Short text under the title')->columnSpanFull()
+            RichEditor::make('sections.team_intro')->label('Short text under the title')->columnSpanFull()
                 ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('6rem')
                 ->helperText('Shown in the size of normal text. Longer than about 250 characters, it is cut with a "Read more" button. Leave empty to use the default text.'),
             Placeholder::make('team_note')->label('')->content('The people are added under Website > Team members. Drag them there to change the order.')->columnSpanFull(),

@@ -49,7 +49,7 @@ class FindTripsTemplate extends PageTemplate
                 Textarea::make('sections.lead')->label('Intro text')->rows(2)->placeholder(self::DEFAULTS['lead']),
             ]),
             Section::make('Quick shortcuts')->columnSpanFull()->description('Small buttons under the intro that tick a few filters in one click. Leave a filter empty to ignore it.')->schema([
-                Repeater::make('sections.shortcuts')->hiddenLabel()->reorderable()->collapsible()->itemLabel(fn (array $s) => $s['label'] ?? null)->addActionLabel('Add shortcut')->columns(5)->schema([
+                Repeater::make('sections.shortcuts')->hiddenLabel()->reorderable()->collapsible()->itemLabel(fn (array $state) => $state['label'] ?? null)->addActionLabel('Add shortcut')->columns(5)->schema([
                     TextInput::make('label')->required()->maxLength(40)->columnSpan(1),
                     Select::make('destination')->options(fn () => Destination::orderBy('name')->pluck('name', 'name'))->placeholder('Any'),
                     Select::make('activity')->options(fn () => Activity::orderBy('name')->pluck('name', 'name'))->placeholder('Any'),

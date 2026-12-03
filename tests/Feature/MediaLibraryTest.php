@@ -90,6 +90,9 @@ class MediaLibraryTest extends TestCase
         $this->assertSame(['Everest at dawn', 'Everest at dawn', 'Everest at dawn', 'Everest at dawn'], [$a->title, $a->alt, $a->caption, $a->description]);
 
         $page = Livewire::test(\App\Filament\Curator\ListMedia::class)->call('mountTableAction', 'edit', (string) $a->id);
+        $this->assertCount(1, $page->get('mountedActions'));                            // the pop-up really opens
+        $this->assertNull($page->instance()->getTable()->getRecordAction($a));          // the card is not wrapped in a second button
+        $this->assertNull($page->instance()->getMountedAction()->getUrl());           // not a link to the edit page
         $this->assertSame((string) $a->id, $page->get('mountedActions')[0]['context']['recordKey']);
         $page->call('goToMedia', (string) $b->id);                                    // the Next / Previous arrows
         $this->assertSame((string) $b->id, $page->get('mountedActions')[0]['context']['recordKey']);

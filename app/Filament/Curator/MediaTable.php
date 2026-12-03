@@ -36,7 +36,8 @@ class MediaTable extends BaseMediaTable
             ->toolbarActions([Curator::configureDeleteAction(DeleteBulkAction::make()->authorizeIndividualRecords()->visible($selecting))]);
 
         if ($grid) {
-            $table->recordActions([static::detailsAction($livewire)])->contentGrid(['md' => 3, 'lg' => 5, 'xl' => 6, '2xl' => 8]);
+            // the card is its own button: without recordAction(null) Filament wraps each record in a second one, which breaks the grid
+            $table->recordActions([static::detailsAction($livewire)])->recordAction(null)->contentGrid(['md' => 3, 'lg' => 5, 'xl' => 6, '2xl' => 8]);
         }
 
         return $table;
@@ -67,6 +68,8 @@ class MediaTable extends BaseMediaTable
 
         return EditAction::make('edit')
             ->label('Edit')
+            // it is a pop-up, not a link to the edit page: without this, newer Filament versions see the page's address and do nothing on click
+            ->modal()
             ->modalHeading(fn ($record) => $record->title ?: $record->pretty_name)
             ->modalWidth(Width::SevenExtraLarge)
             ->modalSubmitActionLabel('Save changes')
