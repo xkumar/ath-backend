@@ -61,6 +61,27 @@ class AppServiceProvider extends ServiceProvider
             $menuModel::deleted(fn() => \App\Support\FrontendCache::menus());
         }
 
+        // The rest of what the website shows: saving or deleting it refreshes the website too.
+        // (Trips, pages, destinations, activities, regions, blog categories and home sections do this in their own models.)
+        $cache = \App\Support\FrontendCache::class;
+        foreach ([
+            \App\Models\Post::class => fn () => $cache::post(),
+            \App\Models\Author::class => fn () => $cache::author(),
+            \App\Models\TeamMember::class => fn () => $cache::team(),
+            \App\Models\Review::class => fn ($m) => $cache::review($m),
+            \App\Models\VideoReview::class => fn ($m) => $cache::review($m),
+            \App\Models\SeasonOffer::class => fn () => $cache::offer(),
+            \App\Models\Form::class => fn () => $cache::forms(),
+            \App\Models\Icon::class => fn () => $cache::icons(),
+            \App\Models\Addon::class => fn () => $cache::allTrips(),
+            \App\Models\TrustItem::class => fn () => $cache::content(),
+            \App\Models\FaqGroup::class => fn () => $cache::content(),
+            Media::class => fn () => $cache::content(),
+        ] as $model => $refresh) {
+            $model::saved($refresh);
+            $model::deleted($refresh);
+        }
+
         // Trip PDFs: 10 downloads a minute from one address (the PDF is built once and kept, but each download is about 2 MB).
         RateLimiter::for('not-found', fn(Request $r) => Limit::perMinute(30)->by($r->ip()));
         RateLimiter::for('trip-pdf', fn(Request $r) => Limit::perMinute(10)->by($r->ip()));

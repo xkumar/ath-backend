@@ -265,6 +265,7 @@ class SiteSettings extends Page
             Setting::updateOrCreate(['key' => $key], ['value' => is_array($value) ? array_values($value) : $value]);
         }
         \App\Support\FrontendCache::home();
+        \App\Support\FrontendCache::site();
         \App\Support\FrontendCache::allTrips();   // review counts and other settings appear on every trip page
         Notification::make()->title('Settings saved')->success()->send();
     }
