@@ -62,6 +62,9 @@ class VideoReviewsTemplate extends PageTemplate
                 'thumbnail' => $v->thumbnailMedia?->url,
             ])->filter(fn ($v) => $v['code'])->values();
 
-        return ['items' => $items, 'trips' => $items->pluck('trips')->flatten()->unique()->values()];
+        // The filter chips: the trip with the most videos first; equal counts keep the order of the videos.
+        $trips = $items->pluck('trips')->flatten()->countBy()->sortDesc()->keys()->map(fn ($title) => (string) $title);
+
+        return ['items' => $items, 'trips' => $trips];
     }
 }

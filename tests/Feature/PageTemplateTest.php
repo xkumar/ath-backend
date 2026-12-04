@@ -37,6 +37,21 @@ class PageTemplateTest extends TestCase
         $this->assertArrayHasKey('items', $d['data']);
     }
 
+    public function test_video_review_chips_list_the_trip_with_most_videos_first(): void
+    {
+        \App\Models\VideoReview::query()->get()->each->delete();
+        $nepal = \App\Models\Destination::firstOrCreate(['slug' => 'nepal'], ['name' => 'Nepal']);
+        $one = \App\Models\Trip::create(['title' => 'One Video Trek', 'slug' => 'one-video-trek', 'duration_days' => 5, 'destination_id' => $nepal->id]);
+        $many = \App\Models\Trip::create(['title' => 'Three Video Trek', 'slug' => 'three-video-trek', 'duration_days' => 5, 'destination_id' => $nepal->id]);
+        foreach ([$one, $many, $many, $many] as $i => $trip) {
+            \App\Models\VideoReview::create(['title' => "Video {$i}", 'youtube_url' => "https://www.youtube.com/watch?v=video000{$i}", 'sort' => $i])
+                ->trips()->attach($trip);
+        }
+
+        $this->getJson('/api/pages/video-reviews')->assertOk()
+            ->assertJsonPath('data.data.trips', ['Three Video Trek', 'One Video Trek']);
+    }
+
     public function test_draft_pages_are_not_public(): void
     {
         Page::create(['title' => 'Soon', 'slug' => 'soon', 'template' => 'default', 'status' => 'draft']);
