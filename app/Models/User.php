@@ -24,6 +24,12 @@ class User extends Authenticatable implements FilamentUser
         return in_array($this->role, ['admin', 'editor', 'sales'], true);
     }
 
+    /** The "edit this page" bar on the website: admins and editors. */
+    public function seesAdminBar(): bool
+    {
+        return in_array($this->role, ['admin', 'editor'], true);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

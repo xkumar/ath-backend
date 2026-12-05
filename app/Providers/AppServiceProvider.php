@@ -82,6 +82,9 @@ class AppServiceProvider extends ServiceProvider
             $model::deleted($refresh);
         }
 
+        // Logging out of the admin also hides the website's admin bar.
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Logout::class, fn () => \Illuminate\Support\Facades\Cookie::queue(\Illuminate\Support\Facades\Cookie::forget(\App\Support\AdminBar::COOKIE)));
+
         // Trip PDFs: 10 downloads a minute from one address (the PDF is built once and kept, but each download is about 2 MB).
         RateLimiter::for('not-found', fn(Request $r) => Limit::perMinute(30)->by($r->ip()));
         RateLimiter::for('trip-pdf', fn(Request $r) => Limit::perMinute(10)->by($r->ip()));

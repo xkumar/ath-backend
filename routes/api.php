@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\TripController;
 use Illuminate\Support\Facades\Route;
 
+// The website's "edit this page" bar: needs the admin's login session, so it runs with the web middleware.
+Route::get('/admin-bar', \App\Http\Controllers\Api\AdminBarController::class)->middleware(['web', 'throttle:120,1']);
+
 Route::get('/home', [\App\Http\Controllers\Api\HomeController::class, 'show']);
 Route::get('/icons', fn () => response()->json(['data' => collect(\App\Support\IconRegistry::all())->reject(fn ($i) => in_array($i['set'], \App\Support\IconRegistry::IMAGE_SETS, true) || \App\Support\IconRegistry::isPicture($i))->map(fn ($i) => ['viewBox' => $i['viewBox'], 'label' => $i['label'], 'body' => $i['body']])]));
 Route::get('/icons/{name}.svg', function (string $name) {
