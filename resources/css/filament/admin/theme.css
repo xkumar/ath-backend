@@ -464,3 +464,6 @@ button.ath-cal-h { cursor: pointer; }
 .dark .ath-title { color: #fff; }
 .ath-title:hover { text-decoration: underline; }
 .ath-title-links { display: flex; gap: 1rem; align-items: center; }
+
+/* Tile images and photo grids (homepage sections): a small 3:2 preview, like the picture on the website */
+.ath-pick--tile .curator-media-picker li > div.checkered img { width: 120px !important; height: 80px !important; object-fit: cover !important; border-radius: 6px; }

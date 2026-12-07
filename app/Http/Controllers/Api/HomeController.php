@@ -65,6 +65,7 @@ class HomeController extends Controller
         $expert = $section('expert');
         $rails = $section('country_rails');
         $blog = $section('blog');
+        $community = $section('community');
 
         return response()->json(['data' => [
             'seo' => $this->seo(),
@@ -82,8 +83,35 @@ class HomeController extends Controller
             'faq' => $faq ? $this->faq($faq) : null,
             'expert' => $expert ? $this->expert($expert) : null,
             'country_rails' => $rails ? $this->countryRails($rails) : null,
+            'community' => $community ? $this->community($community) : null,
             'blog' => $blog ? $this->blog($blog) : null,
         ]]);
+    }
+
+    /** "Community support": an introduction with two buttons, a grid of photos and the lines of major works, each with an icon. */
+    private function community(array $d): ?array
+    {
+        $items = collect($d['items'] ?? [])->map(fn ($i) => [
+            'icon' => \App\Support\IconRegistry::all()[$i['icon'] ?? ''] ?? null ? $i['icon'] : 'community-students',
+            'html' => trim(preg_replace('#</?p\b[^>]*>#i', '', (string) ($i['text'] ?? ''))),   // the editor wraps a line in a paragraph: the page puts it beside the icon
+        ])->filter(fn ($i) => strip_tags($i['html']) !== '')->values()->all();
+        $photos = collect($d['photos'] ?? [])->map(function ($p) {
+            $id = is_array($p['image'] ?? null) ? ($p['image'][0] ?? null) : ($p['image'] ?? null);
+            $m = $id ? Media::find($id) : null;
+
+            return $m ? ['url' => $m->url, 'alt' => $m->alt ?: ($m->title ?: ''), 'width' => $m->width, 'height' => $m->height] : null;
+        })->filter()->take(4)->values()->all();
+        $button = fn (string $k) => filled($d[$k.'_label'] ?? null) && filled($d[$k.'_url'] ?? null) ? ['label' => $d[$k.'_label'], 'url' => $d[$k.'_url']] : null;
+
+        return $items ? [
+            'eyebrow' => $d['eyebrow'] ?? 'Community support',
+            'heading' => $d['heading'] ?? 'Giving back through Sambhav Nepal',
+            'intro' => ($d['intro_html'] ?? null) ?: null,
+            'button' => $button('button'),
+            'button2' => $button('button2'),
+            'photos' => $photos,
+            'items' => $items,
+        ] : null;
     }
 
     /** "Blog from the Himalayas": the newest published posts, the first one large. */

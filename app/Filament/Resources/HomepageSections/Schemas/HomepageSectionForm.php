@@ -12,7 +12,7 @@ class HomepageSectionForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
-            Select::make('type')->options(['hero' => 'Hero (video, title, search, trust bar)', 'trip_tabs' => 'Trip tabs ("Find your next adventure")', 'founder' => 'About us ("Your Trusted Partner")', 'credentials' => 'Credentials (Best of the Best, Travelife...)', 'testimonials' => 'Testimonials (reviews by source)', 'video_reviews' => 'Video reviews ("They Aced It!")', 'why_ace' => 'Why Ace', 'destinations' => 'Destination tiles', 'activities' => 'Activity tiles', 'comparison' => 'Trip comparison block', 'country_rails' => 'Best of Bhutan / Best of Tibet', 'faq' => 'FAQ', 'expert' => 'Speak to an Expert', 'blog' => 'Latest blog posts'])->required()->live()->disabled(fn ($record) => $record !== null)->dehydrated(),
+            Select::make('type')->options(['hero' => 'Hero (video, title, search, trust bar)', 'trip_tabs' => 'Trip tabs ("Find your next adventure")', 'founder' => 'About us ("Your Trusted Partner")', 'credentials' => 'Credentials (Best of the Best, Travelife...)', 'testimonials' => 'Testimonials (reviews by source)', 'video_reviews' => 'Video reviews ("They Aced It!")', 'why_ace' => 'Why Ace', 'destinations' => 'Destination tiles', 'activities' => 'Activity tiles', 'comparison' => 'Trip comparison block', 'country_rails' => 'Best of Bhutan / Best of Tibet', 'faq' => 'FAQ', 'expert' => 'Speak to an Expert', 'community' => 'Community support (Sambhav Nepal)', 'blog' => 'Latest blog posts'])->required()->live()->disabled(fn ($record) => $record !== null)->dehydrated(),
             Toggle::make('is_active')->default(true)->label('Shown on the home page'),
             \Filament\Schemas\Components\Group::make([
                 TextInput::make('data.title')->label('Title (H1)')->default('Premier Trekking Company in Nepal')->columnSpanFull(),
@@ -99,7 +99,7 @@ class HomepageSectionForm
                     ->helperText('Leave the list empty to show every destination that has a hero image. The trip count and the activities shown on a tile come from the destination itself.')
                     ->schema([
                         Select::make('destination_id')->label('Destination')->options(fn () => \App\Models\Destination::orderBy('sort')->orderBy('name')->pluck('name', 'id'))->searchable()->required(),
-                        \Awcodes\Curator\Components\Forms\CuratorPicker::make('image')->label('Tile image')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--thumb'])
+                        \Awcodes\Curator\Components\Forms\CuratorPicker::make('image')->label('Tile image')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--tile'])
                             ->helperText('Leave empty to use the destination\'s hero image.'),
                     ]),
             ])->columnSpanFull()->columns(2)->visible(fn ($get) => $get('type') === 'destinations'),
@@ -109,7 +109,7 @@ class HomepageSectionForm
                 Repeater::make('data.tiles')->label('Activity tiles (drag to reorder)')->reorderable()->itemLabel(fn (array $state): ?string => ($state['label'] ?? null) ?: (\App\Models\Activity::find($state['activity_id'] ?? null)?->name))->defaultItems(0)->collapsible()->columnSpanFull()->addActionLabel('Add')->schema([
                     Select::make('activity_id')->options(fn () => \App\Models\Activity::orderBy('name')->pluck('name','id'))->searchable()->required(),
                     TextInput::make('label')->placeholder('Optional shorter name, e.g. Trekking'),
-                    \Awcodes\Curator\Components\Forms\CuratorPicker::make('image')->label('Tile image')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--thumb']),
+                    \Awcodes\Curator\Components\Forms\CuratorPicker::make('image')->label('Tile image')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--tile']),
                 ])
             ])->columnSpanFull()->columns(2)->visible(fn ($get) => $get('type') === 'activities'),
             \Filament\Schemas\Components\Group::make([
@@ -166,6 +166,29 @@ class HomepageSectionForm
                 TextInput::make('data.link_label')->label('Link text')->placeholder('View all blogs'),
                 TextInput::make('data.count')->numeric()->default(4)->minValue(1)->maxValue(7)->label('Posts to show')->helperText('The newest published post is shown large, the others beside it.'),
             ])->columnSpanFull()->columns(2)->visible(fn ($get) => $get('type') === 'blog'),
+            \Filament\Schemas\Components\Group::make([
+                TextInput::make('data.eyebrow')->label('Small line above the heading')->default('Community support'),
+                TextInput::make('data.heading')->label('Heading')->default('Giving back through Sambhav Nepal'),
+                RichEditor::make('data.intro_html')->label('Introduction')->columnSpanFull()->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('4rem'),
+                TextInput::make('data.button_label')->label('Yellow button: text')->placeholder('Visit Sambhav Nepal'),
+                TextInput::make('data.button_url')->label('Yellow button: link (opens in a new tab)')->placeholder('https://www.sambhavnepal.org/'),
+                TextInput::make('data.button2_label')->label('Outline button: text')->placeholder('Community volunteer programs'),
+                TextInput::make('data.button2_url')->label('Outline button: link')->placeholder('/nepal/voluntourism-nepal/'),
+                Repeater::make('data.photos')->label('Photos (up to 4, in this order)')->defaultItems(0)->reorderable()->maxItems(4)->collapsible()->columnSpanFull()->addActionLabel('Add a photo')->columns(1)
+                    ->helperText('Shown as a grid of 3:2 photos next to the introduction. The description of each picture comes from the media library.')
+                    ->schema([
+                        \Awcodes\Curator\Components\Forms\CuratorPicker::make('image')->label('Photo')->required()->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--tile']),
+                    ]),
+                Repeater::make('data.items')->label('Major works (an icon and a line each; drag to reorder)')->defaultItems(0)->reorderable()->collapsible()->columnSpanFull()->addActionLabel('Add a line')
+                    ->itemLabel(fn (array $state): ?string => \Illuminate\Support\Str::limit(strip_tags((string) ($state['text'] ?? '')), 60))
+                    ->schema([
+                        Select::make('icon')->label('Icon')->options(fn () => collect(\App\Support\IconRegistry::all())->reject(fn ($i) => in_array($i['set'], \App\Support\IconRegistry::IMAGE_SETS, true))
+                            ->groupBy('set', true)->mapWithKeys(fn ($g, $set) => [(\App\Support\IconRegistry::SETS[$set] ?? $set) => $g->map(fn ($i) => \App\Support\IconRegistry::option($i))->all()])->all())
+                            ->allowHtml()->native(false)->searchable()->default('community-students')->required()
+                            ->helperText('Any icon of Website > Icons: type to search. The six "Community" icons are made for this section.'),
+                        RichEditor::make('text')->label('Text')->required()->toolbarButtons([['bold'], ['undo', 'redo']])->minHeight('3rem'),
+                    ]),
+            ])->columnSpanFull()->columns(2)->visible(fn ($get) => $get('type') === 'community'),
         ]);
     }
 }

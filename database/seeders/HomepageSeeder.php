@@ -50,6 +50,7 @@ class HomepageSeeder extends Seeder
             ['country_rails', ['rails' => [['heading' => 'Best of Bhutan', 'trip_ids' => []], ['heading' => 'Best of Tibet', 'trip_ids' => []]]]],
             ['faq', ['eyebrow' => 'FAQ', 'heading' => 'Frequently Asked Questions by Travelers', 'intro' => '', 'items' => []]],
             ['expert', ['heading' => 'Speak to an Expert', 'text' => 'Talk to a local trip planner on WhatsApp or book a call.']],
+            ['community', require database_path('data/community_support.php')],
             ['blog', ['heading' => 'Blog from the Himalayas', 'link_label' => 'View all blogs', 'count' => 4]],
         ];
         foreach ($sections as $i => [$type, $data]) {
