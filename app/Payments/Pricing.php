@@ -22,6 +22,9 @@ class Pricing
     public static function quote(Departure $departure, int $pax, array $addonQty = [], ?string $promo = null, ?string $email = null): Quote
     {
         $trip = $departure->trip;
+        if ($pax < ($min = $trip->minParticipants())) {
+            throw ValidationException::withMessages(['pax' => "This trip needs at least {$min} travelers."]);
+        }
         $unit = $departure->price_override_cents ?: ($trip->group_pricing ? self::tierPrice($departure, $pax) : self::singlePrice($trip));
 
         $base = $unit * $pax;

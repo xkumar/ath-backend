@@ -109,6 +109,8 @@ class TripController extends Controller
                 'show' => (bool) $trip->show_tripadvisor,
                 'count' => $setting('tripadvisor_review_count'),
                 'url' => $setting('tripadvisor_url'),
+                'google_count' => $setting('google_review_count'),
+                'google_url' => $setting('google_url'),
             ],
             'price' => [
                 'currency' => 'USD',
@@ -122,6 +124,7 @@ class TripController extends Controller
             'booking' => [
                 'provider' => $trip->booking_provider, 'wetravel_ref' => $trip->wetravel_ref, 'deposit_percent' => $trip->depositPercent(),
                 'fee_percent' => \App\Payments\Pricing::feePercent(),
+                'min_participants' => $trip->minParticipants(),
                 'addons' => $trip->booking_provider === 'hbl' ? $this->addons($trip) : [],
                 'sources' => $this->sources(),
             ],

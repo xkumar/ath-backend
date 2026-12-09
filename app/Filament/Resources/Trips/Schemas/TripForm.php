@@ -82,8 +82,8 @@ class TripForm
             })->columnSpanFull()->color('gray'),
             Grid::make(['default' => 1, 'md' => 2])->columnSpanFull()->schema([
                 Toggle::make('is_travelers_choice')->label("Travelers' Choice badge")->helperText('The gold award badge next to the title.'),
-                Toggle::make('show_tripadvisor')->label('TripAdvisor reviews line')->default(true)
-                    ->helperText('"3,615 reviews on Tripadvisor" and "Recommended by 99%" under the title. The numbers are in Site settings.'),
+                Toggle::make('show_tripadvisor')->label('Tripadvisor and Google reviews line')->default(true)
+                    ->helperText('The Tripadvisor and Google review counts under the title. The numbers and links are in Site settings.'),
             ]),
 
             RichEditor::make('summary')->label('Lead sentence')->columnSpanFull()
@@ -168,12 +168,14 @@ class TripForm
                 ->helperText('The heading of the Departures section on the trip page. Leave empty to use "[Trip name] departures [years]".'),
             Toggle::make('group_departures')->label('Group departures')->default(true)->live()
                 ->helperText('When on, the trip page shows the group departure note and the dates below. When off, only the Private trip form is shown.'),
-            Grid::make(['default' => 1, 'lg' => 3])->columnSpanFull()->visible(fn (Get $get) => (bool) $get('group_departures'))->schema([
-                RichEditor::make('group_departure_note')->label('Group departure note')->columnSpan(['lg' => 2])
+            Grid::make(['default' => 1, 'lg' => 2])->columnSpanFull()->visible(fn (Get $get) => (bool) $get('group_departures'))->schema([
+                RichEditor::make('group_departure_note')->label('Group departure note')->columnSpanFull()
                     ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')
                     ->helperText('Shown above the list of departures.'),
                 TextInput::make('booking_deadline_days')->label('Booking deadline (days)')->numeric()->minValue(0)->maxValue(365)->default(3)->required()->suffix('days before start')
                     ->helperText('A departure is hidden on the trip page, and can no longer be booked, once its start date is less than this many days away. 0 = until the day it starts.'),
+                TextInput::make('min_participants')->label('Minimum number of participants')->numeric()->integer()->minValue(1)->maxValue(14)->default(1)->required()->suffix('travelers')
+                    ->helperText('The fewest travelers our own (HBL) booking form accepts for this trip. Bookings through WeTravel are not affected.'),
             ]),
             RichEditor::make('private_note')->label('Private trip note')
                 ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')
@@ -479,7 +481,7 @@ class TripForm
                 ->formatStateUsing(fn ($state) => $state === null ? null : $state / 100)
                 ->dehydrateStateUsing(fn ($state) => $state === null || $state === '' ? null : (int) round($state * 100))
                 ->helperText('Used on the trip card, the price card and for bookings, whatever the group size. Leave empty to show "Price on request".'),
-            TextInput::make('price_note')->label('Text below the group discount')->maxLength(300)->columnSpanFull()
+            TextInput::make('price_note')->label('Price Card Note')->maxLength(300)->columnSpanFull()
                 ->placeholder('Group departures on fixed dates. Price is per person, based on group size.')
                 ->helperText('A short plain-text note in the price card, under the group discount list. Leave empty to show no text there.'),
             Repeater::make('priceTiers')->visible(fn (Get $get) => (bool) $get('group_pricing'))->relationship(modifyQueryUsing: fn ($query) => $query->whereNull('departure_id'))->label('Price per person by group size')->defaultItems(0)

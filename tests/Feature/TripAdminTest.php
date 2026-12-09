@@ -90,6 +90,15 @@ class TripAdminTest extends TestCase
         $this->assertSame('2027-03-07', $trip->departures()->whereDate('start_date', '2027-03-01')->first()->end_date->toDateString());
     }
 
+    public function test_the_minimum_number_of_participants_is_saved_from_the_departures_tab(): void
+    {
+        $trip = Trip::firstOrFail();
+        Livewire::test(EditTrip::class, ['record' => $trip->id])->assertFormSet(['min_participants' => 1])
+            ->fillForm(['min_participants' => 0])->call('save')->assertHasFormErrors(['min_participants'])
+            ->fillForm(['min_participants' => 4])->call('save')->assertHasNoFormErrors();
+        $this->assertSame(4, $trip->fresh()->minParticipants());
+    }
+
     public function test_group_departures_can_be_switched_off_for_a_trip(): void
     {
         $trip = Trip::where('slug', 'everest-base-camp-trek')->first();
@@ -170,6 +179,8 @@ class TripAdminTest extends TestCase
     {
         $trip = Trip::where('slug', 'langtang-valley-trek')->first();
         $this->assertTrue($this->getJson('/api/trips/'.$trip->slug)->json('data.rating.show'));   // on by default
+        \App\Models\Setting::updateOrCreate(['key' => 'google_review_count'], ['value' => 847]);
+        $this->assertEquals(847, $this->getJson('/api/trips/'.$trip->slug)->json('data.rating.google_count'));
 
         Livewire::test(EditTrip::class, ['record' => $trip->id])
             ->assertFormSet(['show_tripadvisor' => true]);

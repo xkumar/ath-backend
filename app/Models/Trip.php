@@ -48,6 +48,12 @@ class Trip extends Model implements MenuLinkable
         ];
     }
 
+    /** The fewest travelers a departure of this trip can be booked for (1 unless the admin sets more). */
+    public function minParticipants(): int
+    {
+        return max(1, (int) $this->min_participants);
+    }
+
     public function destination(): BelongsTo
     {
         return $this->belongsTo(Destination::class);

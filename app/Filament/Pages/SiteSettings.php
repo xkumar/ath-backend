@@ -139,8 +139,8 @@ class SiteSettings extends Page
                 TextInput::make('tiktok')->url(),
                 TextInput::make('x_twitter')->label('X')->url(),
             ]),
-            Section::make('Review counts')->description('Entered by hand. The Tripadvisor count also shows under each trip title. "Recommended by 99% of travellers" is fixed text, the same for all trips.')->schema([
-                ...collect(['tripadvisor' => 'TripAdvisor', 'google' => 'Google', 'trustpilot' => 'Trustpilot', 'exped' => 'Exped'])->map(
+            Section::make('Review counts')->description('Entered by hand. The Tripadvisor and Google counts also show under each trip title.')->schema([
+                ...collect(['tripadvisor' => 'Tripadvisor', 'google' => 'Google', 'trustpilot' => 'Trustpilot', 'exped' => 'Exped'])->map(
                     fn ($label, $key) => Grid::make(['default' => 1, 'md' => 2])->schema([
                         TextInput::make("{$key}_review_count")->label("{$label} review count")->numeric()->minValue(0),
                         TextInput::make("{$key}_url")->label("{$label} URL")->url(),

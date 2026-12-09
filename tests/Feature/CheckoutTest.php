@@ -63,6 +63,18 @@ class CheckoutTest extends TestCase
         $this->assertSame(63440, $q['payNowCents']);
     }
 
+    public function test_a_trip_with_a_minimum_number_of_participants_refuses_smaller_bookings(): void
+    {
+        $this->assertSame(1, $this->dep->trip->fresh()->minParticipants());   // every trip starts at 1
+        $this->getJson('/api/trips/ebc')->assertOk()->assertJsonPath('data.booking.min_participants', 1);
+        $this->dep->trip->update(['min_participants' => 2]);
+        $this->getJson('/api/trips/ebc')->assertOk()->assertJsonPath('data.booking.min_participants', 2);
+        $this->postJson('/api/bookings/quote', ['departure_id' => $this->dep->id, 'pax' => 1])->assertStatus(422)->assertJsonValidationErrors('pax');
+        $this->postJson('/api/bookings', $this->payload(['pax' => 1, 'travelers' => [$this->traveler()]]))->assertStatus(422)->assertJsonValidationErrors('pax');
+        $this->assertSame(0, Booking::count());
+        $this->postJson('/api/bookings', $this->payload())->assertCreated();
+    }
+
     public function test_quote_includes_addons_and_a_promo_code(): void
     {
         $a = Addon::create(['name' => 'Extra night', 'price_cents' => 8000, 'pricing_unit' => 'per_person', 'is_active' => true]);

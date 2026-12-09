@@ -44,7 +44,7 @@ class ReviewResource extends Resource
             \Filament\Forms\Components\TextInput::make('name')->required(),
             \Filament\Forms\Components\TextInput::make('country'),
             \Filament\Forms\Components\Select::make('rating')->options([5=>'5 stars',4=>'4 stars',3=>'3 stars',2=>'2 stars',1=>'1 star'])->required()->default(5),
-            \Filament\Forms\Components\Select::make('source')->options(['tripadvisor'=>'TripAdvisor','google'=>'Google','trustpilot'=>'Trustpilot','exped'=>'Exped','direct'=>'Direct'])->required()->default('tripadvisor'),
+            \Filament\Forms\Components\Select::make('source')->options(['tripadvisor'=>'Tripadvisor','google'=>'Google','trustpilot'=>'Trustpilot','exped'=>'Exped','direct'=>'Direct'])->required()->default('tripadvisor'),
             \Filament\Forms\Components\TextInput::make('title')->columnSpanFull(),
             \Filament\Forms\Components\Textarea::make('body')->required()->rows(5)->columnSpanFull(),
             \Filament\Forms\Components\DatePicker::make('reviewed_at'),
@@ -72,7 +72,7 @@ class ReviewResource extends Resource
                 \Filament\Tables\Columns\TextColumn::make('reviewed_at')->date()->sortable()
             ])
             ->filters([
-                \Filament\Tables\Filters\SelectFilter::make('source')->options(['tripadvisor'=>'TripAdvisor','google'=>'Google','trustpilot'=>'Trustpilot','exped'=>'Exped','direct'=>'Direct']),
+                \Filament\Tables\Filters\SelectFilter::make('source')->options(['tripadvisor'=>'Tripadvisor','google'=>'Google','trustpilot'=>'Trustpilot','exped'=>'Exped','direct'=>'Direct']),
                 \Filament\Tables\Filters\TernaryFilter::make('is_featured')->label('On home page'),
                 \Filament\Tables\Filters\TrashedFilter::make(),
             ])
