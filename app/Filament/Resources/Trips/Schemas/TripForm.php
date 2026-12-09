@@ -531,7 +531,7 @@ class TripForm
             \Filament\Forms\Components\CheckboxList::make('addons')->label('Add-ons offered in the booking form')->columnSpanFull()->columns(2)->bulkToggleable()
                 ->visible(fn (Get $get) => $get('booking_provider') === 'hbl')
                 ->relationship('addons', 'name', fn ($query) => $query->where('addons.is_active', true)->orderBy('addons.sort')->orderBy('addons.id'))
-                ->descriptions(fn () => \App\Models\Addon::where('is_active', true)->get()->mapWithKeys(fn ($a) => [$a->id => 'USD '.rtrim(rtrim(number_format($a->price_cents / 100, 2), '0'), '.').' '.['per_person' => 'per person', 'per_booking' => 'per booking', 'per_day' => 'per day'][$a->pricing_unit] ?? ''])->all())
+                ->descriptions(fn () => \App\Models\Addon::where('is_active', true)->get()->mapWithKeys(fn ($a) => [$a->id => 'USD '.rtrim(rtrim(number_format($a->price_cents / 100, 2), '0'), '.').' each'])->all())
                 ->helperText(fn () => \App\Models\Addon::where('is_active', true)->exists()
                     ? 'Only the ticked add-ons appear in step 3 of this trip\'s booking form. Create or edit add-ons under Bookings > Add-ons.'
                     : 'There are no add-ons yet. Create them under Bookings > Add-ons, then tick them here.'),

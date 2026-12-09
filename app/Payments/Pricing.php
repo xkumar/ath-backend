@@ -40,7 +40,7 @@ class Pricing
             if ($a->max_qty && $qty > $a->max_qty) {
                 throw ValidationException::withMessages(['addons' => "Too many of \"{$a->name}\"."]);
             }
-            $amount = $a->pricing_unit === 'per_booking' ? $a->price_cents * $qty : $a->price_cents * $pax * $qty;
+            $amount = $a->price_cents * $qty; // an add-on costs its price times the quantity chosen, whatever the number of travelers
             $lines[] = ['addon_id' => $a->id, 'name' => $a->name, 'qty' => $qty, 'unit_price_cents' => $a->price_cents, 'amount_cents' => $amount];
             $addonTotal += $amount;
         }

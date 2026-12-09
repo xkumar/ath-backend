@@ -64,7 +64,7 @@ class BookingEmailTest extends TestCase
 
         $this->assertSame('staff@example.com', $mail->to_email);
         foreach (['Anna Keller', 'Min-jun Park', 'anna@example.com', 'minjun@example.com', '+41 79 123 45 67', 'Female', '1988-04-12', 'Switzerland', 'X1234567', 'M98765432',
-            'Google search', 'Vegetarian meals please', 'Extra night in Kathmandu', 'USD 3,170.00', 'Trip total', 'Card processing fee', 'USD 659.36', $p->reference, $p->booking->reference,
+            'Google search', 'Vegetarian meals please', 'Extra night in Kathmandu', 'USD 3,110.00', 'Trip total', 'Card processing fee', 'USD 646.88', $p->reference, $p->booking->reference,
             'Open the booking in the dashboard'] as $needle) {
             $this->assertStringContainsString($needle, $mail->body_html, "missing: $needle");
         }
@@ -94,7 +94,7 @@ class BookingEmailTest extends TestCase
         $mail = EmailLog::where('kind', 'booking_paid')->first();
 
         $this->assertSame('anna@example.com', $mail->to_email);
-        foreach (['Anna Keller', 'Min-jun Park', 'minjun@example.com', '1988-04-12', 'Extra night in Kathmandu', 'USD 659.36', 'Balance still due'] as $needle) {
+        foreach (['Anna Keller', 'Min-jun Park', 'minjun@example.com', '1988-04-12', 'Extra night in Kathmandu', 'USD 646.88', 'Balance still due'] as $needle) {
             $this->assertStringContainsString($needle, $mail->body_html, "missing: $needle");
         }
         $this->assertStringNotContainsString('X1234567', $mail->body_html);

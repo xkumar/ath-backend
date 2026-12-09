@@ -81,9 +81,9 @@ class CheckoutTest extends TestCase
         $this->dep->trip->addons()->attach($a->id);
         PromoCode::create(['code' => 'ACE5', 'type' => 'percent', 'value' => 5, 'is_active' => true]);
         $q = $this->postJson('/api/bookings/quote', ['departure_id' => $this->dep->id, 'pax' => 2, 'addons' => [['id' => $a->id, 'qty' => 1]], 'promo_code' => 'ace5'])->assertOk()->json('quote');
-        $this->assertSame(16000, $q['addonCents']);
+        $this->assertSame(8000, $q['addonCents']);   // 1 chosen, not multiplied by the 2 travelers
         $this->assertSame(15250, $q['discountCents']);    // 5% of the trip price only
-        $this->assertSame(305000 + 16000 - 15250, $q['totalCents']);
+        $this->assertSame(305000 + 8000 - 15250, $q['totalCents']);
         $this->postJson('/api/bookings/quote', ['departure_id' => $this->dep->id, 'pax' => 2, 'promo_code' => 'NOPE'])->assertStatus(422)->assertJsonValidationErrors('promo_code');
     }
 
@@ -254,7 +254,7 @@ class CheckoutTest extends TestCase
         $this->assertSame(['Extra night'], collect($shown)->pluck('name')->all());   // not the unchosen one, not the inactive one
 
         $q = fn (int $id) => $this->postJson('/api/bookings/quote', ['departure_id' => $this->dep->id, 'pax' => 2, 'addons' => [['id' => $id, 'qty' => 1]]]);
-        $q($chosen->id)->assertOk()->assertJsonPath('quote.addonCents', 12000);
+        $q($chosen->id)->assertOk()->assertJsonPath('quote.addonCents', 6000);
         $q($other->id)->assertStatus(422)->assertJsonValidationErrors('addons');
         $q($off->id)->assertStatus(422)->assertJsonValidationErrors('addons');
     }

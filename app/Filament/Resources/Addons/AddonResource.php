@@ -45,8 +45,7 @@ class AddonResource extends Resource
     {
         return $schema->columns(2)->components([
             \Filament\Forms\Components\TextInput::make('name')->required(),
-            \Filament\Forms\Components\TextInput::make('price_cents')->label('Price')->prefix('USD')->numeric()->formatStateUsing(fn ($state) => $state === null ? null : $state / 100)->dehydrateStateUsing(fn ($state) => $state === null || $state === '' ? null : (int) round($state * 100)),
-            \Filament\Forms\Components\Select::make('pricing_unit')->options(['per_person'=>'Per person','per_booking'=>'Per booking','per_day'=>'Per day'])->required()->default('per_person'),
+            \Filament\Forms\Components\TextInput::make('price_cents')->label('Price (each)')->prefix('USD')->numeric()->helperText('Charged once for each one the traveler picks in the booking form, whatever the number of travelers.')->formatStateUsing(fn ($state) => $state === null ? null : $state / 100)->dehydrateStateUsing(fn ($state) => $state === null || $state === '' ? null : (int) round($state * 100)),
             \Filament\Forms\Components\TextInput::make('max_qty')->numeric()->label('Maximum quantity'),
             \Filament\Forms\Components\Textarea::make('description')->rows(3)->columnSpanFull(),
                         \Filament\Forms\Components\Toggle::make('is_active')->default(true),
@@ -61,7 +60,6 @@ class AddonResource extends Resource
             ->columns([
                 \Filament\Tables\Columns\TextColumn::make('name')->searchable(),
                 \Filament\Tables\Columns\TextColumn::make('price_cents')->label('Price')->money('USD', divideBy: 100),
-                \Filament\Tables\Columns\TextColumn::make('pricing_unit')->badge(),
                 \Filament\Tables\Columns\TextColumn::make('trips_count')->counts('trips')->label('Trips'),
                 \Filament\Tables\Columns\IconColumn::make('is_active')->boolean()
             ])
