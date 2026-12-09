@@ -375,13 +375,13 @@ class TripForm
         ]));
     }
 
-    /** One tab of extras: the "Download PDF" button and the trips of the "You may also like" row. */
+    /** One tab of extras: the "Download PDF" button and the trips of the "Other Similar Trips" row. */
     private static function relatedTrips(): Tab
     {
         return Tab::make('Extras')->icon('heroicon-o-link')->key('extras-tab')->schema([
             Toggle::make('show_pdf')->label('Show Download PDF')->default(true)->columnSpanFull()
                 ->helperText('The "Download PDF" button under the price card. Turn it off to hide the button; the PDF itself is then no longer available either.'),
-            Select::make('relatedTripIds')->label('Trips shown in "You may also like"')->multiple()->searchable()->preload()->maxItems(12)->visible(fn ($record) => (bool) $record?->exists)
+            Select::make('relatedTripIds')->label('Trips shown in "Other Similar Trips"')->multiple()->searchable()->preload()->maxItems(12)->visible(fn ($record) => (bool) $record?->exists)
                 ->options(fn ($record) => \App\Models\Trip::when($record, fn ($q) => $q->whereKeyNot($record->getKey()))->orderBy('title')->get()
                     ->mapWithKeys(fn ($t) => [$t->id => $t->title.($t->status === 'published' ? '' : ' (draft)')])->all())
                 ->afterStateHydrated(fn ($component, $record) => $component->state($record ? $record->relatedTrips()->orderBy('related_trips.sort')->pluck('trips.id')->all() : []))
