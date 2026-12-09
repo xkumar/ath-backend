@@ -264,7 +264,7 @@ class HomeController extends Controller
             return $m ? ['url' => $m->url, 'alt' => $alt ?: ($m->alt ?? ''), 'width' => $m->width, 'height' => $m->height] : null;
         };
         $badges = collect($credentials['items'] ?? [])->filter(fn ($i) => filled($i['title'] ?? null))
-            ->map(fn ($i) => ['name' => $i['title'], 'description' => $i['text'] ?? null, 'image' => $img($i['image'] ?? null, $i['title']), 'link' => ($i['link'] ?? null) ?: null])->values()->all();
+            ->map(fn ($i) => ['name' => $i['title'], 'description' => $i['description'] ?? $i['text'] ?? null, 'image' => $img($i['image'] ?? null, $i['title']), 'link' => ($i['link'] ?? null) ?: null])->values()->all();
 
         return [
             'heading' => $d['heading'] ?? 'Your Trusted Partner for Himalayan Treks & Tours',

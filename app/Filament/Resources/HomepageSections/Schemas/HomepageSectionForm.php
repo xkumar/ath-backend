@@ -58,7 +58,8 @@ class HomepageSectionForm
                     ->schema([
                         \Awcodes\Curator\Components\Forms\CuratorPicker::make('image')->label('Image')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--thumb'])->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--cred']),
                         TextInput::make('title')->required(),
-                        Textarea::make('text')->rows(2),
+                        // not named 'text': the Community section has a rich editor of that name under the same data.items, and the two clash
+                        Textarea::make('description')->rows(2),
                         TextInput::make('link')->label('Link (opens in a new tab)')->url()->placeholder('https://...'),
                     ]),
             ])->columnSpanFull()->columns(2)->visible(fn ($get) => $get('type') === 'credentials'),
