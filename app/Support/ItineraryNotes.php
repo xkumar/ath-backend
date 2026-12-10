@@ -54,13 +54,21 @@ class ItineraryNotes
         return '{{note:'.$id.'}}';
     }
 
-    /** Replaces every {{note:id}} in a text with that note, shown in full (a marker alone in its paragraph replaces the paragraph). Unknown ids disappear. */
+    /** The name inside a marker: "{{note:heli}}" and "heli" both give "heli". */
+    public static function name(?string $marker): string
+    {
+        return trim(preg_replace('~^\{\{\s*note:|\}\}$~i', '', trim((string) $marker)));
+    }
+
+    /** Replaces every {{note:id}} or {{note:own-name}} in a text with that note, shown in full (a marker alone in its paragraph replaces the paragraph). Unknown ids disappear. */
     public static function expand(string $html): string
     {
         $notes = collect(self::all())->keyBy('id');
+        // a note can also be placed by the name given to it in Site settings; the automatic id keeps working
+        $named = collect(self::all())->filter(fn ($n) => filled($n['code'] ?? null))->keyBy(fn ($n) => strtolower($n['code']));
 
-        return preg_replace_callback('~(?:<p>\s*)?\{\{\s*note:([\w-]+)\s*\}\}(?:\s*</p>)?~i', function ($m) use ($notes) {
-            $n = $notes[$m[1]] ?? null;
+        return preg_replace_callback('~(?:<p>\s*)?\{\{\s*note:([\w-]+)\s*\}\}(?:\s*</p>)?~i', function ($m) use ($notes, $named) {
+            $n = $named[strtolower($m[1])] ?? $notes[$m[1]] ?? null;
             if (! $n || blank($n['text'] ?? null)) {
                 return '';
             }

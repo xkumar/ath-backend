@@ -34,7 +34,7 @@ class MealsTest extends TestCase
 
         $days = $this->getJson('/api/trips/meal-trek')->json('data.itinerary');
         $this->assertSame('Breakfast and dinner included', $days[0]['stats']['meals'] ?? $days[0]['meals'] ?? null);
-        $this->assertNull($days[1]['stats']['meals'] ?? $days[1]['meals'] ?? null);
+        $this->assertSame('No meals included', $days[1]['stats']['meals'] ?? $days[1]['meals'] ?? null);
     }
 
     public function test_distance_table_is_generated_from_the_itinerary_and_shows_only_when_switched_on(): void

@@ -324,6 +324,9 @@ class TripForm
     private static function faqs(): Tab
     {
         return Tab::make('FAQs')->icon('heroicon-o-question-mark-circle')->key('faqs-tab')->schema(fn (Schema $schema): Schema => $schema->lazyLoaded()->components([
+            TextInput::make('faqs_title')->label('Section title')->maxLength(160)
+                ->placeholder(fn (Get $get) => 'FAQs for '.($get('title') ?: '[trip name]'))
+                ->helperText('The heading of the FAQs section on the trip page. Leave empty to use "FAQs for [trip name]".'),
             Repeater::make('faqGroups')->label('FAQ groups')
                 ->afterStateHydrated(fn ($component, $record) => $component->state($record ? FaqSync::load($record) : []))
                 ->defaultItems(0)->addActionLabel('Add a group')->reorderable()->collapsible()->collapsed()

@@ -201,10 +201,16 @@ class SiteSettings extends Page
                     ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
                     ->schema([
                         \Filament\Forms\Components\Hidden::make('id')->default(fn () => \Illuminate\Support\Str::random(8)),
-                        TextInput::make('marker')->label('Marker to paste inside other texts')->readOnly()->dehydrated(false)->copyable()
-                            ->formatStateUsing(fn ($state, $get) => filled($get('id')) ? \App\Support\ItineraryNotes::marker($get('id')) : null)
-                            ->placeholder('Shown after the note is saved')
-                            ->helperText('Paste this into any text field (itinerary day, overview, FAQ answer...) and the note appears there. Edit the note here and every place updates.'),
+                        // shown as the whole marker so it can be copied; only the name inside it is saved ("code"), and nothing when it is the automatic one
+                        TextInput::make('code')->label('Marker to paste inside other texts')->copyable()->maxLength(80)
+                            ->formatStateUsing(fn ($state, $get) => filled($get('id')) ? \App\Support\ItineraryNotes::marker($state ?: $get('id')) : $state)
+                            ->placeholder('{{note:helicopter-option}} (leave empty for an automatic one)')
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(fn ($state, $get, $set) => $set('code', \App\Support\ItineraryNotes::marker(\App\Support\ItineraryNotes::name($state) ?: (string) $get('id'))))
+                            ->dehydrateStateUsing(fn ($state, $get) => in_array($name = \App\Support\ItineraryNotes::name($state), ['', $get('id')], true) ? null : $name)
+                            ->regex('/^(\{\{note:)?[A-Za-z0-9_-]+(\}\})?$/')->distinct()
+                            ->validationMessages(['regex' => 'Use letters, numbers, - or _ only (no spaces).', 'distinct' => 'Another note already uses this marker.'])
+                            ->helperText('Paste this into any text field (itinerary day, overview, FAQ answer...) and the note appears there. You can change the name after "note:". If you do, update the places where the old marker is pasted (the first, automatic one keeps working).'),
                         Grid::make(['default' => 1, 'md' => 3])->schema([
                             TextInput::make('title')->required()->maxLength(120)->placeholder('Helicopter Option'),
                             Select::make('style')->options(\App\Support\ItineraryNotes::STYLES)->default('info')->required(),
