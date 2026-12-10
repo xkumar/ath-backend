@@ -62,14 +62,18 @@ class ItineraryDaysRelationManager extends RelationManager
                     ->dehydrateStateUsing(fn ($state) => $state ?: null)
                     ->helperText('Tick the meals included on this day. The trip page shows them as one line, e.g. "Breakfast, lunch and dinner included".'),
             ]),
-            Grid::make(['default' => 1, 'md' => 2])->columnSpanFull()->schema([
-                TextInput::make('video_code')->label('YouTube video code')->placeholder('55N4r6l9mvA')->maxLength(200)
-                    ->helperText('Paste the code or the full YouTube link. The thumbnail is taken from YouTube and shows with a play icon after the photos.')
-                    ->dehydrateStateUsing(fn (?string $state) => $state && preg_match('~(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})~', $state, $m) ? $m[1] : ($state ? trim($state) : null))
-                    ->rule('regex:~^(?:[\w-]{11}|https?://\S+)$~'),
-                TextInput::make('video_title')->label('Video label')->placeholder('Flight to Lukla and the trail to Phakding')->maxLength(150),
-            ]),
             \Awcodes\Curator\Components\Forms\CuratorPicker::make('photo_ids')->label('Photos for this day')->multiple()->columnSpanFull(),
+            Repeater::make('videos')->label('YouTube videos')->columnSpanFull()->defaultItems(0)->addActionLabel('Add video')->reorderable()
+                ->helperText('One row per video: paste the code or the full YouTube link. The thumbnails are taken from YouTube and show with a play icon after the photos.')
+                ->table([
+                    TableColumn::make('Video code or link')->width('320px'),
+                    TableColumn::make('Label'),
+                ])->schema([
+                    TextInput::make('code')->required()->placeholder('55N4r6l9mvA')->maxLength(200)
+                        ->dehydrateStateUsing(fn (?string $state) => $state && preg_match('~(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})~', $state, $m) ? $m[1] : ($state ? trim($state) : null))
+                        ->rule('regex:~^(?:[\w-]{11}|https?://\S+)$~'),
+                    TextInput::make('title')->placeholder('Flight to Lukla and the trail to Phakding')->maxLength(150),
+                ]),
         ]);
     }
 

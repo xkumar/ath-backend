@@ -22,6 +22,7 @@ class ItineraryDay extends Model
             'meal_options' => 'array',
             'altitudes' => 'array',
             'activities' => 'array',
+            'videos' => 'array',
         ];
     }
 

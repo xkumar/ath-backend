@@ -147,7 +147,7 @@ class TripController extends Controller
                     'driving_distance' => $d->driving_distance_km !== null ? rtrim(rtrim(number_format((float) $d->driving_distance_km, 1), '0'), '.').' km / '.rtrim(rtrim(number_format($d->driving_distance_km * 0.621371, 2), '0'), '.').' mi' : null,
                     'overnight' => $d->accommodation, 'meals' => \App\Support\Meals::format($d->meal_options),
                 ],
-                'video' => $d->video_code ? ['code' => $d->video_code, 'title' => $d->video_title] : null,
+                'videos' => collect($d->videos ?? [])->filter(fn ($v) => filled($v['code'] ?? null))->map(fn ($v) => ['code' => $v['code'], 'title' => $v['title'] ?? null])->values(),
                 'photos' => $d->photoMedia()->map(fn ($m) => $this->image($m))->values(),
             ])->values(),
             'itinerary_notes' => \App\Support\ItineraryNotes::forTrip($trip->itinerary_notes, $trip->custom_notes),
