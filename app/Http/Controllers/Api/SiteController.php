@@ -59,6 +59,7 @@ class SiteController extends Controller
             'reviews' => collect(['tripadvisor', 'google', 'trustpilot', 'exped'])->mapWithKeys(fn ($k) => [$k => ['count' => $get("{$k}_review_count"), 'url' => $get("{$k}_url")]])->all(),
             'award' => ['show' => (bool) $get('tripadvisor_award_show', true), 'logo' => $media($get('tripadvisor_award_logo'), 'Tripadvisor Travelers\' Choice, Best of the Best 2026')],
             'footer' => [
+                'ask_ai' => \App\Support\AskAi::forApi($s->all()),
                 'newsletter' => ['heading' => $get('footer_newsletter_heading') ?: 'Sign up for our newsletter', 'text' => $get('footer_newsletter_text'), 'note' => $get('footer_newsletter_note')],
                 'associated' => [
                     'heading' => $get('footer_associated_heading') ?: "We're associated with",

@@ -42,6 +42,7 @@ class SiteSettings extends Page
     {
         $state = Setting::pluck('value', 'key')->all();
         $state = $state + array_diff_key(\App\Support\SeoSettings::DEFAULTS, $state);   // a setting never saved shows its default
+        $state = $state + \App\Support\AskAi::defaults();
         $state['office_hours_week'] = \App\Support\OfficeHours::week($state['office_hours_week'] ?? null);
         $this->form->fill($state);
     }
@@ -146,6 +147,13 @@ class SiteSettings extends Page
                                 CuratorPicker::make('image')->label('Logo')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--rec']),
                                 TextInput::make('title')->required()->maxLength(120)->helperText('Used as the description of the logo.'),
                             ]),
+                    ]),
+                    Section::make('Footer: Ask AI about us')->description('Chatbot logos under the footer logo. Each opens in a new tab and asks about Ace the Himalaya.')->columns(3)->schema([
+                        Toggle::make('ask_ai_show')->label('Show this section on the website')->live()->columnSpanFull(),
+                        Textarea::make('ask_ai_prompt')->label('Question sent to the chatbot')->rows(2)->maxLength(500)->columnSpanFull()
+                            ->placeholder(\App\Support\AskAi::PROMPT)->helperText('Leave empty to use the question shown in grey.')
+                            ->visible(fn (Get $get) => (bool) $get('ask_ai_show'))->dehydratedWhenHidden(),
+                        ...collect(\App\Support\AskAi::BOTS)->map(fn ($label, $key) => Toggle::make("ask_ai_{$key}")->label($label)->visible(fn (Get $get) => (bool) $get('ask_ai_show'))->dehydratedWhenHidden())->values()->all(),
                     ]),
                     Section::make('CO2 neutral website')->columns(2)->schema([
                         CuratorPicker::make('co2_logo')->label('Logo')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--co2']),
