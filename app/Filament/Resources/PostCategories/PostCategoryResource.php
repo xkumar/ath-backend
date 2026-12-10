@@ -39,7 +39,7 @@ class PostCategoryResource extends Resource
                 \Filament\Forms\Components\TextInput::make('title')->label('Page title (H1)')->maxLength(150)->helperText('Leave empty to use the name.'),
                 \Filament\Forms\Components\Select::make('trip_id')->label('Related trip')->relationship('trip', 'title')->searchable()->preload()->helperText('Shows a "Trek this route" card with the trip.'),
                 \Filament\Forms\Components\Textarea::make('intro')->label('Intro text')->rows(3)->maxLength(600)->columnSpanFull(),
-                \App\Filament\Support\Seo::title('seo.title')->helperText('Empty: "{title} | Ace the Himalaya Blog".'),
+                \App\Filament\Support\Seo::title('seo.title')->helperText('Used exactly as written. Empty: "{title}: Blog Articles".'),
                 \App\Filament\Support\Seo::description('seo.description', 2)->helperText('Empty: the intro text.'),
                 \Filament\Forms\Components\Toggle::make('seo.noindex')->label('Keep out of search engines')->helperText('For a category with only one or two articles.'),
             ]),
