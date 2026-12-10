@@ -20,7 +20,7 @@ class TripPdfTest extends TestCase
 
         $r = $this->get('/api/trips/langtang-valley-trek/pdf')->assertOk();
         $this->assertSame('application/pdf', $r->headers->get('Content-Type'));
-        $this->assertStringContainsString('attachment; filename="langtang-valley-trek-9-days.pdf"', $r->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('attachment; filename="Langtang-Valley-Trek-9-Days.pdf"', $r->headers->get('Content-Disposition'));
         $this->assertStringStartsWith('%PDF', $r->getContent());
 
         $this->get('/api/trips/nope/pdf')->assertNotFound();
@@ -49,7 +49,7 @@ class TripPdfTest extends TestCase
         $trip->update(['show_distance' => true, 'distance_table' => [['day' => 'Day 1', 'start' => 'Syabrubesi', 'end' => 'Lama Hotel', 'distance_km' => 8, 'duration' => '5 hours', 'altitude_m' => 2470]]]);
         $r = $this->get('/api/trips/langtang-valley-trek/distance')->assertOk();
         $this->assertSame('application/pdf', $r->headers->get('Content-Type'));
-        $this->assertStringContainsString('langtang-valley-trek-distance.pdf', $r->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('Langtang-Valley-Trek-Distance.pdf', $r->headers->get('Content-Disposition'));
         foreach (['mailto:info@acethehimalaya.com', 'https://www.acethehimalaya.com', 'https://wa.me/9779851233710', 'https://wa.me/9779851102225'] as $link) {
             $this->assertStringContainsString($link, $r->getContent());
         }
@@ -68,7 +68,7 @@ class TripPdfTest extends TestCase
         $trip->packingItems()->create(['category' => 'General (Essential Gear)', 'text' => 'Sleeping bag', 'quantity' => '1 pc', 'description' => 'Warm bag.', 'sort' => 0]);
         $r = $this->get('/api/trips/langtang-valley-trek/packing-list')->assertOk();
         $this->assertSame('application/pdf', $r->headers->get('Content-Type'));
-        $this->assertStringContainsString('langtang-valley-trek-packing-list.pdf', $r->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('Langtang-Valley-Trek-Packing-List.pdf', $r->headers->get('Content-Disposition'));
         $this->assertStringContainsString('mailto:info@acethehimalaya.com', $r->getContent());
 
         $html = view('pdf.trip-packing', ['t' => ['title' => 'Langtang Valley Trek'], 'intro' => '', 'note' => '', 'groups' => [['name' => 'General (Essential Gear)', 'icon_file' => null, 'note_html' => '', 'items' => [['text' => 'Sleeping bag', 'quantity' => '1 pc', 'description_html' => 'Warm bag.']]]]])->render();

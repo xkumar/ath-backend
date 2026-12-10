@@ -412,7 +412,7 @@ class TripController extends Controller
             'Content-Type' => 'application/pdf',
             // the same file for everyone: browsers and a CDN in front of the site may keep it as long as our own copy
             'Cache-Control' => 'public, max-age='.\App\Support\TripPdf::TTL_SECONDS,
-            'Content-Disposition' => 'attachment; filename="'.\Illuminate\Support\Str::slug($trip->title).'-'.$trip->duration_days.'-days.pdf"',
+            'Content-Disposition' => 'attachment; filename="'.self::fileName($trip->title).'-'.$trip->duration_days.'-Days.pdf"',
         ]);
     }
 
@@ -426,7 +426,7 @@ class TripController extends Controller
         return response(\App\Support\TripPdf::renderDistance($data), 200, [
             'Content-Type' => 'application/pdf',
             'Cache-Control' => 'no-store',
-            'Content-Disposition' => 'inline; filename="'.\Illuminate\Support\Str::slug($trip->title).'-distance.pdf"',
+            'Content-Disposition' => 'inline; filename="'.self::fileName($trip->title).'-Distance.pdf"',
         ]);
     }
 
@@ -439,7 +439,7 @@ class TripController extends Controller
         return response(\App\Support\TripPdf::renderPacking($data), 200, [
             'Content-Type' => 'application/pdf',
             'Cache-Control' => 'no-store',
-            'Content-Disposition' => 'inline; filename="'.\Illuminate\Support\Str::slug($trip->title).'-packing-list.pdf"',
+            'Content-Disposition' => 'inline; filename="'.self::fileName($trip->title).'-Packing-List.pdf"',
         ]);
     }
 
@@ -449,6 +449,14 @@ class TripController extends Controller
         $map = $trip->mapImage;
         abort_unless($map && Storage::disk($map->disk)->exists($map->path), 404);
 
-        return Storage::disk($map->disk)->download($map->path, \Illuminate\Support\Str::slug($trip->title).'-map.'.($map->ext ?: pathinfo($map->path, PATHINFO_EXTENSION)));
+        return Storage::disk($map->disk)->download($map->path, self::fileName($trip->title).'-Map.'.($map->ext ?: pathinfo($map->path, PATHINFO_EXTENSION)));
+    }
+
+    /** The trip name as a download's file name, each word capitalized: "Everest Base Camp Trek" becomes "Everest-Base-Camp-Trek". */
+    private static function fileName(string $title): string
+    {
+        $words = preg_split('/[^A-Za-z0-9]+/', \Illuminate\Support\Str::ascii(str_replace(["'", '’'], '', $title)), -1, PREG_SPLIT_NO_EMPTY);
+
+        return implode('-', array_map('ucfirst', $words)) ?: 'Trip';
     }
 }
