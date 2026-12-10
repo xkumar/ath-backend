@@ -43,6 +43,8 @@ class SiteSettings extends Page
         $state = Setting::pluck('value', 'key')->all();
         $state = $state + array_diff_key(\App\Support\SeoSettings::DEFAULTS, $state);   // a setting never saved shows its default
         $state = $state + \App\Support\AskAi::defaults();
+        // experts saved before the header switch existed are shown in the header
+        $state['ace_experts'] = array_map(fn ($e) => $e + ['show_in_header' => true], $state['ace_experts'] ?? []);
         $state['office_hours_week'] = \App\Support\OfficeHours::week($state['office_hours_week'] ?? null);
         $this->form->fill($state);
     }
@@ -93,6 +95,7 @@ class SiteSettings extends Page
                                 Grid::make(['default' => 1, 'md' => 3])->schema([
                                     CuratorPicker::make('photo')->label('Photo')->extraFieldWrapperAttributes(['class' => 'ath-pick ath-pick--expert']),
                                     Toggle::make('whatsapp')->label('Available on WhatsApp')->default(true)->inline(false),
+                                    Toggle::make('show_in_header')->label('Show contact on header')->default(true)->inline(false),
                                 ]),
                             ]),
                     ]),

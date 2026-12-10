@@ -37,6 +37,7 @@ class SiteController extends Controller
                     'phone' => $number,
                     'tel' => '+'.$digits($number),
                     'whatsapp_url' => ! empty($e['whatsapp']) ? 'https://wa.me/'.$digits($number) : null,
+                    'show_in_header' => (bool) ($e['show_in_header'] ?? true),
                 ];
             })->values(),
             'seo' => \App\Support\SeoSettings::forApi($s->all()),
