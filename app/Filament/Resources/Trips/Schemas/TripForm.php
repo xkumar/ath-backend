@@ -156,7 +156,7 @@ class TripForm
         ]);
     }
 
-    /** Group departures: on/off, note, seats, the start-date calendar, then the table of every departure. */
+    /** The section title, then two inner tabs: group departures (on/off, note, seats, start-date calendar) and the private trip note. */
     private static function departures(mixed $page): array
     {
         if (! $page instanceof EditTrip) {
@@ -166,31 +166,37 @@ class TripForm
             TextInput::make('departures_title')->label('Section title')->maxLength(160)
                 ->placeholder('e.g. Everest Base Camp Trek departures 2027')
                 ->helperText('The heading of the Departures section on the trip page. Leave empty to use "[Trip name] departures [years]".'),
-            Toggle::make('group_departures')->label('Group departures')->default(true)->live()
-                ->helperText('When on, the trip page shows the group departure note and the dates below. When off, only the Private trip form is shown.'),
-            Grid::make(['default' => 1, 'lg' => 2])->columnSpanFull()->visible(fn (Get $get) => (bool) $get('group_departures'))->schema([
-                RichEditor::make('group_departure_note')->label('Group departure note')->columnSpanFull()
-                    ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')
-                    ->helperText('Shown above the list of departures.'),
-                TextInput::make('booking_deadline_days')->label('Booking deadline (days)')->numeric()->minValue(0)->maxValue(365)->default(3)->required()->suffix('days before start')
-                    ->helperText('A departure is hidden on the trip page, and can no longer be booked, once its start date is less than this many days away. 0 = until the day it starts.'),
-                TextInput::make('min_participants')->label('Minimum number of participants')->numeric()->integer()->minValue(1)->maxValue(14)->default(1)->required()->suffix('travelers')
-                    ->helperText('The fewest travelers our own (HBL) booking form accepts for this trip. Bookings through WeTravel are not affected.'),
+            Tabs::make('Departure types')->columnSpanFull()->tabs([
+                Tab::make('Group departures')->key('group-departures-tab')->icon('heroicon-o-user-group')->schema([
+                    Toggle::make('group_departures')->label('Group departures')->default(true)->live()
+                        ->helperText('When on, the trip page shows the group departure note and the dates below. When off, only the Private trip form is shown.'),
+                    Grid::make(['default' => 1, 'lg' => 2])->columnSpanFull()->visible(fn (Get $get) => (bool) $get('group_departures'))->schema([
+                        RichEditor::make('group_departure_note')->label('Group departure note')->columnSpanFull()
+                            ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('4.5rem')
+                            ->helperText('Shown above the list of departures.'),
+                        TextInput::make('booking_deadline_days')->label('Booking deadline (days)')->numeric()->minValue(0)->maxValue(365)->default(3)->required()->suffix('days before start')
+                            ->helperText('A departure is hidden on the trip page, and can no longer be booked, once its start date is less than this many days away. 0 = until the day it starts.'),
+                        TextInput::make('min_participants')->label('Minimum number of participants')->numeric()->integer()->minValue(1)->maxValue(14)->default(1)->required()->suffix('travelers')
+                            ->helperText('The fewest travelers our own (HBL) booking form accepts for this trip. Bookings through WeTravel are not affected.'),
+                    ]),
+                    \Filament\Forms\Components\Hidden::make('departure_edits')->default([])->dehydrated(false),
+                    \App\Filament\Forms\DepartureCalendar::make('departure_dates')->label('Start dates')->dehydrated(false)->columnSpanFull()
+                        ->visible(fn (Get $get) => (bool) $get('group_departures'))
+                        ->tripDays(fn (Get $get) => (int) $get('duration_days'))
+                        ->existing(fn ($record) => $record
+                            ? $record->departures()->where('kind', 'group')->whereDate('start_date', '>=', \App\Support\Dates::today())->get()
+                                ->mapWithKeys(fn ($d) => [$d->start_date->toDateString() => ['booked' => (int) $d->seats_booked, 'capacity' => (int) $d->capacity, 'status' => $d->status, 'note' => $d->status_text, 'price' => $d->price_override_cents !== null ? $d->price_override_cents / 100 : null]])->all()
+                            : [])
+                        ->afterStateHydrated(fn ($component, $record) => $component->state($record
+                            ? $record->departures()->where('kind', 'group')->whereDate('start_date', '>=', \App\Support\Dates::today())->orderBy('start_date')->pluck('start_date')->map(fn ($d) => $d->toDateString())->all()
+                            : [])),
+                ]),
+                Tab::make('Private trip')->key('private-trip-tab')->icon('heroicon-o-user')->schema([
+                    RichEditor::make('private_note')->label('Private trip note')
+                        ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')
+                        ->helperText('Shown above the form in the Private trip tab. Leave empty to use the standard text.'),
+                ]),
             ]),
-            RichEditor::make('private_note')->label('Private trip note')
-                ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')
-                ->helperText('Shown above the form in the Private trip tab. Leave empty to use the standard text.'),
-            \Filament\Forms\Components\Hidden::make('departure_edits')->default([])->dehydrated(false),
-            \App\Filament\Forms\DepartureCalendar::make('departure_dates')->label('Start dates')->dehydrated(false)->columnSpanFull()
-                ->visible(fn (Get $get) => (bool) $get('group_departures'))
-                ->tripDays(fn (Get $get) => (int) $get('duration_days'))
-                ->existing(fn ($record) => $record
-                    ? $record->departures()->where('kind', 'group')->whereDate('start_date', '>=', \App\Support\Dates::today())->get()
-                        ->mapWithKeys(fn ($d) => [$d->start_date->toDateString() => ['booked' => (int) $d->seats_booked, 'capacity' => (int) $d->capacity, 'status' => $d->status, 'note' => $d->status_text, 'price' => $d->price_override_cents !== null ? $d->price_override_cents / 100 : null]])->all()
-                    : [])
-                ->afterStateHydrated(fn ($component, $record) => $component->state($record
-                    ? $record->departures()->where('kind', 'group')->whereDate('start_date', '>=', \App\Support\Dates::today())->orderBy('start_date')->pluck('start_date')->map(fn ($d) => $d->toDateString())->all()
-                    : [])),
         ])];
     }
 

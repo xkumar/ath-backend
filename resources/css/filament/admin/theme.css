@@ -325,10 +325,12 @@ button.ath-cal-h { cursor: pointer; }
 .ath-cal-hint { font-size: 13px; opacity: .75; }
 
 /* Departure list under the calendar: saved dates, dates not saved yet, dates that will be removed */
-.ath-dl { border: 1px solid var(--cal-line); border-radius: 12px; overflow: hidden; }
+.ath-dl { border: 1px solid var(--cal-line); border-radius: 12px; overflow-x: auto; }
 .ath-dl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--cal-line); }
 .ath-dl-pend { font-size: 13px; font-weight: 600; color: #b45309; }
-.ath-dl-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) 90px 130px minmax(0, 1.4fr) 100px minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 8px 16px; font-size: 14px; }
+.ath-dl-grid { display: grid; grid-template-columns: minmax(136px, 1.1fr) minmax(136px, 1.1fr) 80px 120px minmax(0, 1.4fr) 100px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 16px; font-size: 14px; }
+/* the start and end dates stay on one line */
+.ath-dl-grid > span:nth-child(-n+2) { white-space: nowrap; }
 .ath-dl-cols { font-size: 12px; font-weight: 600; opacity: .7; background: color-mix(in srgb, currentColor 5%, transparent); }
 .ath-dl-row + .ath-dl-row { border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent); }
 .ath-dl-row.is-new { background: color-mix(in srgb, #efbf04 16%, transparent); }
