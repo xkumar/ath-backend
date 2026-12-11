@@ -18,7 +18,7 @@ class DestinationPageTest extends TestCase
 
     private function world(): array
     {
-        $d = Destination::create(['name' => 'Bhutan', 'slug' => 'bhutan', 'intro' => 'The last kingdom.', 'body' => "First paragraph.\n\nSecond paragraph.", 'guide' => [['icon' => 'ui-phone', 'title' => 'SIM cards', 'text' => 'Easy.'], ['title' => '', 'text' => 'dropped']], 'faqs' => [['question' => 'Guide needed?', 'answer' => 'Yes.']]]);
+        $d = Destination::create(['name' => 'Bhutan', 'slug' => 'bhutan', 'intro' => 'The last kingdom.', 'body' => '<p>First paragraph.</p><p>Second <strong>paragraph</strong>.</p>', 'guide' => [['icon' => 'ui-phone', 'title' => 'SIM cards', 'text' => 'Easy.'], ['title' => '', 'text' => 'dropped']], 'faqs' => [['question' => 'Guide needed?', 'answer' => 'Yes.']]]);
         $hike = Activity::create(['destination_id' => $d->id, 'name' => 'Trekking in Bhutan', 'slug' => 'trekking-in-bhutan', 'intro' => 'Remote trails.']);
         Activity::create(['destination_id' => $d->id, 'name' => 'Empty activity', 'slug' => 'empty-activity']);
         $mk = fn ($slug, $activity, $status = 'published') => Trip::create(['title' => strtoupper($slug), 'slug' => $slug, 'destination_id' => $d->id, 'activity_id' => $activity?->id, 'duration_days' => 5, 'status' => $status, 'wetravel_ref' => '1']);
@@ -33,15 +33,20 @@ class DestinationPageTest extends TestCase
 
         $this->assertSame('Bhutan', $j['name']);
         $this->assertSame('The last kingdom.', $j['lead']);
-        $this->assertSame(['First paragraph.', 'Second paragraph.'], $j['body']);
+        $this->assertSame('<p>First paragraph.</p><p>Second <strong>paragraph</strong>.</p>', $j['body']);
         $this->assertSame(['a', 'b'], array_column($j['featured'], 'slug'));   // nothing picked: the trips of the destination; a draft is never shown
         // an activity is listed with its published trips only; one without trips is left out
         $this->assertSame(['trekking-in-bhutan'], array_column($j['activities'], 'slug'));
         $this->assertSame(1, $j['activities'][0]['count']);
         $this->assertSame('Remote trails.', $j['activities'][0]['intro']);
         $this->assertSame('/trekking-in-bhutan/', $j['activities'][0]['url']);
-        $this->assertSame([['icon' => 'ui-phone', 'title' => 'SIM cards', 'text' => 'Easy.']], $j['guide']['items']);   // an unfinished topic is dropped
-        $this->assertSame([['question' => 'Guide needed?', 'answer' => 'Yes.']], $j['faqs']);
+        $this->assertSame([['icon' => 'ui-phone', 'title' => 'SIM cards', 'title_html' => 'SIM cards', 'text' => 'Easy.']], $j['guide']['items']);   // an unfinished topic is dropped
+        $this->assertSame([['question' => 'Guide needed?', 'question_html' => 'Guide needed?', 'answer' => 'Yes.']], $j['faqs']);
+        // a question written in the editor loses its paragraph, and search engines get the words only
+        $d->update(['faqs' => [['question' => '<p>Is a <strong>guide</strong> needed &amp; why?</p>', 'answer' => '<p>Yes.</p>']]]);
+        $faq = $this->getJson('/api/destinations/bhutan')->json('data.faqs.0');
+        $this->assertSame('Is a guide needed & why?', $faq['question']);
+        $this->assertSame('Is a <strong>guide</strong> needed &amp; why?', $faq['question_html']);
         $this->assertArrayHasKey('blog', $j);
         $this->assertArrayHasKey('reviews', $j);
     }

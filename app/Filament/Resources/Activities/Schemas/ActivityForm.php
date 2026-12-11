@@ -49,15 +49,15 @@ class ActivityForm
             Section::make('Text with headings')->columnSpanFull()->collapsible()->collapsed()->schema([
                 TextInput::make('content_heading')->label('Main heading')->placeholder('Trekking in Nepal: what to know'),
                 Repeater::make('content')->label('Blocks')->defaultItems(0)->addActionLabel('Add a block')->reorderable()->collapsible()->collapsed()->columnSpanFull()
-                    ->itemLabel(fn (array $state) => $state['title'] ?? null)
-                    ->schema([TextInput::make('title')->required()->maxLength(120), Textarea::make('text')->required()->rows(4)->maxLength(1200)])
+                    ->itemLabel(fn (array $state) => \App\Support\InlineText::label($state['title'] ?? null))
+                    ->schema([RichEditor::make('title')->required()->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('2.5rem'), RichEditor::make('text')->required()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')])
                     ->helperText('Shown in two columns before the FAQs. Leave empty to leave the section out.'),
             ]),
 
             Section::make('FAQs')->columnSpanFull()->collapsible()->collapsed()->schema([
                 Repeater::make('faqs')->hiddenLabel()->columnSpanFull()->defaultItems(0)->addActionLabel('Add a question')->reorderable()->collapsible()->collapsed()->maxItems(20)
-                    ->itemLabel(fn (array $state) => $state['question'] ?? null)
-                    ->schema([TextInput::make('question')->required()->maxLength(200), Textarea::make('answer')->required()->rows(3)->maxLength(2000)])
+                    ->itemLabel(fn (array $state) => \App\Support\InlineText::label($state['question'] ?? null))
+                    ->schema([RichEditor::make('question')->required()->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('2.5rem'), RichEditor::make('answer')->required()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')])
                     ->helperText('Shown at the end of the page and sent to search engines as FAQ markup.'),
             ]),
 

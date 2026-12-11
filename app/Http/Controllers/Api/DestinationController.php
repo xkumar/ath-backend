@@ -44,13 +44,13 @@ class DestinationController extends Controller
             'name' => $d->name,
             'slug' => $d->slug,
             'lead' => $d->intro ?: null,
-            'body' => collect(preg_split('/\R{2,}/', trim((string) $d->body)))->map('trim')->filter()->values()->all(),
+            'body' => filled(trim(strip_tags((string) $d->body))) ? $d->body : null,   // rich text written in the admin
             'hero' => $hero ? ['url' => $hero->url, 'alt' => $hero->alt ?: $d->name, 'width' => $hero->width, 'height' => $hero->height] : null,
             'featured' => $featured,
             'activities' => $activities,
             'reviews' => $this->reviews($trips),
-            'guide' => ['intro' => $d->guide_intro ?: null, 'items' => collect($d->guide ?? [])->filter(fn ($i) => filled($i['title'] ?? null) && filled($i['text'] ?? null))->map(fn ($i) => ['icon' => $i['icon'] ?? null, 'title' => $i['title'], 'text' => $i['text']])->values()->all()],
-            'faqs' => collect($d->faqs ?? [])->filter(fn ($f) => filled($f['question'] ?? null) && filled($f['answer'] ?? null))->map(fn ($f) => ['question' => $f['question'], 'answer' => $f['answer']])->values()->all(),
+            'guide' => ['intro' => filled(trim(strip_tags((string) $d->guide_intro))) ? $d->guide_intro : null, 'items' => collect($d->guide ?? [])->filter(fn ($i) => \App\Support\InlineText::plain($i['title'] ?? null) !== '' && filled(trim(strip_tags((string) ($i['text'] ?? '')))))->map(fn ($i) => ['icon' => $i['icon'] ?? null, 'title' => \App\Support\InlineText::plain($i['title']), 'title_html' => \App\Support\InlineText::html($i['title']), 'text' => $i['text']])->values()->all()],
+            'faqs' => collect($d->faqs ?? [])->filter(fn ($f) => \App\Support\InlineText::plain($f['question'] ?? null) !== '' && filled(trim(strip_tags((string) ($f['answer'] ?? '')))))->map(fn ($f) => ['question' => \App\Support\InlineText::plain($f['question']), 'question_html' => \App\Support\InlineText::html($f['question']), 'answer' => $f['answer']])->values()->all(),
             'blog' => $this->blog($trips),
             'seo' => $d->seo ?? (object) [],
         ]]);

@@ -49,8 +49,8 @@ class ActivityPageTest extends TestCase
         $this->assertSame('All Trekking in Nepal trips', $j['trips']['heading']);   // the default when no heading is set
         // a region is listed with the number of this activity's trips in it, at the root address; a region without trips is left out
         $this->assertSame([['name' => 'Everest Region', 'slug' => 'everest-region-treks', 'url' => '/everest-region-treks/', 'intro' => 'High.', 'image' => null, 'count' => 2]], $j['regions']['items']);
-        $this->assertSame([['title' => 'Why', 'text' => 'Because.']], $j['content']['items']);   // an unfinished block is dropped
-        $this->assertSame([['question' => 'When?', 'answer' => 'Spring.']], $j['faqs']);
+        $this->assertSame([['title' => 'Why', 'title_html' => 'Why', 'text' => 'Because.']], $j['content']['items']);   // an unfinished block is dropped
+        $this->assertSame([['question' => 'When?', 'question_html' => 'When?', 'answer' => 'Spring.']], $j['faqs']);
     }
 
     public function test_an_activity_without_regions_has_no_regions_section(): void

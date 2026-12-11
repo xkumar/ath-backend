@@ -7,6 +7,7 @@ use App\Support\IconRegistry;
 use App\Support\SlugRule;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -32,7 +33,7 @@ class DestinationForm
             Section::make('Top of the landing page')->columns(2)->columnSpanFull()->collapsible()->schema([
                 CuratorPicker::make('hero_media_id')->label('Hero image')->columnSpanFull()->helperText('Shown beside the introduction, cropped to 3:2 (for example 1200 × 800 px).'),
                 Textarea::make('intro')->label('Short introduction')->rows(3)->columnSpanFull()->helperText('One or two sentences under the title.'),
-                Textarea::make('body')->label('More text (shown after "Read more")')->rows(8)->columnSpanFull()->helperText('A blank line starts a new paragraph.'),
+                RichEditor::make('body')->label('More text (shown after "Read more")')->columnSpanFull(),
             ]),
 
             Section::make('Trips')->columns(1)->columnSpanFull()->collapsible()->schema([
@@ -42,21 +43,21 @@ class DestinationForm
             ]),
 
             Section::make('Travel guide')->columnSpanFull()->collapsible()->collapsed()->schema([
-                Textarea::make('guide_intro')->label('Introduction')->rows(2)->columnSpanFull(),
+                RichEditor::make('guide_intro')->label('Introduction')->columnSpanFull()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem'),
                 Repeater::make('guide')->label('Topics')->columnSpanFull()->defaultItems(0)->addActionLabel('Add a topic')->reorderable()->collapsible()->collapsed()
-                    ->itemLabel(fn (array $state) => $state['title'] ?? null)
+                    ->itemLabel(fn (array $state) => \App\Support\InlineText::label($state['title'] ?? null))
                     ->schema([
                         Select::make('icon')->options(fn () => IconRegistry::selectOptions())->allowHtml()->native(false)->searchable()->placeholder('No icon'),
-                        TextInput::make('title')->required()->maxLength(120),
-                        Textarea::make('text')->required()->rows(4)->maxLength(1200)->columnSpanFull(),
+                        RichEditor::make('title')->required()->columnSpanFull()->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('2.5rem'),
+                        RichEditor::make('text')->required()->columnSpanFull()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem'),
                     ])->columns(2)
                     ->helperText('Leave the list empty to leave out the "travel guide" section.'),
             ]),
 
             Section::make('FAQs')->columnSpanFull()->collapsible()->collapsed()->schema([
                 Repeater::make('faqs')->hiddenLabel()->columnSpanFull()->defaultItems(0)->addActionLabel('Add a question')->reorderable()->collapsible()->collapsed()->maxItems(20)
-                    ->itemLabel(fn (array $state) => $state['question'] ?? null)
-                    ->schema([TextInput::make('question')->required()->maxLength(200), Textarea::make('answer')->required()->rows(3)->maxLength(2000)])
+                    ->itemLabel(fn (array $state) => \App\Support\InlineText::label($state['question'] ?? null))
+                    ->schema([RichEditor::make('question')->required()->toolbarButtons([['bold', 'italic', 'link'], ['undo', 'redo']])->minHeight('2.5rem'), RichEditor::make('answer')->required()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')])
                     ->helperText('Shown at the end of the landing page and sent to search engines as FAQ markup. Leave empty to leave out the section.'),
             ]),
 

@@ -42,8 +42,8 @@ class ActivityController extends Controller
             'hero' => $hero ? ['url' => $hero->url, 'alt' => $hero->alt ?: $name, 'width' => $hero->width, 'height' => $hero->height] : null,
             'regions' => ['heading' => $a->regions_heading ?: "$name: regions", 'intro' => $a->regions_intro ?: null, 'items' => $regions],
             'trips' => ['heading' => $a->trips_heading ?: "All $name trips", 'count' => $trips->count(), 'items' => $trips->map(fn ($t) => $cards->card($t))->values()->all()],
-            'content' => ['heading' => $a->content_heading ?: "$name: what to know", 'items' => collect($a->content ?? [])->filter(fn ($i) => filled($i['title'] ?? null) && filled($i['text'] ?? null))->map(fn ($i) => ['title' => $i['title'], 'text' => $i['text']])->values()->all()],
-            'faqs' => collect($a->faqs ?? [])->filter(fn ($f) => filled($f['question'] ?? null) && filled($f['answer'] ?? null))->map(fn ($f) => ['question' => $f['question'], 'answer' => $f['answer']])->values()->all(),
+            'content' => ['heading' => $a->content_heading ?: "$name: what to know", 'items' => collect($a->content ?? [])->filter(fn ($i) => \App\Support\InlineText::plain($i['title'] ?? null) !== '' && filled(trim(strip_tags((string) ($i['text'] ?? '')))))->map(fn ($i) => ['title' => \App\Support\InlineText::plain($i['title']), 'title_html' => \App\Support\InlineText::html($i['title']), 'text' => $i['text']])->values()->all()],
+            'faqs' => collect($a->faqs ?? [])->filter(fn ($f) => \App\Support\InlineText::plain($f['question'] ?? null) !== '' && filled(trim(strip_tags((string) ($f['answer'] ?? '')))))->map(fn ($f) => ['question' => \App\Support\InlineText::plain($f['question']), 'question_html' => \App\Support\InlineText::html($f['question']), 'answer' => $f['answer']])->values()->all(),
             'seo' => $a->seo ?? (object) [],
         ]]);
     }
