@@ -18,6 +18,17 @@ class InlineText
         return trim(strip_tags(preg_replace('#</p>\s*<p[^>]*>|<br\s*/?>#i', ' ', $value), '<strong><b><em><i><u><s><a><sup><sub>'));
     }
 
+    /** Longer text as paragraphs: rich text is returned as it is, plain text is escaped (a blank line starts a new paragraph). */
+    public static function paragraphs(?string $value): string
+    {
+        $value = trim((string) $value);
+        if (str_starts_with($value, '<')) {
+            return $value;
+        }
+
+        return collect(preg_split('/\R{2,}/', $value))->map('trim')->filter()->map(fn ($p) => '<p>'.nl2br(e($p, false), false).'</p>')->implode('');
+    }
+
     /** The words only, for search engines and lists. */
     public static function plain(?string $value): string
     {

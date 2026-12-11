@@ -45,8 +45,8 @@ class RegionPageTest extends TestCase
         $this->assertSame(['gokyo', 'ebc'], array_column($j['trips']['items'], 'slug'));
         $this->assertSame(2, $j['trips']['count']);
         $this->assertSame('All Everest Region Treks', $j['trips']['heading']);
-        $this->assertSame([['title' => 'Seasons', 'text' => 'Spring and autumn.']], $j['content']['items']);
-        $this->assertSame([['question' => 'Hard?', 'answer' => 'Yes.']], $j['faqs']);
+        $this->assertSame([['title' => 'Seasons', 'title_html' => 'Seasons', 'text' => '<p>Spring and autumn.</p>']], $j['content']['items']);
+        $this->assertSame([['question' => 'Hard?', 'question_html' => 'Hard?', 'answer' => '<p>Yes.</p>']], $j['faqs']);
     }
 
     public function test_an_unknown_region_is_not_found_and_regions_are_listed_and_in_the_sitemap(): void
