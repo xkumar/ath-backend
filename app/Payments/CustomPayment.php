@@ -14,7 +14,7 @@ class CustomPayment
 
     public static function minUsd(): float
     {
-        return (float) (Setting::where('key', 'pay_min_usd')->first()?->value ?: 10);
+        return (float) (Setting::where('key', 'pay_min_usd')->first()?->value ?: 1);
     }
 
     public static function maxUsd(): float

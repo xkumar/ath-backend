@@ -39,7 +39,7 @@ class CustomPaymentTest extends TestCase
         $d = $this->getJson('/api/pay')->assertOk()->json('data');
         $this->assertSame([['id' => $t->id, 'title' => 'Everest Base Camp Trek']], $d['trips']);
         $this->assertEquals(3.5, $d['fee_percent']);
-        $this->assertEquals(10, $d['min']);
+        $this->assertEquals(1, $d['min']);
     }
 
     public function test_a_payment_for_a_trip_adds_the_fee_and_starts_the_bank_page(): void
@@ -64,7 +64,7 @@ class CustomPaymentTest extends TestCase
 
     public function test_the_amount_must_be_inside_the_limits_and_the_trip_must_exist(): void
     {
-        $this->postJson('/api/pay', $this->body(['amount' => 5]))->assertStatus(422)->assertJsonValidationErrors('amount');
+        $this->postJson('/api/pay', $this->body(['amount' => 0.5]))->assertStatus(422)->assertJsonValidationErrors('amount');
         $this->postJson('/api/pay', $this->body(['amount' => 99999]))->assertStatus(422)->assertJsonValidationErrors('amount');
         $this->postJson('/api/pay', $this->body(['paying_for' => '9999']))->assertStatus(422)->assertJsonValidationErrors('paying_for');
         $this->postJson('/api/pay', $this->body(['email' => 'nope']))->assertStatus(422)->assertJsonValidationErrors('email');
