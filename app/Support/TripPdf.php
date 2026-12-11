@@ -327,7 +327,8 @@ class TripPdf
     public static function contact(): array
     {
         $s = Setting::pluck('value', 'key');
-        $phone = collect($s['landlines'] ?? [])->map(fn ($n) => is_array($n) ? ($n['number'] ?? '') : $n)->filter()->first();
+        // every landline of Site settings
+        $phone = collect($s['landlines'] ?? [])->map(fn ($n) => is_array($n) ? ($n['number'] ?? '') : $n)->filter()->implode(', ');
 
         return [
             'email' => (string) ($s['email'] ?? 'info@acethehimalaya.com'),
