@@ -27,6 +27,7 @@ class IconRegistry
         'about' => 'About us: the coloured illustrations',
         'pack' => 'Trip page: equipment and packing list (one general illustration is a picture, kept as a file)',
         'chip' => 'Team member pages: the small icons before each credential chip',
+        'guide' => 'Destination pages: travel guide',
         'custom' => 'Other: icons you added for any spot',
     ];
 
