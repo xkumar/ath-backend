@@ -9,6 +9,7 @@ use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -19,11 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Visitors reach this API through the website (and a CDN or proxy in front of it), so their own address is in the
-        // X-Forwarded-For header. It is believed only from the proxies listed in TRUSTED_PROXIES (comma separated, or * for
-        // all when the API can only be reached through them). Without this every visitor shares one address: the rate
-        // limits (forms, checkout, PDF downloads) and the IP shown in the emails would be the website's, not the visitor's.
-        $middleware->trustProxies(at: array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXIES', '127.0.0.1,::1')))));
+        $middleware->replace(TrustProxies::class, App\Http\Middleware\TrustProxies::class);
         $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

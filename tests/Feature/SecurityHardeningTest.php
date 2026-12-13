@@ -15,6 +15,7 @@ use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -56,6 +57,19 @@ class SecurityHardeningTest extends TestCase
     public function test_the_admin_sends_security_headers(): void
     {
         $this->get('/admin/login')->assertOk()->assertHeader('X-Frame-Options', 'SAMEORIGIN')->assertHeader('X-Content-Type-Options', 'nosniff');
+    }
+
+    public function test_the_visitors_address_is_believed_only_from_a_trusted_server(): void
+    {
+        Route::get('/__ip', fn () => request()->ip());
+        $ip = fn (string $sender) => $this->call('GET', '/__ip', server: ['REMOTE_ADDR' => $sender, 'HTTP_X_FORWARDED_FOR' => '198.51.100.5'])->getContent();
+
+        config(['app.trusted_proxies' => '127.0.0.1, 203.0.113.9']);
+        $this->assertSame('198.51.100.5', $ip('203.0.113.9'));
+        $this->assertSame('192.0.2.44', $ip('192.0.2.44'));
+
+        config(['app.trusted_proxies' => '*']);
+        $this->assertSame('198.51.100.5', $ip('192.0.2.44'));
     }
 
     public function test_a_dropped_file_is_stored_by_what_it_contains_not_by_its_name(): void

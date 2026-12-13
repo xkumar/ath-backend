@@ -1,5 +1,7 @@
 <?php
 
+use App\Support\FrontendUrl;
+
 return [
 
     /*
@@ -16,7 +18,7 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     // Where the public website lives: used for "live link" previews in the admin.
-    'frontend_url' => \App\Support\FrontendUrl::resolve(env('FRONTEND_URL'), env('APP_URL'), env('APP_ENV')),
+    'frontend_url' => FrontendUrl::resolve(env('FRONTEND_URL'), env('APP_URL'), env('APP_ENV')),
 
     /*
     |--------------------------------------------------------------------------
@@ -54,6 +56,10 @@ return [
     | the application so that it's available within Artisan commands.
     |
     */
+
+    // The servers whose word about a visitor's IP address is believed (comma separated, or * when the API can only be
+    // reached through them): the website's server and any proxy or CDN in front. See App\Http\Middleware\TrustProxies.
+    'trusted_proxies' => env('TRUSTED_PROXIES', '127.0.0.1,::1'),
 
     'url' => env('APP_URL', 'http://localhost'),
 
