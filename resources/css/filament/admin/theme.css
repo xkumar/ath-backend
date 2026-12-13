@@ -469,3 +469,19 @@ button.ath-cal-h { cursor: pointer; }
 
 /* Tile images and photo grids (homepage sections): a small 3:2 preview, like the picture on the website */
 .ath-pick--tile .curator-media-picker li > div.checkered img { width: 120px !important; height: 80px !important; object-fit: cover !important; border-radius: 6px; }
+
+/* the tabs of the image pop-up: Upload files / Media library */
+.ath-panel-tab { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: inherit; opacity: .7; }
+.ath-panel-tab:hover { opacity: 1; background: rgba(128, 128, 128, .15); }
+.ath-panel-tab.is-active { opacity: 1; background: #141414; color: #fff; }
+.dark .ath-panel-tab.is-active { background: #EFBF04; color: #141414; }
+
+/* the Upload files tab of the image pop-up: a big drop area. Its height is a fixed size (not a percentage of itself, which some browsers
+   keep re-measuring), and the files that were chosen are listed under it, one row each with a picture, name and size. */
+.ath-upload-pane { --ath-drop-h: clamp(220px, 38vh, 380px); }
+.ath-upload-pane .filepond--root { margin-bottom: 0; }
+.ath-upload-pane .filepond--drop-label { min-height: var(--ath-drop-h) !important; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(128, 128, 128, .5); border-radius: 16px; transition: background .15s, border-color .15s; }
+.ath-upload-pane .filepond--drop-label label { font-size: 18px; cursor: pointer; }
+.ath-upload-pane .filepond--root[data-hopper-state="drag-over"] .filepond--drop-label,
+.ath-upload-pane .filepond--drop-label:hover { border-color: #EFBF04; background: rgba(239, 191, 4, .08); }
+.ath-upload-pane .filepond--panel-root { background: transparent; }

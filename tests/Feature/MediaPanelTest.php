@@ -57,4 +57,15 @@ class MediaPanelTest extends TestCase
 
         $this->assertSame(['in-blog'], array_column($t->get('files'), 'name'));
     }
+
+    public function test_the_pop_up_has_an_upload_tab_and_a_media_library_tab(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        Filament::setCurrentPanel('admin');
+        $this->media('top', null);
+
+        Livewire::test(MediaPanel::class, ['settings' => $this->settings()])
+            ->assertSet('tab', 'library')
+            ->assertSee('Upload files')->assertSee('Media library');
+    }
 }

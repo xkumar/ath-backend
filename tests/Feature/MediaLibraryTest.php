@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Trip;
 use App\Models\User;
+use App\Support\MediaImporter;
 use Awcodes\Curator\Models\Media;
 use Awcodes\Curator\Resources\Media\Pages\EditMedia;
 use Awcodes\Curator\Resources\Media\Pages\ListMedia;
@@ -11,6 +12,8 @@ use Database\Seeders\ReferenceDataSeeder;
 use Database\Seeders\TestDataSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -96,5 +99,47 @@ class MediaLibraryTest extends TestCase
         $this->assertSame((string) $a->id, $page->get('mountedActions')[0]['context']['recordKey']);
         $page->call('goToMedia', (string) $b->id);                                    // the Next / Previous arrows
         $this->assertSame((string) $b->id, $page->get('mountedActions')[0]['context']['recordKey']);
+    }
+
+    public function test_the_library_grows_with_a_load_more_button_instead_of_page_numbers(): void
+    {
+        $this->seed(ReferenceDataSeeder::class);
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        Filament::setCurrentPanel('admin');
+        Media::query()->delete();
+        foreach (range(1, 30) as $n) {
+            $this->media(['path' => "x/p$n.jpg", 'name' => "p$n", 'title' => "Pic $n"]);
+        }
+
+        $page = Livewire::test(\App\Filament\Curator\ListMedia::class)
+            ->assertSee('Showing 24 of 30')->assertSee('Load more')
+            ->call('loadMore')
+            ->assertSee('Showing 30 of 30')->assertDontSee('Load more');
+
+        $page->set('tableSearch', 'Pic 7')->assertSet('loaded', 24)->assertSee('Showing 3 of 3');
+    }
+
+    public function test_files_dropped_on_the_page_are_saved_in_the_month_folder_and_duplicates_are_skipped(): void
+    {
+        $this->seed(ReferenceDataSeeder::class);
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        Filament::setCurrentPanel('admin');
+        Storage::fake('public');
+        MediaImporter::reset();
+        $before = Media::count();
+
+        $a = UploadedFile::fake()->image('Sunrise View.jpg', 40, 30);
+        $same = UploadedFile::fake()->createWithContent('copy.jpg', file_get_contents($a->getPathname()));
+        $pdf = UploadedFile::fake()->create('notes.exe', 10, 'application/x-msdownload');
+
+        Livewire::test(\App\Filament\Curator\ListMedia::class)
+            ->set('dropped', [$a, $same, $pdf])
+            ->call('saveDropped')
+            ->assertSet('dropped', []);
+
+        $this->assertSame($before + 1, Media::count());
+        $m = Media::where('path', 'like', now()->format('Y/m').'/sunrise-view%')->firstOrFail();
+        Storage::disk('public')->assertExists($m->path);
+        $this->assertSame(40, $m->width);
     }
 }

@@ -5,7 +5,7 @@ return [
     'gateway' => env('PAYMENT_GATEWAY', 'mock'),
     'currency' => 'USD',
     // the shared secret that signs the mock bank's callback
-    'mock_secret' => env('PAYMENT_MOCK_SECRET', 'local-mock-secret'),
+    'mock_secret' => env('PAYMENT_MOCK_SECRET') ?: env('APP_KEY'),
     // a payment still "initiated" is checked with the bank every 5 minutes from this many minutes after it was made ...
     'inquire_after_minutes' => 10,
     // ... until it is this old. If the bank has still not said it is paid, the payment is closed as "Payment not completed" (the customer left).

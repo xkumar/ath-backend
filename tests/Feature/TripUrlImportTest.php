@@ -4,16 +4,28 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Trips\Pages\EditTrip;
 use App\Filament\Resources\Trips\Pages\ListTrips;
+use App\Models\Activity;
+use App\Models\Booking;
 use App\Models\Departure;
+use App\Models\Destination;
+use App\Models\Region;
+use App\Models\Setting;
 use App\Models\Trip;
 use App\Models\User;
+use App\Support\ItineraryNotes;
+use App\Support\MediaImporter;
+use App\Support\TripImport\DaySpecs;
 use App\Support\TripImport\HtmlCleaner;
 use App\Support\TripImport\ImageFetcher;
+use App\Support\TripImport\NoteMarkers;
+use App\Support\TripImport\OldPage;
 use App\Support\TripImport\TripExtractor;
 use App\Support\TripImport\UrlImport;
 use Awcodes\Curator\Models\Media;
 use Database\Seeders\ReferenceDataSeeder;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -31,7 +43,7 @@ class TripUrlImportTest extends TestCase
     {
         parent::setUp();
         Storage::fake('public');
-        \App\Support\MediaImporter::reset();
+        MediaImporter::reset();
         $this->seed(ReferenceDataSeeder::class);
         $this->fakeSite();
     }
@@ -64,7 +76,7 @@ class TripUrlImportTest extends TestCase
     /** A new, empty Http: earlier fakes win over later ones, and the record of the requests starts again. */
     private function freshHttp(array $fakes): void
     {
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::fake($fakes);
     }
 
@@ -164,11 +176,11 @@ class TripUrlImportTest extends TestCase
     /** The notes written in Site settings > Notes (the migrations add these two to a site that has settings already). */
     private function siteNotes(): void
     {
-        \App\Models\Setting::updateOrCreate(['key' => 'site_notes'], ['value' => [
+        Setting::updateOrCreate(['key' => 'site_notes'], ['value' => [
             ['id' => 'helicopter-option', 'title' => 'Helicopter Option', 'style' => 'info', 'icon' => 'heli', 'full' => true, 'text' => '<p>You have the option to book a direct helicopter flight.</p>'],
             ['id' => 'pokhara-road-update', 'title' => 'Pokhara Road Update', 'style' => 'warn', 'icon' => 'info', 'full' => true, 'text' => '<p>Extensive road construction between Kathmandu and Pokhara.</p>'],
         ]]);
-        \App\Support\TripImport\NoteMarkers::reset();
+        NoteMarkers::reset();
     }
 
     public function test_site_notes_are_placed_with_their_markers_where_the_old_page_has_the_same_notice(): void
@@ -187,7 +199,7 @@ class TripUrlImportTest extends TestCase
         $this->assertStringContainsString('Helicopter Option × 2', implode(' | ', $ebc->import_report['check']));
 
         // the marker shows the site note on the trip page
-        $html = \App\Support\ItineraryNotes::expand($days[2]->body);
+        $html = ItineraryNotes::expand($days[2]->body);
         $this->assertStringContainsString('Helicopter Option', $html);
 
         // the road note, on a trip that goes through Pokhara
@@ -204,8 +216,8 @@ class TripUrlImportTest extends TestCase
     public function test_a_site_note_that_is_not_in_settings_leaves_the_old_notice_untouched(): void
     {
         $this->siteNotes();
-        \App\Models\Setting::where('key', 'site_notes')->update(['value' => collect(\App\Support\ItineraryNotes::all())->reject(fn ($n) => $n['id'] === 'helicopter-option')->values()->all()]);
-        \App\Support\TripImport\NoteMarkers::reset();
+        Setting::where('key', 'site_notes')->update(['value' => collect(ItineraryNotes::all())->reject(fn ($n) => $n['id'] === 'helicopter-option')->values()->all()]);
+        NoteMarkers::reset();
 
         $t = $this->import('everest-base-camp-trek');
 
@@ -236,14 +248,14 @@ class TripUrlImportTest extends TestCase
         $this->assertSame('<strong><em>(We have rental sleeping bags available for an additional USD 35)</em></strong>', $bag->description);
 
         // <b> and <i> are bold and italic too
-        $c = new \App\Support\TripImport\HtmlCleaner(new \App\Support\TripImport\OldPage('<div id="x"><p><b>Bold</b> and <i>italic</i> and <span style="font-weight: 400">plain</span></p></div>'));
-        $page = new \App\Support\TripImport\OldPage('<div id="x"><p><b>Bold</b> and <i>italic</i> and <span style="font-weight: 400">plain</span></p></div>');
+        $c = new HtmlCleaner(new OldPage('<div id="x"><p><b>Bold</b> and <i>italic</i> and <span style="font-weight: 400">plain</span></p></div>'));
+        $page = new OldPage('<div id="x"><p><b>Bold</b> and <i>italic</i> and <span style="font-weight: 400">plain</span></p></div>');
         $this->assertSame('<p><strong>Bold</strong> and <em>italic</em> and plain</p>', $c->clean($page->one('#x')));
     }
 
     public function test_day_facts_in_other_forms_are_read(): void
     {
-        $p = fn (array $lines, string $trip = 'Some Trek') => \App\Support\TripImport\DaySpecs::parse(array_map(fn ($l) => ['kind' => $l[0], 'text' => $l[1]], $lines), $trip);
+        $p = fn (array $lines, string $trip = 'Some Trek') => DaySpecs::parse(array_map(fn ($l) => ['kind' => $l[0], 'text' => $l[1]], $lines), $trip);
 
         $r = $p([['altitude', 'Max. Altitude: Marpha (2,670 m), Muktinath (3,760 m), & Lupra Valley (2,740 m)'], ['duration', 'Duration: 4 hours drive (140 km / 87 mi)'], ['overnight', 'Overnight at Hotel Yak & Yeti or a Similar-Class Hotel.'], ['meals', 'Breakfast and farewell dinner included']]);
         $this->assertSame(['Marpha', 'Muktinath', 'Lupra Valley'], array_column($r['altitudes'], 'place'));
@@ -309,7 +321,7 @@ class TripUrlImportTest extends TestCase
         $first->forceDelete();
         $this->freshHttp([]);
         $this->fakeSite();
-        \App\Support\MediaImporter::reset();
+        MediaImporter::reset();
         $second = $this->import('everest-base-camp-trek');
 
         $this->assertSame(0, $this->pictureRequests(), 'a picture was downloaded twice');
@@ -339,7 +351,7 @@ class TripUrlImportTest extends TestCase
         // another address that serves exactly the same file
         $same = file_get_contents(Storage::disk('public')->path($a->path));
         $this->freshHttp(['*photo-b.png' => Http::response($same, 200), '*' => Http::response('', 404)]);
-        \App\Support\MediaImporter::reset();
+        MediaImporter::reset();
         $b = (new ImageFetcher)->media('https://www.acethehimalaya.com/wp-content/uploads/2023/05/photo-b.png');
 
         $this->assertSame($a->id, $b->id);
@@ -350,7 +362,7 @@ class TripUrlImportTest extends TestCase
     public function test_pictures_come_into_the_year_and_month_folder_of_the_old_site(): void
     {
         $m = (new ImageFetcher)->media('https://www.acethehimalaya.com/wp-content/uploads/2022/03/My%20Photo%20(1).JPG');
-        $this->assertSame('2022/03/my-photo-1.jpg', $m->path);
+        $this->assertSame('2022/03/My Photo (1).JPG', $m->path);
     }
 
     public function test_pictures_of_other_sites_and_non_pictures_are_not_taken(): void
@@ -401,7 +413,7 @@ class TripUrlImportTest extends TestCase
     public function test_a_deleted_trip_with_bookings_is_restored_and_keeps_them(): void
     {
         $trip = $this->import('arupokhari-school-volunteer-program');
-        \App\Models\Booking::create([
+        Booking::create([
             'reference' => 'ATH-T1', 'trip_id' => $trip->id, 'provider' => 'hbl', 'pax' => 2, 'lead_name' => 'Anna Keller', 'lead_email' => 'anna@example.com',
             'total_cents' => 305000, 'deposit_cents' => 61000, 'snapshot' => ['trip' => 'x'], 'terms_accepted_at' => now(), 'terms_accepted_ip' => '203.0.113.9',
         ]);
@@ -411,7 +423,7 @@ class TripUrlImportTest extends TestCase
 
         $this->assertSame($trip->id, $again->id);
         $this->assertFalse($again->trashed());
-        $this->assertSame(1, \App\Models\Booking::where('trip_id', $again->id)->count(), 'the booking still belongs to the trip');
+        $this->assertSame(1, Booking::where('trip_id', $again->id)->count(), 'the booking still belongs to the trip');
     }
 
     public function test_only_trip_pages_of_the_current_site_are_accepted(): void
@@ -495,9 +507,9 @@ class TripUrlImportTest extends TestCase
 
     public function test_the_destination_and_activity_chosen_in_the_form_win_over_the_page(): void
     {
-        $dest = \App\Models\Destination::where('name', 'Bhutan')->first();
-        $act = \App\Models\Activity::where('destination_id', $dest->id)->first();
-        $region = \App\Models\Region::first() ?? \App\Models\Region::create(['name' => 'Test Region', 'slug' => 'test-region']);
+        $dest = Destination::where('name', 'Bhutan')->first();
+        $act = Activity::where('destination_id', $dest->id)->first();
+        $region = Region::first() ?? Region::create(['name' => 'Test Region', 'slug' => 'test-region']);
 
         $t = $this->import('everest-base-camp-trek', [$dest->id, $act->id, [$region->id]]);
 
@@ -517,7 +529,7 @@ class TripUrlImportTest extends TestCase
 
     public function test_the_trips_already_on_the_site_do_not_change_and_departures_are_untouched(): void
     {
-        $existing = Trip::create(['title' => 'EBC Trek with Helicopter Return', 'slug' => 'ebc-trek-with-helicopter-return', 'destination_id' => \App\Models\Destination::first()->id, 'duration_days' => 12, 'status' => 'published']);
+        $existing = Trip::create(['title' => 'EBC Trek with Helicopter Return', 'slug' => 'ebc-trek-with-helicopter-return', 'destination_id' => Destination::first()->id, 'duration_days' => 12, 'status' => 'published']);
         $before = $existing->fresh()->toArray();
 
         $t = $this->import('everest-base-camp-trek');
@@ -530,7 +542,7 @@ class TripUrlImportTest extends TestCase
     public function test_the_import_button_creates_the_draft_and_the_review_can_be_closed(): void
     {
         $this->actingAs(User::factory()->create(['role' => 'admin']));
-        \Filament\Facades\Filament::setCurrentPanel('admin');
+        Filament::setCurrentPanel('admin');
 
         Livewire::test(ListTrips::class)
             ->callAction('import-from-site', ['url' => $this->url('arupokhari-school-volunteer-program')])
@@ -567,7 +579,7 @@ class TripUrlImportTest extends TestCase
     public function test_a_wrong_address_is_refused_in_the_form(): void
     {
         $this->actingAs(User::factory()->create(['role' => 'admin']));
-        \Filament\Facades\Filament::setCurrentPanel('admin');
+        Filament::setCurrentPanel('admin');
 
         Livewire::test(ListTrips::class)
             ->callAction('import-from-site', ['url' => 'https://example.com/trip/x/'])

@@ -26,6 +26,10 @@ class MockGateway implements Gateway
 
     public function parseCallback(Request $request): GatewayResult
     {
+        // the fake bank can never confirm a payment on the live site, even if it was left switched on there
+        if (app()->isProduction()) {
+            throw new InvalidCallback('The test payment gateway is off on the live site');
+        }
         $ref = (string) $request->input('reference');
         $status = (string) $request->input('status');
         $amount = (int) $request->input('amount_cents');

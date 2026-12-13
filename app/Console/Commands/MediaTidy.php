@@ -2,8 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Support\FrontendCache;
+use App\Support\OriginalName;
 use Awcodes\Curator\Models\Media;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -76,7 +79,8 @@ class MediaTidy extends Command
             $key = $clean.($ext ? '.'.$ext : '');
             $folder = $dates[$key] ?? ($m->created_at?->format('Y/m') ?? now()->format('Y/m'));
             $path = "$folder/$key";
-            if (strtolower($path) === strtolower($m->path)) {
+            // a picture from the old site keeps the name it had there (see media:restore-names)
+            if (OriginalName::uploadPath((string) $m->source_url) || strtolower($path) === strtolower($m->path)) {
                 continue;
             }
             for ($n = 1; isset($taken[strtolower($path)]) && strtolower($path) !== strtolower($m->path); $n++) {
@@ -119,6 +123,7 @@ class MediaTidy extends Command
             File::ensureDirectoryExists(dirname($disk->path($to)));
             if (! $disk->move($from, $to)) {
                 $this->warn("could not move $from");
+
                 continue;
             }
             try {
@@ -126,6 +131,7 @@ class MediaTidy extends Command
             } catch (\Throwable $e) {
                 $disk->move($to, $from);   // the entry did not take the new path: the file goes back
                 $this->warn("kept $from: ".$e->getMessage());
+
                 continue;
             }
             $renames[$from] = $to;
@@ -145,12 +151,13 @@ class MediaTidy extends Command
                 if ($same = Media::where('content_hash', $hash)->first()) {
                     $renames[$old] = $same->path;   // the library already has this picture: the post uses it
                     $disk->delete($old);
+
                     continue;
                 }
                 $ext = strtolower(pathinfo($old, PATHINFO_EXTENSION));
                 $clean = Str::slug(preg_replace('/-\d+x\d+$/', '', pathinfo($old, PATHINFO_FILENAME))) ?: 'image';
                 $key = $clean.($ext ? '.'.$ext : '');
-                $folder = $dates[$key] ?? ($p->published_at ? \Illuminate\Support\Carbon::parse($p->published_at)->format('Y/m') : now()->format('Y/m'));
+                $folder = $dates[$key] ?? ($p->published_at ? Carbon::parse($p->published_at)->format('Y/m') : now()->format('Y/m'));
                 $to = "$folder/$key";
                 for ($n = 1; $disk->exists($to) || isset($library[$to]); $n++) {
                     $to = "$folder/$clean-$n".($ext ? '.'.$ext : '');
@@ -183,8 +190,8 @@ class MediaTidy extends Command
             }
         }
 
-        \App\Support\FrontendCache::everything();   // the website kept copies with the old picture addresses
-        \App\Support\FrontendCache::flush();
+        FrontendCache::everything();   // the website kept copies with the old picture addresses
+        FrontendCache::flush();
         $this->info('The website was told to refresh its saved copies.');
 
         return self::SUCCESS;

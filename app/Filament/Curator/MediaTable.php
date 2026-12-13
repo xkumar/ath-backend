@@ -31,7 +31,9 @@ class MediaTable extends BaseMediaTable
 
         $table = parent::configure($table)
             ->searchable(['title', 'alt', 'caption', 'description', 'name'])
-            ->defaultPaginationPageOption(24)
+            // no page numbers: the grid grows by a "Load more" button under it, like the WordPress media library
+            ->paginated(false)
+            ->modifyQueryUsing(fn ($query) => $query->limit($livewire->loaded ?? ListMedia::STEP))
             ->selectable($selecting)
             ->toolbarActions([Curator::configureDeleteAction(DeleteBulkAction::make()->authorizeIndividualRecords()->visible($selecting))]);
 
@@ -83,7 +85,6 @@ class MediaTable extends BaseMediaTable
                         ]),
                     ])->columnSpan(['lg' => 2]),
                 ]),
-            ])
-;
+            ]);
     }
 }

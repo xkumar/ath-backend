@@ -3,6 +3,7 @@
 namespace App\Support\TripImport;
 
 use App\Support\MediaImporter;
+use App\Support\OriginalName;
 use Awcodes\Curator\Models\Media;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -26,24 +27,32 @@ final class ImageFetcher
 
     private const EXT = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'pdf'];
 
-    /** Folder and name the old site's address gets here: "/uploads/2023/05/My Photo.JPG" -> "2023/05/my-photo.jpg". */
+    /** Folder and name the old site's address gets here, the name unchanged: "/uploads/2023/05/My_Photo.JPG" -> "2023/05/My_Photo.JPG". */
     public static function targetPath(string $url): ?string
     {
-        $file = basename((string) parse_url($url, PHP_URL_PATH));
-        $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-        if ($file === '' || ! in_array($ext, self::EXT, true)) {
+        $file = OriginalName::fromUrl($url);
+        if ($file === null || ! in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), self::EXT, true)) {
             return null;
         }
-        $stem = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower(pathinfo(urldecode($file), PATHINFO_FILENAME))), '-') ?: 'image';
         $folder = preg_match('~/uploads/(\d{4})/(\d{2})/~', $url, $m) ? "{$m[1]}/{$m[2]}" : now()->format('Y/m');
 
-        return "{$folder}/{$stem}.{$ext}";
+        return "{$folder}/{$file}";
     }
 
     /** Only the old site's own pictures are downloaded. */
     public static function allowed(string $url): bool
     {
         return (bool) preg_match('~^https?://(?:[a-z0-9-]+\.)*acethehimalaya\.com(?::\d+)?/~i', $url);
+    }
+
+    /** Request options that also refuse a redirect which leads away from the old site. */
+    public static function redirects(): array
+    {
+        return ['allow_redirects' => ['max' => 3, 'on_redirect' => function ($request, $response, $uri): void {
+            if (! self::allowed((string) $uri)) {
+                throw new \RuntimeException('Redirected away from the old site.');
+            }
+        }]];
     }
 
     /** The library entry for a picture address of the old site (downloaded only if it is not in the library yet); null when there is none. */
@@ -108,7 +117,7 @@ final class ImageFetcher
             return null;
         }
         try {
-            $res = Http::timeout(60)->withUserAgent('Mozilla/5.0 (Ace the Himalaya trip import)')->get($url);
+            $res = Http::timeout(60)->withUserAgent('Mozilla/5.0 (Ace the Himalaya trip import)')->withOptions(self::redirects())->get($url);
         } catch (\Throwable) {
             return null;
         }

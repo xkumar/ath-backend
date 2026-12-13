@@ -51,11 +51,10 @@
         @endif
         <tr><td style="height:16px;font-size:0;line-height:0">&nbsp;</td></tr>
         <tr><td class="em-foot" style="background:#050505;padding:28px;{{ $font }};font-size:13px;line-height:22px;color:#d8d8d2;text-align:center">
-            @if ($footer['address'] || count($footer['landlines']) || count($footer['sos']))
+            @if ($footer['address'] || count($footer['landlines']))
                 <div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:4px">Head Office</div>
                 @if ($footer['address']){!! nl2br(e($footer['address'])) !!}<br>@endif
-                @if (count($footer['landlines']))Tel: {{ implode(', ', $footer['landlines']) }}<br>@endif
-                @if (count($footer['sos']))Emergency SOS: {{ implode(' and ', $footer['sos']) }} (24/7)@endif
+                @if (count($footer['landlines']))Tel: {{ implode(', ', $footer['landlines']) }}@endif
             @endif
             @if (count($footer['team']))
                 <div style="height:1px;background:#2a2a28;margin:18px 0"></div>

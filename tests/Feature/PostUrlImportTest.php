@@ -4,15 +4,22 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
+use App\Models\Activity;
 use App\Models\Author;
+use App\Models\Destination;
 use App\Models\Post;
 use App\Models\PostCategory;
+use App\Models\Slug;
 use App\Models\User;
+use App\Support\MediaImporter;
 use App\Support\PostBody;
 use App\Support\PostImport\PostExtractor;
 use App\Support\PostImport\PostUrlImport;
+use App\Support\TripImport\ImageFetcher;
 use Awcodes\Curator\Models\Media;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -31,7 +38,7 @@ class PostUrlImportTest extends TestCase
     {
         parent::setUp();
         Storage::fake('public');
-        \App\Support\MediaImporter::reset();
+        MediaImporter::reset();
         $this->fakeSite();
     }
 
@@ -57,7 +64,7 @@ class PostUrlImportTest extends TestCase
             return Http::response(ob_get_clean(), 200, ['Content-Type' => 'image/png']);
         };
         $map['*'] = Http::response('', 404);
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::fake($map);
     }
 
@@ -121,7 +128,7 @@ class PostUrlImportTest extends TestCase
         // each picture is in the media library, its address is the library's, and the caption is in the same paragraph (<p><img>Caption</p>)
         $this->assertSame(0, preg_match('~<img[^>]+src="https?://~', $body), 'a picture still points at the old site');
         $this->assertSame(0, preg_match('~wp-content|data-src|ewww|wp-caption|<figure|<figcaption~', $body));
-        $this->assertGreaterThanOrEqual(4, preg_match_all('~<p><img src="/storage/\d{4}/\d{2}/[a-z0-9-]+\.jpg" alt="[^"]*"[^>]*>[^<]+</p>~', $body));
+        $this->assertGreaterThanOrEqual(4, preg_match_all('~<p><img src="/storage/\d{4}/\d{2}/[A-Za-z0-9_-]+\.jpg" alt="[^"]*"[^>]*>[^<]+</p>~', $body));
         $this->assertMatchesRegularExpression('~<p><img src="/storage/2026/03/happy-trekker-at-everest-base-camp\.jpg" alt="Trekker at Everest Base Camp" width="1200" height="900">Trekker at Everest Base Camp</p>~', $body);
         $this->assertDoesNotMatchRegularExpression('~\sclass=|\sstyle=|\sid=~', $body);
 
@@ -143,7 +150,7 @@ class PostUrlImportTest extends TestCase
         $this->assertMatchesRegularExpression('~<a href="https://www\.sciencedirect\.com/[^"]+" rel="noopener">~', $post->body);   // other sites stay, opened safely
         $this->assertContains('/dingboche/', $post->import_report['internal_links']);
         // a PDF in the old site's uploads is brought into the library and linked there
-        $this->assertMatchesRegularExpression('~<a href="/storage/\d{4}/\d{2}/everest-base-camp-trek-training-plan\.pdf"~', $post->body);
+        $this->assertMatchesRegularExpression('~<a href="/storage/\d{4}/\d{2}/Everest_Base_Camp_Trek_Training_Plan\.pdf"~', $post->body);
     }
 
     public function test_a_video_becomes_a_link_and_tables_and_word_leftovers_are_cleaned(): void
@@ -190,7 +197,7 @@ class PostUrlImportTest extends TestCase
 
         $first->forceDelete();
         $this->fakeSite();   // the record of requests starts again
-        \App\Support\MediaImporter::reset();
+        MediaImporter::reset();
         $second = $this->import('training-plan-for-everest-base-camp-trek');
 
         $this->assertSame(0, $this->pictureRequests(), 'a picture was downloaded twice');
@@ -222,16 +229,16 @@ class PostUrlImportTest extends TestCase
 
     public function test_a_picture_written_with_the_old_staging_address_is_taken_from_the_live_site(): void
     {
-        $m = (new \App\Support\TripImport\ImageFetcher)->media('https://ath.genesiswtech.com/wp-content/uploads/2022/08/Day-6-1-PooonHill.jpg', 'Poon Hill');
+        $m = (new ImageFetcher)->media('https://ath.genesiswtech.com/wp-content/uploads/2022/08/Day-6-1-PooonHill.jpg', 'Poon Hill');
 
-        $this->assertSame('2022/08/day-6-1-pooonhill.jpg', $m->path);
-        $this->assertNull((new \App\Support\TripImport\ImageFetcher)->media('https://example.com/wp-content-not/x.jpg'));   // other sites are still not taken
+        $this->assertSame('2022/08/Day-6-1-PooonHill.jpg', $m->path);
+        $this->assertNull((new ImageFetcher)->media('https://example.com/wp-content-not/x.jpg'));   // other sites are still not taken
     }
 
     public function test_an_address_used_by_another_page_cannot_become_a_post(): void
     {
-        \App\Models\Activity::create(['name' => 'Trekking in Nepal', 'slug' => 'trekking-in-nepal', 'destination_id' => \App\Models\Destination::create(['name' => 'Nepal', 'slug' => 'nepal'])->id, 'is_active' => true]);
-        \App\Models\Slug::updateOrCreate(['slug' => 'trekking-in-nepal'], ['type' => 'activity', 'target_id' => 1]);
+        Activity::create(['name' => 'Trekking in Nepal', 'slug' => 'trekking-in-nepal', 'destination_id' => Destination::create(['name' => 'Nepal', 'slug' => 'nepal'])->id, 'is_active' => true]);
+        Slug::updateOrCreate(['slug' => 'trekking-in-nepal'], ['type' => 'activity', 'target_id' => 1]);
 
         try {
             $this->import('trekking-in-nepal');
@@ -277,7 +284,7 @@ class PostUrlImportTest extends TestCase
     {
         $sujan = $this->sujan();
         $this->actingAs(User::factory()->create(['role' => 'admin']));
-        \Filament\Facades\Filament::setCurrentPanel('admin');
+        Filament::setCurrentPanel('admin');
 
         Livewire::test(ListPosts::class)
             ->mountAction('import-from-site')->assertActionDataSet(['author_id' => $sujan->id])   // Sujan Khatry is preselected
@@ -310,7 +317,7 @@ class PostUrlImportTest extends TestCase
         $this->sujan();
         $post = $this->import('training-plan-for-everest-base-camp-trek');
         $this->actingAs(User::factory()->create(['role' => 'admin']));
-        \Filament\Facades\Filament::setCurrentPanel('admin');
+        Filament::setCurrentPanel('admin');
 
         Livewire::test(EditPost::class, ['record' => $post->id])->assertSuccessful()->assertFormSet(['title' => 'Training Plan for Everest Base Camp Trek']);
     }

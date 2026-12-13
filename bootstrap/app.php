@@ -5,6 +5,7 @@ if ((int) ini_get('memory_limit') !== -1 && (int) ini_get('memory_limit') < 512)
     ini_set('memory_limit', '512M');
 }
 
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // all when the API can only be reached through them). Without this every visitor shares one address: the rate
         // limits (forms, checkout, PDF downloads) and the IP shown in the emails would be the website's, not the visitor's.
         $middleware->trustProxies(at: array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXIES', '127.0.0.1,::1')))));
+        $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

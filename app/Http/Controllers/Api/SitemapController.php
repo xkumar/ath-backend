@@ -39,7 +39,7 @@ class SitemapController extends Controller
 
         return match ($type) {
             'page' => collect([$this->row('/', null), $this->row('/site-map/', null)])->merge(Page::published()->get(['slug', 'updated_at'])->map(fn ($p) => $this->row('/'.$p->slug.'/', $p->updated_at))),
-            'trip' => Trip::published()->get(['slug', 'updated_at'])->map(fn ($t) => $this->row('/trip/'.$t->slug.'/', $t->updated_at)),
+            'trip' => Trip::published()->get(['slug', 'updated_at', 'seo'])->reject(fn ($t) => ! empty($t->seo['noindex']))->map(fn ($t) => $this->row('/trip/'.$t->slug.'/', $t->updated_at)),
             'destination' => Destination::where('is_active', true)->get(['slug', 'updated_at'])->map(fn ($d) => $this->row('/'.$d->slug.'/', $d->updated_at)),
             'activity' => Activity::where('is_active', true)->get(['slug', 'updated_at'])->map(fn ($a) => $this->row('/'.$a->slug.'/', $a->updated_at)),
             'region' => Region::get(['slug', 'updated_at'])->map(fn ($r) => $this->row('/'.$r->slug.'/', $r->updated_at)),
@@ -110,7 +110,7 @@ class SitemapController extends Controller
     {
         $one = fn ($path, $media) => ['path' => $path, 'images' => array_values(array_filter([$this->picture($media)]))];
         $rows = match ($type) {
-            'trip' => Trip::published()->with(['cardImage', 'galleryMedia'])->get()->map(fn ($t) => ['path' => '/trip/'.$t->slug.'/', 'images' => collect([$t->cardImage])->merge($t->galleryMedia)->map(fn ($m) => $this->picture($m))->filter()->unique('path')->values()->all()]),
+            'trip' => Trip::published()->with(['cardImage', 'galleryMedia'])->get()->reject(fn ($t) => ! empty($t->seo['noindex']))->map(fn ($t) => ['path' => '/trip/'.$t->slug.'/', 'images' => collect([$t->cardImage])->merge($t->galleryMedia)->map(fn ($m) => $this->picture($m))->filter()->unique('path')->values()->all()]),
             'post' => Post::where('status', 'published')->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()))->with('featuredMedia')->get()->map(fn ($p) => $one('/'.$p->slug.'/', $p->featuredMedia)),
             'destination' => collect()
                 ->merge(Destination::where('is_active', true)->with('heroMedia')->get()->map(fn ($d) => $one('/'.$d->slug.'/', $d->heroMedia)))
