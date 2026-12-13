@@ -185,17 +185,23 @@ class BookingMerge
         $rows[] = ['Trip total', self::money($b->total_cents)];
         $rows[] = ['Deposit ('.rtrim(rtrim(number_format((float) ($s['deposit_percent'] ?? 0), 2), '0'), '.').'%)', self::money($p->amount_cents)];
         $rows[] = ['Card processing fee ('.rtrim(rtrim(number_format((float) ($s['fee_percent'] ?? 0), 2), '0'), '.').'%)', self::money($p->fee_cents)];
-        $rows[] = ['Charged to the card', self::money($p->total_cents)];
+        $rows[] = [self::charged($p) ? 'Charged to the card' : 'Card total (not charged)', self::money($p->total_cents)];
         $rows[] = ['Balance still due', self::money(max(0, $b->total_cents - $b->paid_cents))];
 
         return self::table($rows);
+    }
+
+    /** Whether the money was really taken from the card (a refunded payment was taken too, then given back). */
+    private static function charged(Payment $p): bool
+    {
+        return in_array($p->status, ['captured', 'refunded'], true);
     }
 
     public static function paymentDetails(Payment $p): string
     {
         return self::table([
             ['Payment reference', $p->reference], ['Bank reference', $p->provider_ref], ['Paid with', $p->provider === 'hbl' ? 'Card, via Himalayan Bank' : ucfirst($p->provider)],
-            ['Status', Options::PAYMENT_STATUS[$p->status] ?? $p->status], ['Amount charged', self::money($p->total_cents)], ['Paid on', $p->paid_at?->format('M j, Y H:i')],
+            ['Status', Options::PAYMENT_STATUS[$p->status] ?? $p->status], [self::charged($p) ? 'Amount charged' : 'Amount attempted (not charged)', self::money($p->total_cents)], ['Paid on', $p->paid_at?->format('M j, Y H:i')],
             ['Reason it failed', $p->failure_reason],
         ]);
     }

@@ -105,7 +105,7 @@ class EmailDefaults
                 '{travelers_masked}' => 'The same with passport numbers partly hidden',
                 '{addons}' => 'Chosen extras',
                 '{price_breakdown}' => 'Price per person, extras, discount, total, deposit, fee, balance',
-                '{payment_details}' => 'Payment reference, bank reference, amount charged, date',
+                '{payment_details}' => 'Payment reference, bank reference, status, amount, date',
             ],
             'Buttons' => [
                 '{booking_button}' => 'Gold button to the booking in the dashboard (for your team)',
@@ -115,7 +115,7 @@ class EmailDefaults
             'Single values' => [
                 '{booking_reference}' => 'ATH-XXXXXX', '{payment_reference}' => 'PAY-...', '{lead_name}' => '', '{first_name}' => '', '{email}' => 'Lead traveler email',
                 '{phone}' => '', '{nationality}' => 'Lead traveler nationality', '{trip}' => 'Trip name', '{dates}' => 'Mar 1, 2027 to Mar 14, 2027', '{start_date}' => '', '{end_date}' => '',
-                '{pax}' => 'Number of travelers', '{total}' => 'Trip total', '{deposit}' => 'Deposit', '{fee}' => 'Card processing fee', '{paid}' => 'Charged to the card',
+                '{pax}' => 'Number of travelers', '{total}' => 'Trip total', '{deposit}' => 'Deposit', '{fee}' => 'Card processing fee', '{paid}' => 'Card total (amount plus card fee)',
                 '{balance}' => 'Balance still due', '{promo_code}' => '', '{source}' => 'How they found us', '{notes}' => 'Notes from the traveler', '{failure_reason}' => 'Why the payment failed',
                 '{purpose}' => 'What the payment is for', '{amount}' => 'The amount before the card fee', '{remarks}' => 'Remarks of the payer (payment page only)',
                 '{booking_url}' => 'Dashboard link', '{trip_url}' => 'Trip page link', '{admin_email}' => 'Team address from Ace settings', '{site_name}' => '',

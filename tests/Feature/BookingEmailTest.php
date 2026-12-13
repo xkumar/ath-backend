@@ -14,6 +14,7 @@ use App\Models\PriceTier;
 use App\Models\Setting;
 use App\Models\Trip;
 use App\Models\User;
+use App\Payments\BookingMerge;
 use App\Payments\MockGateway;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -156,6 +157,24 @@ class BookingEmailTest extends TestCase
             $this->assertNotNull($staff);
             $this->assertStringContainsString('Follow up needed', $staff->subject);
             $this->assertStringContainsString($p->booking->reference, $staff->body_html);
+        }
+    }
+
+    public function test_the_amount_is_only_called_charged_when_the_money_was_taken(): void
+    {
+        $p = $this->book();
+        $p->update(['status' => 'failed']);
+        $html = BookingMerge::paymentDetails($p).BookingMerge::priceBreakdown($p);
+        $this->assertStringContainsString('Amount attempted (not charged)', $html);
+        $this->assertStringContainsString('Card total (not charged)', $html);
+        $this->assertStringNotContainsString('Amount charged', $html);
+        $this->assertStringNotContainsString('Charged to the card', $html);
+
+        foreach (['captured', 'refunded'] as $status) {
+            $p->update(['status' => $status]);
+            $html = BookingMerge::paymentDetails($p).BookingMerge::priceBreakdown($p);
+            $this->assertStringContainsString('Amount charged', $html);
+            $this->assertStringContainsString('Charged to the card', $html);
         }
     }
 
