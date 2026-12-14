@@ -103,7 +103,7 @@ class AboutTemplate extends PageTemplate
             ])->columnSpanFull(),
 
             Section::make('Why travel with us')->collapsible()->collapsed()->schema([
-                Placeholder::make('why_note')->label('')->content('This section shows the "Why choose Ace" points of the home page (Website > Homepage sections > Why Ace). Change them there; nothing is entered here.'),
+                Placeholder::make('why_note')->label('')->content('This section shows the "Why choose Ace" points and the link of the home page (Website > Homepage sections > Why Ace). Change them there; nothing is entered here.'),
             ])->columnSpanFull(),
 
             Section::make('Responsible travel')->columns(2)->collapsible()->collapsed()->schema([
@@ -185,7 +185,8 @@ class AboutTemplate extends PageTemplate
                 $d = \App\Models\HomepageSection::where('type', 'why_ace')->where('is_active', true)->value('data') ?: [];
                 $points = collect($d['points'] ?? [])->filter(fn ($p) => filled($p['title'] ?? null))->map(fn ($p) => ['title' => $p['title'], 'text' => $p['text'] ?? '', 'icon' => $p['icon'] ?? null])->values()->all();
 
-                return $points ? ['eyebrow' => $d['eyebrow'] ?? 'Why Ace?', 'heading' => $d['heading'] ?? 'Why choose Ace the Himalaya', 'intro' => $d['intro'] ?? null, 'points' => $points] : null;
+                return $points ? ['eyebrow' => $d['eyebrow'] ?? 'Why Ace?', 'heading' => $d['heading'] ?? 'Why choose Ace the Himalaya', 'intro' => $d['intro'] ?? null, 'points' => $points,
+                    'link_label' => ($d['link_label'] ?? null) ?: null, 'link_url' => ($d['link_url'] ?? null) ?: null] : null;
             })(),
             'award_images' => collect($s['award_photos'] ?? [])->map(fn ($a) => ['image' => $img($a['photo'] ?? null)])->filter(fn ($a) => $a['image'])->values()->all(),
         ];

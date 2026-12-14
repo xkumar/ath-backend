@@ -28,6 +28,7 @@ class PageForm
             Section::make('Search engines')->collapsed()->columns(1)->schema([
                 \App\Filament\Support\Seo::title('seo.title'),
                 \App\Filament\Support\Seo::description('seo.description', 2),
+                \Filament\Forms\Components\Toggle::make('seo.noindex')->label('Hide from search engines'),
             ]),
         ]);
     }

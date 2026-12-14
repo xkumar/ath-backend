@@ -38,7 +38,7 @@ class SitemapController extends Controller
         $posts = fn () => Post::where('status', 'published')->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
 
         return match ($type) {
-            'page' => collect([$this->row('/', null), $this->row('/site-map/', null)])->merge(Page::published()->get(['slug', 'updated_at'])->map(fn ($p) => $this->row('/'.$p->slug.'/', $p->updated_at))),
+            'page' => collect([$this->row('/', null), $this->row('/site-map/', null)])->merge(Page::published()->get(['slug', 'updated_at', 'seo'])->reject(fn ($p) => ! empty($p->seo['noindex']))->map(fn ($p) => $this->row('/'.$p->slug.'/', $p->updated_at))),
             'trip' => Trip::published()->get(['slug', 'updated_at', 'seo'])->reject(fn ($t) => ! empty($t->seo['noindex']))->map(fn ($t) => $this->row('/trip/'.$t->slug.'/', $t->updated_at)),
             'destination' => Destination::where('is_active', true)->get(['slug', 'updated_at'])->map(fn ($d) => $this->row('/'.$d->slug.'/', $d->updated_at)),
             'activity' => Activity::where('is_active', true)->get(['slug', 'updated_at'])->map(fn ($a) => $this->row('/'.$a->slug.'/', $a->updated_at)),

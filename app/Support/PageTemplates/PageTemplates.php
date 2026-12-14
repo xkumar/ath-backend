@@ -25,6 +25,7 @@ class PageTemplates
         'reviews' => ReviewsTemplate::class,
         'newsletter' => NewsletterTemplate::class,
         'find-trips' => FindTripsTemplate::class,
+        'ad-landing' => AdLandingTemplate::class,
     ];
 
     public static function options(): array
