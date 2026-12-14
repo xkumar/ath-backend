@@ -42,7 +42,9 @@ class FormSubmissionInfolist
             Section::make('Technical details')->collapsed()->columns(2)->schema([
                 TextEntry::make('ip')->label('IP address')->placeholder('—'),
                 TextEntry::make('source_url')->label('Sent from page')->url(fn ($state) => $state, shouldOpenInNewTab: true)->placeholder('—'),
-                TextEntry::make('user_agent')->label('Browser')->placeholder('—')->columnSpanFull(),
+                TextEntry::make('user_agent')->label('Browser')->placeholder('—')->columnSpanFull()
+                    ->formatStateUsing(fn (?string $state) => \App\Support\BrowserName::describe($state))
+                    ->tooltip(fn (?string $state) => $state),   // the full text, for when it matters
             ]),
         ]);
     }
