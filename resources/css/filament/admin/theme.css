@@ -466,7 +466,7 @@ button.ath-cal-h { cursor: pointer; }
 .dark .ath-title { color: #fff; }
 .ath-title:hover { text-decoration: underline; }
 .ath-title-links { display: flex; gap: 1rem; align-items: center; }
-.ath-title-cell--hover .ath-title { font-weight: 700; }
+.ath-title-cell--hover .ath-title { font-weight: 600; }
 /* Hidden only where there is a pointer to hover with. The title then sits in the middle of the row, level with the checkbox,
    and the links appear in the space under it, so nothing moves. Tabbing to a link shows them too. */
 @media (hover: hover) {
