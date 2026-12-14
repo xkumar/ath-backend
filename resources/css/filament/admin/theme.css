@@ -466,6 +466,14 @@ button.ath-cal-h { cursor: pointer; }
 .dark .ath-title { color: #fff; }
 .ath-title:hover { text-decoration: underline; }
 .ath-title-links { display: flex; gap: 1rem; align-items: center; }
+.ath-title-cell--hover .ath-title { font-weight: 700; }
+/* Hidden only where there is a pointer to hover with. The title then sits in the middle of the row, level with the checkbox,
+   and the links appear in the space under it, so nothing moves. Tabbing to a link shows them too. */
+@media (hover: hover) {
+    .ath-title-cell--hover { position: relative; padding-block: 1.625rem; }
+    .ath-title-cell--hover .ath-title-links { position: absolute; left: 0.75rem; bottom: 0.25rem; opacity: 0; }
+    .fi-ta-row:hover .ath-title-links, .ath-title-cell--hover:focus-within .ath-title-links { opacity: 1; }
+}
 
 /* Tile images and photo grids (homepage sections): a small 3:2 preview, like the picture on the website */
 .ath-pick--tile .curator-media-picker li > div.checkered img { width: 120px !important; height: 80px !important; object-fit: cover !important; border-radius: 6px; }
