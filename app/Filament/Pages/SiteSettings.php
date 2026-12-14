@@ -256,6 +256,15 @@ class SiteSettings extends Page
                             ]),
                     ]),
                 ]),
+                // admins only: whatever the tag loads runs on every page of the website, the payment page included
+                Tab::make('Tracking')->id('tracking')->icon(Heroicon::OutlinedChartBar)->visible(fn () => auth()->user()?->role === 'admin')->schema([
+                    Section::make('Google Tag Manager')->description('Add Google Analytics, Google Ads and other tags inside Tag Manager. Only give people you trust access to that Tag Manager account: what they add there runs on this website.')->schema([
+                        TextInput::make('gtm_id')->label('Google Tag Manager ID')->placeholder('GTM-ABC1234')->maxLength(20)
+                            ->regex('/^GTM-[A-Z0-9]{4,12}$/i')->validationMessages(['regex' => 'This is not a Tag Manager ID. It starts with GTM- followed by letters and numbers.'])
+                            ->dehydrateStateUsing(fn (?string $state) => filled($state) ? strtoupper(trim($state)) : null)
+                            ->helperText('Only the ID, not the whole code. Leave empty to turn tracking off. Do not fill it in on a test copy of the website, or test visits end up in your reports.'),
+                    ]),
+                ]),
                 Tab::make('SEO')->id('seo')->icon(Heroicon::OutlinedMagnifyingGlass)->schema([
                     Section::make('Homepage: search engines')->description('How the home page appears in Google and when it is shared. Left empty, the standard title and description are used.')->columns(1)->schema([
                         \App\Filament\Support\Seo::title('home_seo_title')->placeholder('Ace the Himalaya | Trekking in Nepal, Bhutan and Tibet')->helperText('About 50 to 60 characters is best.'),

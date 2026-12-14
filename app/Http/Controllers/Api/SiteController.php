@@ -26,6 +26,7 @@ class SiteController extends Controller
         return response()->json(['data' => [
             'offer' => $offer ? ['id' => $offer->id, 'text' => $offer->banner_text ?: $offer->title, 'ends_at' => $offer->ends_at->toIso8601String(), 'url' => $offer->banner_url ?: '/offers/'] : null,
             'logo' => $media($get('site_logo'), 'Ace the Himalaya'),
+            'gtm_id' => preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) $get('gtm_id')) ? $get('gtm_id') : null,
             'experts' => collect($get('ace_experts', []))->map(function ($e) use ($dial, $countries, $media, $digits) {
                 $number = trim(($dial[$e['phone_country'] ?? 'NP'] ?? '').' '.($e['phone'] ?? ''));
 
