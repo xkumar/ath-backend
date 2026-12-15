@@ -217,7 +217,8 @@ class PostBody
                 continue;
             }
             $a->setAttribute('target', '_blank');
-            $a->setAttribute('rel', 'noopener');
+            // a link marked "No follow" in the editor keeps that
+            $a->setAttribute('rel', in_array('nofollow', preg_split('/\s+/', strtolower($a->getAttribute('rel'))), true) ? 'noopener nofollow' : 'noopener');
         }
         foreach ($xp->query('.//table', $root) as $t) {   // a wide table scrolls inside its own box
             $wrap = $doc->createElement('div');

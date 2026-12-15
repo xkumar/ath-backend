@@ -47,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->booted(fn() => \Livewire\Livewire::component('curator-panel', \App\Filament\Curator\MediaPanel::class));
 
         // Every rich text editor keeps its toolbar in view (under the top bar) while you scroll through a long text.
-        \Filament\Forms\Components\RichEditor::configureUsing(fn(\Filament\Forms\Components\RichEditor $editor) => $editor->stickyToolbar());
+        \Filament\Forms\Components\RichEditor::configureUsing(fn(\Filament\Forms\Components\RichEditor $editor) => $editor->stickyToolbar()->plugins([new \App\Support\Editor\NofollowLinkPlugin]));
 
         // Checkout: a handful of attempts per address, so nobody can fill the bookings list with junk.
         RateLimiter::for('checkout', fn(Request $r) => Limit::perMinutes(10, 8)->by($r->ip()));
