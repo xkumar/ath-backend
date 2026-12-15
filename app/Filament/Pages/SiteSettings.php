@@ -112,7 +112,7 @@ class SiteSettings extends Page
                     ]),
                 ]),
                 Tab::make('Reviews & awards')->id('reviews')->icon(Heroicon::OutlinedStar)->schema([
-                    Section::make('Review counts')->description('Entered by hand. The Tripadvisor and Google counts also show under each trip title.')->schema([
+                    Section::make('Review counts')->description('Entered by hand. The Tripadvisor and Google counts also show under each trip title. Type {total-reviews} in any text of the home, trip, About us, blog or other pages to show the total of the four counts, rounded down to a hundred (4,827 shows as 4,800).')->schema([
                         ...collect(['tripadvisor' => 'Tripadvisor', 'google' => 'Google', 'trustpilot' => 'Trustpilot', 'exped' => 'Exped'])->map(
                             fn ($label, $key) => Grid::make(['default' => 1, 'md' => 2])->schema([
                                 TextInput::make("{$key}_review_count")->label("{$label} review count")->numeric()->minValue(0),
@@ -300,6 +300,7 @@ class SiteSettings extends Page
 
     public function save(): void
     {
+        $countsBefore = \App\Support\ReviewTotal::text();
         foreach ($this->form->getState() as $key => $value) {
             if ($key === 'suffix_help') {
                 continue;
@@ -313,6 +314,9 @@ class SiteSettings extends Page
         \App\Support\FrontendCache::home();
         \App\Support\FrontendCache::site();
         \App\Support\FrontendCache::allTrips();   // review counts and other settings appear on every trip page
+        if (\App\Support\ReviewTotal::text() !== $countsBefore) {
+            \App\Support\FrontendCache::content();   // {total-reviews} can be in any text of any page, so every page is refreshed
+        }
         Notification::make()->title('Settings saved')->success()->send();
     }
 

@@ -92,11 +92,8 @@ class ReviewsTemplate extends PageTemplate
             'id' => $k, 'count' => ($n = (int) ($s["{$k}_review_count"] ?? 0)) ?: null, 'url' => ($s["{$k}_url"] ?? null) ?: null,
         ]);
         $page_s = (array) ($page->sections ?? []);
-        // {total-reviews}: the total of the four counts in Site settings, rounded down to a hundred, whether or not a site is shown on the page
-        $total = (int) collect(array_keys(self::SITES))->sum(fn ($k) => (int) ($s["{$k}_review_count"] ?? 0));
-        $totalText = $total >= 100 ? number_format((int) (floor($total / 100) * 100)) : ($total ? (string) $total : '');
-        // with no review counts entered yet, "more than {total-reviews}" is left out instead of leaving a gap
-        $fill = fn (?string $t) => $t === null ? null : trim(preg_replace('/\s+/', ' ', $totalText !== '' ? str_replace('{total-reviews}', $totalText, $t) : str_replace('{total-reviews}', '', preg_replace('/\s*more than\s*\{total-reviews\}\s*/i', ' ', $t))));
+        $totalText = \App\Support\ReviewTotal::text();   // {total-reviews}, also filled in on every other page by the API
+        $fill = fn (?string $t) => $t === null ? null : trim(preg_replace('/\s+/', ' ', \App\Support\ReviewTotal::fill($t, $totalText)));
 
         $reviews = Review::query()->when($hidden, fn ($q) => $q->whereNotIn('source', $hidden))->orderByDesc('is_featured')->orderByRaw('reviewed_at is null')->orderByDesc('reviewed_at')->orderBy('sort')->orderByDesc('id')->limit(300)->get()
             ->map(fn ($r) => [
