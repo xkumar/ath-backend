@@ -35,7 +35,7 @@ class SitemapIndexTest extends TestCase
         $this->assertFalse($pages->contains(fn ($e) => str_starts_with($e['path'], '/trip/')));
 
         $flat = collect($this->getJson('/api/sitemap')->assertOk()->json('data'))->pluck('path');
-        $all = collect(['page', 'trip', 'destination', 'activity', 'region', 'post', 'team'])->flatMap(fn ($t) => collect($this->getJson("/api/sitemap/{$t}")->json('data'))->pluck('path'));
+        $all = collect(['page', 'trip', 'destination', 'activity', 'region', 'post', 'category', 'team'])->flatMap(fn ($t) => collect($this->getJson("/api/sitemap/{$t}")->json('data'))->pluck('path'));
         $this->assertEqualsCanonicalizing($flat->all(), $all->all());   // nothing is lost or listed twice by splitting
         $this->assertSame($flat->count(), $flat->unique()->count());
     }

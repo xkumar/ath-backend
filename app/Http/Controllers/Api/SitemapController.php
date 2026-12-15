@@ -16,13 +16,13 @@ use Illuminate\Support\Collection;
 
 /**
  * Every public address with its last change, for the frontend's sitemap.xml.
- * The sitemap is an index of smaller ones, one for each kind of page (pages, trips, destinations...) and one for the
+ * The sitemap is an index of smaller ones, one for each kind of page (pages, trips, destinations, blog posts, blog categories...) and one for the
  * pictures of each kind (an image sitemap), like the big travel sites do. The frontend turns these lists into XML.
  */
 class SitemapController extends Controller
 {
     /** The kinds of page, in the order the index lists them. */
-    public const TYPES = ['page', 'trip', 'destination', 'activity', 'region', 'post', 'team'];
+    public const TYPES = ['page', 'trip', 'destination', 'activity', 'region', 'post', 'category', 'team'];
 
     /** The picture sitemaps and the kind of page whose pictures each one holds. */
     public const IMAGE_TYPES = ['images-trips' => 'trip', 'images-posts' => 'post', 'images-destinations' => 'destination', 'images-team' => 'team'];
@@ -44,10 +44,10 @@ class SitemapController extends Controller
             'activity' => Activity::where('is_active', true)->get(['slug', 'updated_at'])->map(fn ($a) => $this->row('/'.$a->slug.'/', $a->updated_at)),
             'region' => Region::get(['slug', 'updated_at'])->map(fn ($r) => $this->row('/'.$r->slug.'/', $r->updated_at)),
             'team' => TeamMember::where('is_active', true)->get(['slug', 'updated_at'])->map(fn ($t) => $this->row('/team/'.$t->slug.'/', $t->updated_at)),
-            'post' => PostCategory::where('has_page', true)->get(['id', 'slug', 'updated_at', 'seo'])
+            'post' => $posts()->get(['slug', 'updated_at'])->map(fn ($p) => $this->row('/'.$p->slug.'/', $p->updated_at)),
+            'category' => PostCategory::where('has_page', true)->get(['id', 'slug', 'updated_at', 'seo'])
                 ->reject(fn ($c) => ! empty($c->seo['noindex']) || ! Post::where('status', 'published')->inCategory($c->id)->exists())
-                ->map(fn ($c) => $this->row('/category/'.$c->slug.'/', $c->updated_at))
-                ->merge($posts()->get(['slug', 'updated_at'])->map(fn ($p) => $this->row('/'.$p->slug.'/', $p->updated_at))),
+                ->map(fn ($c) => $this->row('/category/'.$c->slug.'/', $c->updated_at)),
             default => collect(),
         };
     }
@@ -57,12 +57,10 @@ class SitemapController extends Controller
     {
         // the order of the old single sitemap: home, trips, pages, destinations, activities, regions, team, blog categories, posts
         $page = $this->entries('page');
-        $post = $this->entries('post');
-        $isCategory = fn ($e) => str_starts_with($e['path'], '/category/');
 
         return response()->json(['data' => collect([$page->first()])
             ->merge($this->entries('trip'))->merge($page->slice(1))->merge($this->entries('destination'))->merge($this->entries('activity'))
-            ->merge($this->entries('region'))->merge($this->entries('team'))->merge($post->filter($isCategory))->merge($post->reject($isCategory))->values()]);
+            ->merge($this->entries('region'))->merge($this->entries('team'))->merge($this->entries('category'))->merge($this->entries('post'))->values()]);
     }
 
     /** The sitemaps the index lists: name ("trip", "images-trips"...), the day of the latest change and how many addresses it holds. */

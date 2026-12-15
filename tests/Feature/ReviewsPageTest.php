@@ -33,7 +33,7 @@ class ReviewsPageTest extends TestCase
         $x = $d['data'];
 
         $this->assertSame('What travellers say about us', $d['content']['heading']);
-        $this->assertSame('4,500', $x['count']);   // 4,566 reviews on the sites, rounded down to a hundred
+        $this->assertSame('4,500', $x['total']);   // 4,566 reviews on the sites, rounded down to a hundred
         $this->assertSame('Rated 5 out of 5 by more than 4,500 travellers', $x['texts']['summary_title']);
         $this->assertStringContainsString('More than 4,500 travellers have shared', $x['texts']['lead']);
         $this->assertSame(['tripadvisor', 'google', 'trustpilot', 'exped'], array_column($x['sites'], 'id'));
@@ -50,10 +50,24 @@ class ReviewsPageTest extends TestCase
         $this->review(['body' => '<p>Honest and <b>friendly</b>.</p>']);
 
         $x = $this->getJson('/api/pages/reviews')->assertOk()->json('data.data');
-        $this->assertSame('', $x['count']);
+        $this->assertSame('', $x['total']);
         $this->assertSame('Real reviews from Tripadvisor, Google, Trustpilot and Exped Review. travellers have shared their experience.', preg_replace('/\s+/', ' ', $x['texts']['lead']));
         $this->assertCount(1, $x['reviews']);
         $this->assertSame('Honest and friendly.', $x['reviews'][0]['body']);   // text only
+    }
+
+    public function test_total_reviews_is_the_total_of_all_four_review_counts_rounded_down_to_a_hundred(): void
+    {
+        foreach (['tripadvisor' => 3747, 'google' => 869, 'trustpilot' => 161, 'exped' => 50] as $k => $n) {
+            Setting::create(['key' => "{$k}_review_count", 'value' => $n]);
+        }
+        \App\Models\HomepageSection::updateOrCreate(['type' => 'testimonials'], ['data' => ['show_trustpilot' => false, 'show_exped' => false]]);   // two sites switched off on the page
+        $page = \App\Models\Page::where('slug', 'reviews')->first();
+        $page->update(['sections' => ['summary_title' => 'Rated 5 out of 5 by more than {total-reviews} travellers', 'lead' => 'Over {total-reviews} reviews.']]);
+
+        $x = $this->getJson('/api/pages/reviews')->assertOk()->json('data.data');
+        $this->assertSame('Rated 5 out of 5 by more than 4,800 travellers', $x['texts']['summary_title']);   // 4,827 rounded down, and counts the sites that are switched off
+        $this->assertSame('Over 4,800 reviews.', $x['texts']['lead']);
     }
 
     public function test_the_page_can_be_edited_in_the_admin(): void

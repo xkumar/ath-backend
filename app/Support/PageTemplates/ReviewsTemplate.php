@@ -14,15 +14,15 @@ use Filament\Schemas\Components\Section;
 /**
  * "Customer reviews" (designed in docs/mockups/reviews.html): the title, a rating summary, a card for each review site, buttons
  * to filter by site and all the written reviews. The reviews are under Reviews & Trust > Reviews, the counts and addresses of the
- * review sites are in Site settings. In a text, {count} becomes the total number of reviews on all the sites (rounded down to a hundred).
+ * review sites are in Site settings. In a text, {total-reviews} becomes the total number of reviews on all four sites (rounded down to a hundred).
  */
 class ReviewsTemplate extends PageTemplate
 {
     public const DEFAULTS = [
         'heading' => 'What travellers say about us',
-        'lead' => 'Real reviews from Tripadvisor, Google, Trustpilot and Exped Review. More than {count} travellers have shared their experience.',
+        'lead' => 'Real reviews from Tripadvisor, Google, Trustpilot and Exped Review. More than {total-reviews} travellers have shared their experience.',
         'summary_score' => '5.0',
-        'summary_title' => 'Rated 5 out of 5 by more than {count} travellers',
+        'summary_title' => 'Rated 5 out of 5 by more than {total-reviews} travellers',
         'summary_text' => 'Across Tripadvisor, Google, Trustpilot and Exped Review. We never edit or remove reviews.',
         'video_label' => 'Watch video reviews',
         'video_url' => '/video-reviews/',
@@ -53,7 +53,7 @@ class ReviewsTemplate extends PageTemplate
 
         return [
             Placeholder::make('reviews_note')->label('')->columnSpanFull()
-                ->content('The reviews themselves are under Reviews & Trust > Reviews. The review counts and addresses of Tripadvisor, Google, Trustpilot and Exped Review are in Site settings. In any text below, {count} becomes the total number of reviews on all sites.'),
+                ->content('The reviews themselves are under Reviews & Trust > Reviews. The review counts and addresses of Tripadvisor, Google, Trustpilot and Exped Review are in Site settings. In any text below, {total-reviews} becomes the total of the four review counts, rounded down to a hundred (4,827 shows as 4,800).'),
 
             Section::make('Top of the page')->columns(2)->collapsible()->schema([
                 $h('heading', 'Title (H1)')->columnSpanFull(), $t('lead', 'Intro text')->columnSpanFull(),
@@ -91,11 +91,12 @@ class ReviewsTemplate extends PageTemplate
         $sites = collect(self::SITES)->except($hidden)->map(fn ($v, $k) => $v + [
             'id' => $k, 'count' => ($n = (int) ($s["{$k}_review_count"] ?? 0)) ?: null, 'url' => ($s["{$k}_url"] ?? null) ?: null,
         ]);
-        $total = (int) $sites->sum(fn ($x) => (int) $x['count']);
         $page_s = (array) ($page->sections ?? []);
-        $count = $total >= 100 ? number_format((int) (floor($total / 100) * 100)) : ($total ? (string) $total : '');
-        // with no review counts entered yet, "more than {count}" is left out instead of leaving a gap
-        $fill = fn (?string $t) => $t === null ? null : trim(preg_replace('/\s+/', ' ', $count !== '' ? str_replace('{count}', $count, $t) : preg_replace('/\s*more than\s*\{count\}\s*/i', ' ', $t)));
+        // {total-reviews}: the total of the four counts in Site settings, rounded down to a hundred, whether or not a site is shown on the page
+        $total = (int) collect(array_keys(self::SITES))->sum(fn ($k) => (int) ($s["{$k}_review_count"] ?? 0));
+        $totalText = $total >= 100 ? number_format((int) (floor($total / 100) * 100)) : ($total ? (string) $total : '');
+        // with no review counts entered yet, "more than {total-reviews}" is left out instead of leaving a gap
+        $fill = fn (?string $t) => $t === null ? null : trim(preg_replace('/\s+/', ' ', $totalText !== '' ? str_replace('{total-reviews}', $totalText, $t) : str_replace('{total-reviews}', '', preg_replace('/\s*more than\s*\{total-reviews\}\s*/i', ' ', $t))));
 
         $reviews = Review::query()->when($hidden, fn ($q) => $q->whereNotIn('source', $hidden))->orderByDesc('is_featured')->orderByRaw('reviewed_at is null')->orderByDesc('reviewed_at')->orderBy('sort')->orderByDesc('id')->limit(300)->get()
             ->map(fn ($r) => [
@@ -106,10 +107,10 @@ class ReviewsTemplate extends PageTemplate
 
         return [
             'sites' => $sites->values()->all(),
-            'count' => $count,
+            'total' => $totalText,
             'reviews' => $reviews->all(),
             'sources' => $reviews->pluck('source')->filter()->unique()->values()->all(),
-            // the texts with {count} filled in (the page shows these; the editor keeps the {count} marker)
+            // the texts with {total-reviews} filled in (the page shows these; the editor keeps the marker)
             'texts' => [
                 'lead' => $fill($page_s['lead'] ?? self::DEFAULTS['lead']) ?: null,
                 'summary_title' => $fill($page_s['summary_title'] ?? self::DEFAULTS['summary_title']) ?: null,
