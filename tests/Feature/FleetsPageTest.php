@@ -20,7 +20,7 @@ class FleetsPageTest extends TestCase
 
         $this->assertSame('Our Fleets', $d['content']['heading']);
         $this->assertStringContainsString('in association with Ace Transport', $d['content']['lead']);
-        $this->assertStringContainsString('smooth ride is ensured', $d['content']['text']);
+        $this->assertStringContainsString('smooth ride is ensured', $d['content']['body_text']);
         $this->assertArrayNotHasKey('banner', $d['data']);   // the page has no cover picture
         $this->assertCount(7, $d['data']['vehicles']);
         $this->assertSame('Volvo 9700 coach', $d['data']['vehicles'][0]['caption']);

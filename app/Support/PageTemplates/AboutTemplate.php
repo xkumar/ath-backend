@@ -23,7 +23,7 @@ class AboutTemplate extends PageTemplate
     public const DEFAULTS = [
         'heading' => 'About Ace the Himalaya',
         'intro' => 'Ace the Himalaya is a premier adventure travel company based in Kathmandu, Nepal. We run treks, mountain biking, peak climbing, rafting, wildlife safaris, cultural tours and fully customised journeys across Nepal, Bhutan and Tibet.',
-        'tagline' => 'Whether you travel solo, with family, with a student group or as a corporate team, we make sure every journey is safe, memorable and authentically Himalayan.',
+        'tagline' => '<p>Whether you travel solo, with family, with a student group or as a corporate team, we make sure every journey is safe, memorable and authentically Himalayan.</p>',
         'hero_primary_label' => 'Browse trips',
         'hero_primary_url' => '/',
         'hero_secondary_label' => 'Talk to an expert',
@@ -71,7 +71,7 @@ class AboutTemplate extends PageTemplate
         return [
             Section::make('Top of the page')->columns(2)->collapsible()->schema([
                 $h('heading', 'Title (H1)'),
-                $t('intro', 'Intro text')->columnSpanFull(), $t('tagline', 'Second paragraph', 2)->columnSpanFull(),
+                $t('intro', 'Intro text')->columnSpanFull(), $rich('tagline', 'Text'),
                 $h('hero_primary_label', 'Gold button: text'), $h('hero_primary_url', 'Gold button: link'),
                 $h('hero_secondary_label', 'Outline button: text'), $h('hero_secondary_url', 'Outline button: link'),
                 CuratorPicker::make('sections.hero_media_id')->label('Video picture')->helperText('16:9 picture with the play button over it.'),

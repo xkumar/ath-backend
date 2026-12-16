@@ -23,7 +23,7 @@ class PageController extends Controller
             'title' => $page->title,
             'slug' => $page->slug,
             'template' => array_key_exists($page->template, PageTemplates::ALL) ? $page->template : 'default',
-            'content' => (object) array_merge($template::defaults(), array_filter($page->sections ?? [], fn ($v) => $v !== null && $v !== '')),
+            'content' => (object) array_merge($template::defaults(), array_filter($page->sections ?? [], fn ($v) => $v !== null && $v !== '' && $v !== '<p></p>')),
             'seo' => $page->seo ?? (object) [],
             'data' => $template::data($page),
         ]]);

@@ -2,6 +2,7 @@
 
 namespace App\Support\PageTemplates;
 
+use Filament\Forms\Components\RichEditor;
 use App\Models\Page;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Models\Media;
@@ -35,7 +36,7 @@ class LegalDocumentsTemplate extends PageTemplate
                     ->helperText('Shown beside the title and introduction, on the right, like the pictures of the destination pages (3:2, for example 1200 × 800 px). On a phone it comes above the title. Leave empty for no picture.'),
                 TextInput::make('sections.heading')->label('Title (H1)')->placeholder(self::DEFAULTS['heading'])->columnSpanFull(),
                 Textarea::make('sections.lead')->label('Introduction')->rows(4)->columnSpanFull(),
-                Textarea::make('sections.text')->label('Second paragraph')->rows(3)->columnSpanFull(),
+                RichEditor::make('sections.body_text')->label('Text')->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('9rem')->columnSpanFull(),
             ])->columnSpanFull(),
 
             Section::make('Groups of documents')->description('Each group has a heading and its pictures. The heading is also a jump link under the introduction, with the number of documents.')->collapsible()->schema([

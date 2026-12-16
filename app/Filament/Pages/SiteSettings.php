@@ -73,6 +73,10 @@ class SiteSettings extends Page
                             ]),
                         TextInput::make('office_hours')->label('Note under the hours (optional)')->placeholder('Closed on public holidays')->columnSpanFull(),
                     ]),
+                    Section::make('Legal')->description('Shown in the copyright line at the bottom of every page. A number left empty is left out.')->columns(2)->schema([
+                        TextInput::make('tourism_license_no')->label('Tourism License Number')->maxLength(60),
+                        TextInput::make('company_reg_no')->label('Registration Number')->maxLength(60),
+                    ]),
                     Section::make('Social')->columns(2)->schema([
                         TextInput::make('facebook')->url(),
                         TextInput::make('facebook_group')->label('Facebook group')->url(),

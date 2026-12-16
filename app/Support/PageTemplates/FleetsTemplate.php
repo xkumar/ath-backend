@@ -2,6 +2,7 @@
 
 namespace App\Support\PageTemplates;
 
+use Filament\Forms\Components\RichEditor;
 use App\Models\Page;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Models\Media;
@@ -18,7 +19,7 @@ class FleetsTemplate extends PageTemplate
     public const DEFAULTS = [
         'heading' => 'Our Fleets',
         'lead' => 'Ace the Himalaya has its own fleet of modern and well-maintained vehicles (cars, van, coaster, bus etc) in association with Ace Transport. From air conditioned luxury sedans to sturdy and well-built landcruisers, from minivans (ideal for a small group of five to nine persons) to spacious buses that can accommodate a large group, the vehicles in our fleet meets your every need. The vehicles are well-maintained. The interiors are cleaned regularly and sanitized.',
-        'text' => 'Our drivers are experienced, have a good road-safety record and possess a valid driving license. They have been trained to be sensitive to the client’s needs. With them at the wheel, you won’t have any safety concerns. On our fleet of vehicles, nothing but a smooth ride is ensured.',
+        'body_text' => '<p>Our drivers are experienced, have a good road-safety record and possess a valid driving license. They have been trained to be sensitive to the client’s needs. With them at the wheel, you won’t have any safety concerns. On our fleet of vehicles, nothing but a smooth ride is ensured.</p>',
     ];
 
     public static function label(): string
@@ -34,7 +35,7 @@ class FleetsTemplate extends PageTemplate
             Section::make('Top of the page')->columns(2)->collapsible()->schema([
                 TextInput::make('sections.heading')->label('Title (H1)')->placeholder($d['heading'])->columnSpanFull(),
                 Textarea::make('sections.lead')->label('Intro')->rows(5)->placeholder($d['lead'])->columnSpanFull(),
-                Textarea::make('sections.text')->label('Second paragraph')->rows(3)->placeholder($d['text'])->columnSpanFull(),
+                RichEditor::make('sections.body_text')->label('Text')->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('9rem')->columnSpanFull(),
             ])->columnSpanFull(),
 
             Section::make('The vehicles')->collapsible()->schema([

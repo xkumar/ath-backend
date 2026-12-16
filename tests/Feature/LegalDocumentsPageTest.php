@@ -21,7 +21,7 @@ class LegalDocumentsPageTest extends TestCase
 
         $this->assertSame('Legal Documents', $d['content']['heading']);
         $this->assertStringContainsString('trading name of Ace the Himalaya Trekking', $d['content']['lead']);
-        $this->assertStringContainsString('government licensed trekking and touring company', $d['content']['text']);
+        $this->assertStringContainsString('government licensed trekking and touring company', $d['content']['body_text']);
         $this->assertSame(['Documents from Government Authorities', 'Membership Certificates'], array_column($g, 'heading'));
         $this->assertSame([11, 9], array_map(fn ($x) => count($x['photos']), $g));
         $this->assertSame('lg-membership-certificates', $g[1]['id']);   // the jump link points at it
