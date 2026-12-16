@@ -35,6 +35,9 @@ class Trip extends Model implements MenuLinkable
             'seo' => 'array',
             'import_report' => 'array',
             'allow_private' => 'boolean',
+            'private_show_dates' => 'boolean',
+            'private_group_pricing' => 'boolean',
+            'private_price_tiers' => 'array',
             'show_distance' => 'boolean',
             'distance_table' => 'array',
             'is_travelers_choice' => 'boolean',
@@ -49,9 +52,15 @@ class Trip extends Model implements MenuLinkable
     }
 
     /** The fewest travelers a departure of this trip can be booked for (1 unless the admin sets more). */
-    public function minParticipants(): int
+    public function minParticipants(?Departure $departure = null): int
     {
-        return max(1, (int) $this->min_participants);
+        return max(1, (int) ($departure?->kind === 'private' ? $this->private_min_pax : $this->min_participants));
+    }
+
+    /** How many days before its start a departure of this kind stops being bookable. */
+    public function bookingDeadlineDays(string $kind = 'group'): int
+    {
+        return max(0, (int) ($kind === 'private' ? $this->private_booking_deadline_days : $this->booking_deadline_days));
     }
 
     public function destination(): BelongsTo
@@ -145,10 +154,28 @@ class Trip extends Model implements MenuLinkable
         return $this->belongsToMany(Review::class, 'review_trip', 'trip_id', 'review_id');
     }
 
-    /** Booking provider is set per trip (wetravel or hbl). */
+    /**
+     * The private trip's own prices (Departures > Private trip), or null when it is booked at the trip's normal price.
+     *
+     * @return array{group: bool, tiers: list<array{min_pax: int, max_pax: ?int, label: ?string, price_cents: int, is_display: bool}>}|null
+     */
+    public function privatePricing(): ?array
+    {
+        if (! $this->private_group_pricing) {
+            return $this->private_price_cents ? ['group' => false, 'tiers' => [['min_pax' => 1, 'max_pax' => null, 'label' => null, 'price_cents' => (int) $this->private_price_cents, 'is_display' => true]]] : null;
+        }
+        $tiers = collect($this->private_price_tiers ?? [])->filter(fn ($t) => filled($t['price_cents'] ?? null))->map(fn ($t) => [
+            'min_pax' => (int) ($t['min_pax'] ?? 1), 'max_pax' => filled($t['max_pax'] ?? null) ? (int) $t['max_pax'] : null, 'label' => ($t['label'] ?? null) ?: null,
+            'price_cents' => (int) $t['price_cents'], 'is_display' => (bool) ($t['is_display'] ?? false),
+        ])->sortBy('min_pax')->values()->all();
+
+        return $tiers ? ['group' => true, 'tiers' => $tiers] : null;
+    }
+
+    /** Booking provider is set per trip (wetravel or hbl). A private trip date is always booked with our own (HBL) form. */
     public function providerFor(?Departure $departure = null): ?string
     {
-        return $this->booking_provider;
+        return $departure?->kind === 'private' ? 'hbl' : $this->booking_provider;
     }
 
     /** Deposit percent: trip override, else the destination's. */

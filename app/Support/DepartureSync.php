@@ -6,7 +6,7 @@ use App\Models\Departure;
 use App\Models\Trip;
 use Illuminate\Support\Carbon;
 
-/** Makes a trip's upcoming group departures match the start dates chosen in the calendar. */
+/** Makes a trip's upcoming departures of one kind (group, or private trip dates) match the start dates chosen in the calendar. */
 class DepartureSync
 {
     /**
@@ -14,13 +14,13 @@ class DepartureSync
      * @param  array<string, array{capacity?: int, status?: string, note?: ?string, price?: float|int|null}>  $edits  per-date changes made in the list
      * @return array{created: int, removed: int, with_bookings: int, dates: array<int, string>}
      */
-    public static function apply(Trip $trip, array $starts, array $edits = []): array
+    public static function apply(Trip $trip, array $starts, array $edits = [], string $kind = 'group'): array
     {
         $today = Dates::today();
         $days = max(1, (int) $trip->duration_days);
         $wanted = collect($starts)->filter(fn ($d) => is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) && $d >= $today)->unique()->sort()->values();
 
-        $existing = $trip->departures()->where('kind', 'group')->whereDate('start_date', '>=', $today)->get()->keyBy(fn (Departure $d) => $d->start_date->toDateString());
+        $existing = $trip->departures()->where('kind', $kind)->whereDate('start_date', '>=', $today)->get()->keyBy(fn (Departure $d) => $d->start_date->toDateString());
         $created = $removed = $withBookings = 0;
         $fields = fn (string $start, ?Departure $row = null): array => self::fields($edits[$start] ?? [], $row);
 
@@ -37,12 +37,12 @@ class DepartureSync
                 continue;
             }
             // a departure that was deleted earlier is brought back instead of duplicated
-            $old = $trip->departures()->onlyTrashed()->where('kind', 'group')->whereDate('start_date', $start)->first();
+            $old = $trip->departures()->onlyTrashed()->where('kind', $kind)->whereDate('start_date', $start)->first();
             if ($old) {
                 $old->restore();
                 $old->update(['end_date' => $end] + $fields($start, $old));
             } else {
-                Departure::create([...['trip_id' => $trip->id, 'start_date' => $start, 'end_date' => $end, 'capacity' => 0, 'status' => 'available', 'kind' => 'group'], ...$fields($start)]);
+                Departure::create([...['trip_id' => $trip->id, 'start_date' => $start, 'end_date' => $end, 'capacity' => 0, 'status' => 'available', 'kind' => $kind], ...$fields($start)]);
             }
             $created++;
         }
@@ -59,7 +59,7 @@ class DepartureSync
             $removed++;
         }
 
-        $dates = $trip->departures()->where('kind', 'group')->whereDate('start_date', '>=', $today)->orderBy('start_date')->get()->map(fn (Departure $d) => $d->start_date->toDateString())->all();
+        $dates = $trip->departures()->where('kind', $kind)->whereDate('start_date', '>=', $today)->orderBy('start_date')->get()->map(fn (Departure $d) => $d->start_date->toDateString())->all();
 
         return ['created' => $created, 'removed' => $removed, 'with_bookings' => $withBookings, 'dates' => $dates];
     }

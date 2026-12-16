@@ -22,10 +22,11 @@ class Pricing
     public static function quote(Departure $departure, int $pax, array $addonQty = [], ?string $promo = null, ?string $email = null): Quote
     {
         $trip = $departure->trip;
-        if ($pax < ($min = $trip->minParticipants())) {
+        if ($pax < ($min = $trip->minParticipants($departure))) {
             throw ValidationException::withMessages(['pax' => "This trip needs at least {$min} travelers."]);
         }
-        $unit = $departure->price_override_cents ?: ($trip->group_pricing ? self::tierPrice($departure, $pax) : self::singlePrice($trip));
+        $private = $departure->kind === 'private' ? $trip->privatePricing() : null;
+        $unit = $departure->price_override_cents ?: ($private ? self::privatePrice($private['tiers'], $pax) : ($trip->group_pricing ? self::tierPrice($departure, $pax) : self::singlePrice($trip)));
 
         $base = $unit * $pax;
         $lines = [];
@@ -63,6 +64,17 @@ class Pricing
         $feeCents = (int) round($deposit * $fee / 100);
 
         return new Quote($unit, $base, $lines, $addonTotal, $discount, $code, $total, $deposit, $fee, $feeCents, $deposit + $feeCents, $pct, $rule);
+    }
+
+    /** @param list<array{min_pax: int, max_pax: ?int, price_cents: int}> $tiers */
+    private static function privatePrice(array $tiers, int $pax): int
+    {
+        foreach ($tiers as $t) {
+            if ($pax >= $t['min_pax'] && ($t['max_pax'] === null || $pax <= $t['max_pax'])) {
+                return $t['price_cents'];
+            }
+        }
+        throw ValidationException::withMessages(['pax' => 'No price is set for this group size.']);
     }
 
     private static function singlePrice(\App\Models\Trip $trip): int

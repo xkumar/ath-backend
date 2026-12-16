@@ -42,6 +42,21 @@ class DepartureCalendar extends Field
         return $this;
     }
 
+    protected bool $hasList = true;
+
+    /** Only the calendar, without the list of the chosen dates underneath (private trip dates have nothing to edit). */
+    public function withoutList(): static
+    {
+        $this->hasList = false;
+
+        return $this;
+    }
+
+    public function hasList(): bool
+    {
+        return $this->hasList;
+    }
+
     protected ?array $existingCache = null;
 
     public function getExisting(): array

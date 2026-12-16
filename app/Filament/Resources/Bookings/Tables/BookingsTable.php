@@ -33,7 +33,7 @@ class BookingsTable
                 TextColumn::make('lead_name')->label('Lead traveler')->searchable(),
                 TextColumn::make('lead_email')->label('Email')->searchable()->copyable()->toggleable(),
                 TextColumn::make('trip.title')->label('Trip')->limit(32)->searchable(),
-                TextColumn::make('departure.start_date')->label('Departs')->date('M j, Y')->sortable(),
+                TextColumn::make('departure.start_date')->label('Departs')->date('M j, Y')->sortable()->description(fn ($record) => $record->departure?->kind === 'private' ? 'Private trip' : null),
                 TextColumn::make('pax')->label('Travelers')->alignCenter(),
                 TextColumn::make('total_cents')->label('Total')->formatStateUsing(fn ($state) => self::usd($state))->alignEnd(),
                 TextColumn::make('paid_cents')->label('Paid')->formatStateUsing(fn ($state) => self::usd($state))->alignEnd(),

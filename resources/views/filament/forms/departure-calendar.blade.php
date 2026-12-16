@@ -133,6 +133,7 @@
         </div>
         <p class="ath-cal-hint">Click a date to pick it. Click a week number, a month name or a weekday to pick them all (click again to clear). Each trip ends <b x-text="days - 1"></b> days after it starts ({{ (int) ($getTripDays() ?: 1) }} days in total). Use the left and right arrow keys to move between months. Nothing is saved until you press <b>Save changes</b>.</p>
 
+        @if ($field->hasList())
         <div class="ath-dl" x-show="upcoming">
             <div class="ath-dl-head"><b>Departures (<span x-text="upcoming"></span>)</b></div>
             <div class="ath-dl-grid ath-dl-cols">
@@ -163,5 +164,6 @@
                 <button type="button" class="ath-cal-link" x-on:click="limit = upcoming">Show all (<span x-text="upcoming - limit"></span> more)</button>
             </div>
         </div>
+        @endif
     </div>
 </x-dynamic-component>

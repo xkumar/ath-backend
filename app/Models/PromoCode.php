@@ -22,6 +22,22 @@ class PromoCode extends Model
             ->sortBy(fn ($p) => $p->scope ? 0 : 1)->values();
     }
 
+    /**
+     * Is there any code a traveller could use on this trip right now? The booking form only asks for a promo code then.
+     * Same rules as at checkout that do not depend on the booking: switched on, within its dates, made for this trip (or all),
+     * its offer (if it has one) is this trip's and running, and not fully used.
+     */
+    public static function availableFor(Trip $trip): bool
+    {
+        $offerId = $trip->liveOffer()?->id;
+
+        return static::where('is_active', true)->get()->contains(fn (self $p) => (! $p->starts_at || ! $p->starts_at->isFuture())
+            && (! $p->ends_at || ! $p->ends_at->isPast())
+            && (! $p->season_offer_id || (int) $p->season_offer_id === (int) $offerId)
+            && (! $p->scope || in_array((int) $trip->id, array_map('intval', $p->scope), true))
+            && (! $p->max_uses || $p->used_count < $p->max_uses));
+    }
+
     /** A per-person price in whole dollars after this code (percent off, or a USD amount off). */
     public function priceFor(int $dollars): int
     {

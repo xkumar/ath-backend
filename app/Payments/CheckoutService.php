@@ -22,14 +22,18 @@ class CheckoutService
         if ($trip->providerFor($departure) !== 'hbl') {
             throw ValidationException::withMessages(['departure_id' => 'This departure is not booked through our own checkout.']);
         }
-        if ($departure->status === 'sold_out' || $departure->start_date->lt(\App\Support\Dates::now()->addDays((int) $trip->booking_deadline_days)->toDateString()) || ($departure->hasSeatLimit() && $departure->seatsLeft() < $d['pax'])) {
+        $private = $departure->kind === 'private';
+        if ($private && ! $trip->private_show_dates) {
+            throw ValidationException::withMessages(['departure_id' => 'This private trip date can no longer be booked.']);
+        }
+        if ($departure->status === 'sold_out' || $departure->start_date->lt(\App\Support\Dates::now()->addDays($trip->bookingDeadlineDays($departure->kind))->toDateString()) || ($departure->hasSeatLimit() && $departure->seatsLeft() < $d['pax'])) {
             throw ValidationException::withMessages(['departure_id' => 'This departure no longer has room for that many travelers.']);
         }
 
         $lead = $d['travelers'][0];
         $quote = Pricing::quote($departure, (int) $d['pax'], collect($d['addons'] ?? [])->pluck('qty', 'id')->all(), $d['promo_code'] ?? null, $lead['email']);
 
-        [$booking, $payment] = DB::transaction(function () use ($d, $departure, $trip, $lead, $quote, $ip) {
+        [$booking, $payment] = DB::transaction(function () use ($d, $departure, $trip, $lead, $quote, $ip, $private) {
             $booking = Booking::create([
                 'reference' => BookingRefs::booking(), 'trip_id' => $trip->id, 'departure_id' => $departure->id, 'provider' => 'hbl', 'status' => 'pending',
                 'pax' => $d['pax'], 'lead_name' => $lead['name'], 'lead_email' => $lead['email'], 'lead_phone' => $lead['phone'], 'lead_country' => $lead['nationality'],
@@ -39,7 +43,7 @@ class CheckoutService
                 'snapshot' => [
                     'trip' => $trip->title, 'trip_slug' => $trip->slug, 'start' => $departure->start_date->toDateString(), 'end' => $departure->end_date->toDateString(),
                     'unit_cents' => $quote->unitCents, 'deposit_percent' => $quote->depositPercent, 'fee_percent' => $quote->feePercent, 'addons' => $quote->addonLines,
-                ],
+                ] + ($private ? ['private' => true] : []),
             ]);
             foreach ($d['travelers'] as $i => $t) {
                 $booking->travelers()->create([
@@ -54,7 +58,7 @@ class CheckoutService
                 'reference' => BookingRefs::payment(), 'kind' => 'deposit', 'amount_cents' => $quote->depositCents, 'fee_cents' => $quote->feeCents,
                 'total_cents' => $quote->payNowCents, 'currency' => 'USD', 'status' => 'initiated', 'provider' => $this->gateway->name(),
                 'payer_name' => $lead['name'], 'payer_email' => $lead['email'], 'payer_phone' => $lead['phone'], 'payer_country' => $lead['nationality'],
-                'purpose' => $trip->title.' deposit',
+                'purpose' => $trip->title.($private ? ' private trip' : '').' deposit',
             ]);
             $booking->events()->create(['event' => 'booking_created', 'data' => ['pax' => $d['pax'], 'payment' => $payment->reference]]);
 

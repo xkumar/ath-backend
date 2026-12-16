@@ -71,6 +71,7 @@ class AppServiceProvider extends ServiceProvider
             \App\Models\Review::class => fn ($m) => $cache::review($m),
             \App\Models\VideoReview::class => fn ($m) => $cache::review($m),
             \App\Models\SeasonOffer::class => fn () => $cache::offer(),
+            \App\Models\PromoCode::class => fn () => $cache::allTrips(),   // the booking form shows its promo code box only while a code can be used
             \App\Models\Form::class => fn () => $cache::forms(),
             \App\Models\Icon::class => fn () => $cache::icons(),
             \App\Models\Addon::class => fn () => $cache::allTrips(),

@@ -125,7 +125,9 @@ class TripController extends Controller
                 'provider' => $trip->booking_provider, 'wetravel_ref' => $trip->wetravel_ref, 'deposit_percent' => $trip->depositPercent(),
                 'fee_percent' => \App\Payments\Pricing::feePercent(),
                 'min_participants' => $trip->minParticipants(),
-                'addons' => $trip->booking_provider === 'hbl' ? $this->addons($trip) : [],
+                'private_min_participants' => max(1, (int) $trip->private_min_pax),
+                'promo' => \App\Models\PromoCode::availableFor($trip),   // the booking form asks for a code only when there is one to use
+                'addons' => $trip->booking_provider === 'hbl' || $trip->private_show_dates ? $this->addons($trip) : [],
                 'sources' => $this->sources(),
             ],
             'group' => ['enabled' => (bool) $trip->group_departures, 'note' => $this->richOrNull($trip->group_departure_note)],
@@ -139,6 +141,8 @@ class TripController extends Controller
             'help_video' => $trip->group_departures ? $this->helpVideo($trip) : null,
             'why_book' => $this->whyBook($trip),
             'departures' => $trip->group_departures ? $this->departures($trip) : [],
+            'private_departures' => $trip->private_show_dates ? $this->departures($trip, 'private') : [],
+            'private_price' => $trip->private_show_dates ? $this->privatePrice($trip) : null,   // null: the normal price applies
             'itinerary' => $trip->itineraryDays->map(fn ($d) => [
                 'day' => $d->day_no, 'title' => $d->title, 'summary' => $d->summary, 'body' => $d->body,
                 'stats' => [
@@ -340,13 +344,26 @@ class TripController extends Controller
             ->map(fn ($a) => ['id' => $a->id, 'name' => $a->name, 'description' => $a->description, 'price' => $a->price_cents / 100, 'unit' => $a->pricing_unit, 'max_qty' => $a->max_qty ?: null])->all();
     }
 
+    /** The private trip's own prices in whole dollars, with the one to show ("from"): the display price, else the one for 2, else the cheapest. */
+    private function privatePrice(Trip $trip): ?array
+    {
+        if (! $p = $trip->privatePricing()) {
+            return null;
+        }
+        $tiers = collect($p['tiers']);
+        $shown = $tiers->firstWhere('is_display', true) ?? $tiers->first(fn ($t) => $t['min_pax'] <= 2 && ($t['max_pax'] === null || $t['max_pax'] >= 2));
+
+        return ['group' => $p['group'], 'from' => intdiv($shown['price_cents'] ?? $tiers->min('price_cents'), 100),
+            'tiers' => $tiers->map(fn ($t) => ['min_pax' => $t['min_pax'], 'max_pax' => $t['max_pax'], 'label' => $t['label'], 'price' => intdiv($t['price_cents'], 100)])->all()];
+    }
+
     /** @return list<array<string,mixed>> */
-    private function departures(Trip $trip): array
+    private function departures(Trip $trip, string $kind = 'group'): array
     {
         $was = $this->onePersonPrice($trip);   // the departure cards always show the price for 1 person
         $price = $this->offered($trip, $was);
 
-        return $trip->departures()->where('kind', 'group')->bookable((int) $trip->booking_deadline_days)->orderBy('start_date')->limit(2000)->get()->map(function ($d) use ($trip, $price, $was) {
+        return $trip->departures()->where('kind', $kind)->bookable($trip->bookingDeadlineDays($kind))->orderBy('start_date')->limit(2000)->get()->map(function ($d) use ($trip, $price, $was) {
             $start = $d->start_date->toDateString();
             $end = $d->end_date->toDateString();
             return ['id' => $d->id, 'start' => $start, 'end' => $end, 'status' => $d->status, 'status_text' => $d->status_text ?: ($d->status === 'limited' && $d->hasSeatLimit() && $d->seatsLeft() > 0 ? 'Only '.$d->seatsLeft().' '.($d->seatsLeft() === 1 ? 'space' : 'spaces').' left' : null), 'seats_left' => $d->seatsLeft(),

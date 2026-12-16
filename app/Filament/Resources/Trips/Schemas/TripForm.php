@@ -195,6 +195,35 @@ class TripForm
                     RichEditor::make('private_note')->label('Private trip note')
                         ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')
                         ->helperText('Shown above the form in the Private trip tab. Leave empty to use the standard text.'),
+                    Toggle::make('private_show_dates')->label('Show dates')->default(false)->live()
+                        ->helperText('When on, pick the start dates below. The Private trip tab of the trip page shows them, and travellers can book and pay for one online with our own (HBL) booking form.'),
+                    Grid::make(['default' => 1, 'lg' => 2])->columnSpanFull()->visible(fn (Get $get) => (bool) $get('private_show_dates'))->schema([
+                        TextInput::make('private_booking_deadline_days')->label('Booking deadline (days)')->numeric()->integer()->minValue(0)->maxValue(365)->default(3)->required()->suffix('days before start')
+                            ->helperText('A private date is hidden, and can no longer be booked, once its start date is less than this many days away. 0 = until the day it starts.'),
+                        TextInput::make('private_min_pax')->label('Minimum number of participants')->numeric()->integer()->minValue(1)->maxValue(14)->default(1)->required()->suffix('travelers')
+                            ->helperText('The fewest travelers a private date can be booked for.'),
+                    ]),
+                    TextInput::make('private_price_cents')->label('Custom Private Trip Price (Optional)')->numeric()->prefix('USD')->suffix('per person')->minValue(0)
+                        ->visible(fn (Get $get) => $get('private_show_dates') && ! $get('private_group_pricing'))
+                        ->formatStateUsing(fn ($state) => $state === null ? null : $state / 100)
+                        ->dehydrateStateUsing(fn ($state) => $state === null || $state === '' ? null : (int) round($state * 100))
+                        ->helperText('For bookings of the private dates below. Leave empty to charge the trip\'s normal price.'),
+                    Toggle::make('private_group_pricing')->label('Private Group Discounts')->default(false)->live()->visible(fn (Get $get) => (bool) $get('private_show_dates'))
+                        ->helperText('On: the price per person of a private trip depends on the group size (list below). Off: one price for everyone (the Custom Private Trip Price above).'),
+                    self::tierTable(Repeater::make('private_price_tiers'), 'private_price_tiers')->label('Private trip price per person by group size')
+                        ->visible(fn (Get $get) => $get('private_show_dates') && $get('private_group_pricing'))
+                        ->helperText('Leave the list empty to charge the trip\'s normal prices.'),
+                    \App\Filament\Forms\DepartureCalendar::make('private_dates')->label('Private trip start dates')->dehydrated(false)->columnSpanFull()
+                        ->withoutList()
+                        ->visible(fn (Get $get) => (bool) $get('private_show_dates'))
+                        ->tripDays(fn (Get $get) => (int) $get('duration_days'))
+                        ->existing(fn ($record) => $record
+                            ? $record->departures()->where('kind', 'private')->whereDate('start_date', '>=', \App\Support\Dates::today())->get()
+                                ->mapWithKeys(fn ($d) => [$d->start_date->toDateString() => ['booked' => (int) $d->seats_booked, 'capacity' => (int) $d->capacity, 'status' => $d->status, 'note' => $d->status_text, 'price' => null]])->all()
+                            : [])
+                        ->afterStateHydrated(fn ($component, $record) => $component->state($record
+                            ? $record->departures()->where('kind', 'private')->whereDate('start_date', '>=', \App\Support\Dates::today())->orderBy('start_date')->pluck('start_date')->map(fn ($d) => $d->toDateString())->all()
+                            : [])),
                 ]),
             ]),
         ])];
@@ -493,8 +522,25 @@ class TripForm
             TextInput::make('price_note')->label('Price Card Note')->maxLength(300)->columnSpanFull()
                 ->placeholder('Group departures on fixed dates. Price is per person, based on group size.')
                 ->helperText('A short plain-text note in the price card, under the group discount list. Leave empty to show no text there.'),
-            Repeater::make('priceTiers')->visible(fn (Get $get) => (bool) $get('group_pricing'))->relationship(modifyQueryUsing: fn ($query) => $query->whereNull('departure_id'))->label('Price per person by group size')->defaultItems(0)
-                ->columnSpanFull()->addActionLabel('Add price')
+            self::tierTable(Repeater::make('priceTiers'), 'priceTiers')->visible(fn (Get $get) => (bool) $get('group_pricing'))->relationship(modifyQueryUsing: fn ($query) => $query->whereNull('departure_id'))->label('Price per person by group size'),
+            Repeater::make('trust_signals')->label('Booking trust signals')->columnSpanFull()->default(['deposit-protection', 'price-lock', 'support-247', 'licensed-guides'])->reorderable()->addActionLabel('Add a trust signal')
+                ->simple(Select::make('signal')->required()->options(fn () => collect(Setting::where('key', 'booking_trust_signals')->value('value') ?? [])->pluck('text', 'id')->all())
+                    ->disableOptionsWhenSelectedInSiblingRepeaterItems()->placeholder('Choose a trust signal'))
+                ->helperText('Shown in this order under the Inquire button of the price card. The list itself is managed in Site settings.'),
+            \Filament\Forms\Components\CheckboxList::make('addons')->label('Add-ons offered in the booking form')->columnSpanFull()->columns(2)->bulkToggleable()
+                ->visible(fn (Get $get) => $get('booking_provider') === 'hbl')
+                ->relationship('addons', 'name', fn ($query) => $query->where('addons.is_active', true)->orderBy('addons.sort')->orderBy('addons.id'))
+                ->descriptions(fn () => \App\Models\Addon::where('is_active', true)->get()->mapWithKeys(fn ($a) => [$a->id => 'USD '.rtrim(rtrim(number_format($a->price_cents / 100, 2), '0'), '.').' each'])->all())
+                ->helperText(fn () => \App\Models\Addon::where('is_active', true)->exists()
+                    ? 'Only the ticked add-ons appear in step 3 of this trip\'s booking form. Create or edit add-ons under Bookings > Add-ons.'
+                    : 'There are no add-ons yet. Create them under Bookings > Add-ons, then tick them here.'),
+        ]);
+    }
+
+    /** A table of prices per person by group size: From, To, Name, Price and which one is shown as the price. */
+    private static function tierTable(Repeater $table, string $name): Repeater
+    {
+        return $table->defaultItems(0)->columnSpanFull()->addActionLabel('Add price')
                 // the group sizes must follow one another: no overlap, no hole, and only the last row open-ended
                 ->rules([fn (): \Closure => function (string $attribute, $value, \Closure $fail) {
                     if ($problem = \App\Support\PriceTierCheck::problem((array) $value)) {
@@ -516,35 +562,23 @@ class TripForm
                         ->dehydrateStateUsing(fn ($state) => (int) round($state * 100)),
                     // only one price can be the displayed one: switching one on switches the others off
                     Toggle::make('is_display')->inline(false)->hiddenLabel()->live()
-                        ->rule(fn (Get $get) => function (string $attribute, $value, \Closure $fail) use ($get) {
-                            if ($value && collect((array) $get('../../priceTiers'))->where('is_display', true)->count() > 1) {
+                        ->rule(fn (Get $get) => function (string $attribute, $value, \Closure $fail) use ($get, $name) {
+                            if ($value && collect((array) $get("../../{$name}"))->where('is_display', true)->count() > 1) {
                                 $fail('Only one price can be the display price.');
                             }
                         })
-                        ->afterStateUpdated(function ($state, $component, Get $get, \Filament\Schemas\Components\Utilities\Set $set) {
+                        ->afterStateUpdated(function ($state, $component, Get $get, \Filament\Schemas\Components\Utilities\Set $set) use ($name) {
                             if (! $state) {
                                 return;
                             }
                             $me = \Illuminate\Support\Str::afterLast($component->getContainer()->getStatePath(), '.');
-                            foreach (array_keys((array) $get('../../priceTiers')) as $key) {
+                            foreach (array_keys((array) $get("../../{$name}")) as $key) {
                                 if ((string) $key !== $me) {
-                                    $set("../../priceTiers.{$key}.is_display", false);
+                                    $set("../../{$name}.{$key}.is_display", false);
                                 }
                             }
                         }),
-                ]),
-            Repeater::make('trust_signals')->label('Booking trust signals')->columnSpanFull()->default(['deposit-protection', 'price-lock', 'support-247', 'licensed-guides'])->reorderable()->addActionLabel('Add a trust signal')
-                ->simple(Select::make('signal')->required()->options(fn () => collect(Setting::where('key', 'booking_trust_signals')->value('value') ?? [])->pluck('text', 'id')->all())
-                    ->disableOptionsWhenSelectedInSiblingRepeaterItems()->placeholder('Choose a trust signal'))
-                ->helperText('Shown in this order under the Inquire button of the price card. The list itself is managed in Site settings.'),
-            \Filament\Forms\Components\CheckboxList::make('addons')->label('Add-ons offered in the booking form')->columnSpanFull()->columns(2)->bulkToggleable()
-                ->visible(fn (Get $get) => $get('booking_provider') === 'hbl')
-                ->relationship('addons', 'name', fn ($query) => $query->where('addons.is_active', true)->orderBy('addons.sort')->orderBy('addons.id'))
-                ->descriptions(fn () => \App\Models\Addon::where('is_active', true)->get()->mapWithKeys(fn ($a) => [$a->id => 'USD '.rtrim(rtrim(number_format($a->price_cents / 100, 2), '0'), '.').' each'])->all())
-                ->helperText(fn () => \App\Models\Addon::where('is_active', true)->exists()
-                    ? 'Only the ticked add-ons appear in step 3 of this trip\'s booking form. Create or edit add-ons under Bookings > Add-ons.'
-                    : 'There are no add-ons yet. Create them under Bookings > Add-ons, then tick them here.'),
-        ]);
+                ]);
     }
 
     private static function seo(): Tab

@@ -64,6 +64,12 @@ class EditTrip extends EditRecord
             $this->pendingPacking = null;
         }
 
+        // private trip dates: only while "Show dates" is on; switched off, the chosen dates are kept for later
+        $private = $this->form->getRawState()['private_dates'] ?? null;
+        if ($this->getRecord()->private_show_dates && is_array($private)) {
+            $this->data['private_dates'] = \App\Support\DepartureSync::apply($this->getRecord()->fresh(), $private, kind: 'private')['dates'];
+        }
+
         $dates = $this->form->getRawState()['departure_dates'] ?? null;
         if (! is_array($dates)) {
             return;
