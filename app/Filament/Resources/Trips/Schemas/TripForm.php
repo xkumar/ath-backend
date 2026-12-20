@@ -93,10 +93,17 @@ class TripForm
                 ->helperText('The short intro at the top of the Overview, about 4 lines (400 characters at most).'),
 
             Select::make('destination_id')->relationship('destination', 'name')->required()->preload()->live()->label('Country / destination'),
-            Select::make('activity_id')->label('Activity (listing page)')->relationship('activity', 'name', fn ($query, $get) => $get('destination_id') ? $query->where('destination_id', $get('destination_id')) : $query)->preload(),
+            Select::make('activity_id')->label('Main activity (listing page)')->live()->preload()
+                ->relationship('activity', 'name', fn ($query, $get) => $get('destination_id') ? $query->where('destination_id', $get('destination_id')) : $query)
+                ->helperText('The trip page links to this one, and its breadcrumb uses it.'),
             TextInput::make('activity_label')->label('Activity (shown on the trip page)')->placeholder('Trekking/Hiking')
                 ->helperText('Free text for the Activity fact. Empty = the listing page name.'),
-            Select::make('regions')->relationship('regions', 'name')->multiple()->preload()->label('Regions (Everest, Annapurna...)'),
+            Select::make('moreActivities')->label('Also shown in these activities')->multiple()->preload()
+                ->relationship('moreActivities', 'name', fn ($query, $get) => $query
+                    ->when($get('destination_id'), fn ($q, $d) => $q->where('destination_id', $d))
+                    ->when($get('activity_id'), fn ($q, $a) => $q->where('activities.id', '!=', $a)))
+                ->helperText('The trip is also listed on these activity pages.'),
+            Select::make('regions')->relationship('regions', 'name')->multiple()->preload()->label('Regions (Everest, Annapurna...)')->columnSpanFull(),
 
             Select::make('difficulty_level')->label('Difficulty level')->options([1 => '1 of 5', 2 => '2 of 5', 3 => '3 of 5', 4 => '4 of 5', 5 => '5 of 5'])->placeholder('Not set')
                 ->helperText('Fills the five coloured bars.'),
@@ -508,8 +515,7 @@ class TripForm
     private static function booking(): Tab
     {
         return Tab::make('Booking & prices')->icon('heroicon-o-banknotes')->columns(2)->schema([
-            Select::make('booking_provider')->options(Options::PROVIDER)->placeholder('None')->default('wetravel')->live()
-                ->helperText('Every departure of this trip is booked through this provider. Leave empty if the trip is not bookable online: departures then show an Inquire button.'),
+            Select::make('booking_provider')->options(Options::PROVIDER)->placeholder('None')->default('wetravel')->live(),
             TextInput::make('wetravel_ref')->label('WeTravel trip ID')->placeholder('66225435')->live(onBlur: true)->visible(fn ($get) => $get('booking_provider') === 'wetravel')->required(fn ($get) => $get('booking_provider') === 'wetravel')->validationMessages(['required' => 'Enter the WeTravel trip ID when the booking provider is WeTravel.'])
                 ->helperText(fn (Get $get) => ($id = preg_replace('/\D/', '', (string) $get('wetravel_ref'))) !== '' ? new \Illuminate\Support\HtmlString('<a href="https://www.wetravel.com/itinerary_builder/'.e($id).'#/builder/trip-basics" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--primary-600);font-weight:500">Open WeTravel</a>') : null),
             Toggle::make('group_pricing')->label('Group Price')->live()->default(true)->columnSpanFull()
@@ -523,17 +529,29 @@ class TripForm
                 ->placeholder('Group departures on fixed dates. Price is per person, based on group size.')
                 ->helperText('A short plain-text note in the price card, under the group discount list. Leave empty to show no text there.'),
             self::tierTable(Repeater::make('priceTiers'), 'priceTiers')->visible(fn (Get $get) => (bool) $get('group_pricing'))->relationship(modifyQueryUsing: fn ($query) => $query->whereNull('departure_id'))->label('Price per person by group size'),
+            Repeater::make('customAddons')->label('Custom add-ons for this trip')->relationship('customAddons')->orderColumn('sort')->reorderable()->collapsible()->columnSpanFull()
+                ->addActionLabel('Add a custom add-on')->defaultItems(0)
+                ->itemLabel(fn (array $state) => filled($state['name'] ?? null) ? $state['name'].(filled($state['price_cents'] ?? null) ? ' (USD '.$state['price_cents'].')' : '') : null)
+                ->helperText('Add-ons for this trip only. They come first in step 3 of the booking form, before the ones below. The price is charged once for each one the traveler picks, whatever the number of travelers.')
+                ->columns(2)->schema([
+                    TextInput::make('name')->required()->maxLength(120),
+                    TextInput::make('price_cents')->label('Price (each)')->required()->numeric()->prefix('USD')->minValue(0)
+                        ->formatStateUsing(fn ($state) => $state === null ? null : $state / 100)
+                        ->dehydrateStateUsing(fn ($state) => $state === null || $state === '' ? 0 : (int) round($state * 100)),
+                    TextInput::make('max_qty')->label('Maximum quantity')->numeric()->minValue(1)->placeholder('No limit'),
+                    Toggle::make('is_active')->label('Offered')->default(true)->inline(false),
+                    Textarea::make('description')->rows(2)->columnSpanFull(),
+                ]),
+            \Filament\Forms\Components\CheckboxList::make('addons')->label('Add-ons from the Add-ons section')->columnSpanFull()->columns(2)->bulkToggleable()
+                ->relationship('addons', 'name', fn ($query) => $query->whereNull('addons.trip_id')->where('addons.is_active', true)->orderBy('addons.sort')->orderBy('addons.id'))
+                ->descriptions(fn () => \App\Models\Addon::shared()->where('is_active', true)->get()->mapWithKeys(fn ($a) => [$a->id => 'USD '.rtrim(rtrim(number_format($a->price_cents / 100, 2), '0'), '.').' each'])->all())
+                ->helperText(fn () => \App\Models\Addon::shared()->where('is_active', true)->exists()
+                    ? 'Only the ticked add-ons appear in step 3 of this trip\'s booking form. Create or edit add-ons under Bookings > Add-ons.'
+                    : 'There are no add-ons yet. Create them under Bookings > Add-ons, then tick them here.'),
             Repeater::make('trust_signals')->label('Booking trust signals')->columnSpanFull()->default(['deposit-protection', 'price-lock', 'support-247', 'licensed-guides'])->reorderable()->addActionLabel('Add a trust signal')
                 ->simple(Select::make('signal')->required()->options(fn () => collect(Setting::where('key', 'booking_trust_signals')->value('value') ?? [])->pluck('text', 'id')->all())
                     ->disableOptionsWhenSelectedInSiblingRepeaterItems()->placeholder('Choose a trust signal'))
                 ->helperText('Shown in this order under the Inquire button of the price card. The list itself is managed in Site settings.'),
-            \Filament\Forms\Components\CheckboxList::make('addons')->label('Add-ons offered in the booking form')->columnSpanFull()->columns(2)->bulkToggleable()
-                ->visible(fn (Get $get) => $get('booking_provider') === 'hbl')
-                ->relationship('addons', 'name', fn ($query) => $query->where('addons.is_active', true)->orderBy('addons.sort')->orderBy('addons.id'))
-                ->descriptions(fn () => \App\Models\Addon::where('is_active', true)->get()->mapWithKeys(fn ($a) => [$a->id => 'USD '.rtrim(rtrim(number_format($a->price_cents / 100, 2), '0'), '.').' each'])->all())
-                ->helperText(fn () => \App\Models\Addon::where('is_active', true)->exists()
-                    ? 'Only the ticked add-ons appear in step 3 of this trip\'s booking form. Create or edit add-ons under Bookings > Add-ons.'
-                    : 'There are no add-ons yet. Create them under Bookings > Add-ons, then tick them here.'),
         ]);
     }
 

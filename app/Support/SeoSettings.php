@@ -11,6 +11,7 @@ class SeoSettings
 {
     public const DEFAULTS = [
         'seo_legal_name' => 'Ace the Himalaya',
+        'seo_registered_name' => '',
         'seo_description' => 'Locally owned, Travelife Certified trekking and adventure travel company in Kathmandu, Nepal, running treks, peak climbing and tours in Nepal, Bhutan and Tibet since 2006.',
         'seo_founding_year' => '2006',
         'seo_founder' => 'Prem K. Khatry',
@@ -21,6 +22,7 @@ class SeoSettings
         'seo_address_region' => 'Bagmati Province',
         'seo_postal_code' => '44600',
         'seo_country_code' => 'NP',
+        'seo_map_link' => '',
         'seo_area_served' => ['Nepal', 'Bhutan', 'Tibet'],
         'seo_awards' => ['Tripadvisor Travellers\' Choice Best of the Best 2022', 'Tripadvisor Travellers\' Choice Best of the Best 2024', 'Tripadvisor Travellers\' Choice Best of the Best 2025', 'Tripadvisor Travellers\' Choice Best of the Best 2026'],
         'seo_agency_on' => true,
@@ -55,6 +57,8 @@ class SeoSettings
 
         return [
             'legal_name' => $v['seo_legal_name'],
+            'map_link' => $v['seo_map_link'],
+            'registered_name' => $v['seo_registered_name'],
             'description' => $v['seo_description'],
             'founding_year' => $v['seo_founding_year'],
             'founder' => $v['seo_founder'],

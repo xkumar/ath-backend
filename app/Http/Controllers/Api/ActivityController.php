@@ -20,7 +20,7 @@ class ActivityController extends Controller
     {
         $a = Activity::where('is_active', true)->where('slug', $slug)->with(['heroMedia', 'destination'])->firstOrFail();
         $cards = app(TripController::class);
-        $trips = Trip::published()->where('activity_id', $a->id)->with(['cardImage', 'galleryMedia', 'priceTiers' => fn ($q) => $q->whereNull('departure_id'), 'regions'])->orderBy('sort')->orderBy('id')->get();
+        $trips = Trip::published()->inActivity($a->id)->with(['cardImage', 'galleryMedia', 'priceTiers' => fn ($q) => $q->whereNull('departure_id'), 'regions'])->orderBy('sort')->orderBy('id')->get();
 
         // the regions picked in the admin, in that order, each with the number of this activity's trips in it; an empty region is not listed
         $regions = collect($a->region_ids ?? [])->map(fn ($id) => Region::with('heroMedia')->find($id))->filter()->map(function (Region $r) use ($trips) {

@@ -259,6 +259,28 @@ class CheckoutTest extends TestCase
         $q($off->id)->assertStatus(422)->assertJsonValidationErrors('addons');
     }
 
+    public function test_custom_add_ons_come_first_are_bookable_and_belong_to_their_trip_only(): void
+    {
+        $shared = Addon::create(['name' => 'Extra night', 'price_cents' => 6000, 'pricing_unit' => 'per_person', 'is_active' => true]);
+        $this->dep->trip->addons()->attach($shared->id);
+        $mine = $this->dep->trip->customAddons()->create(['name' => 'Sherpa porter', 'price_cents' => 24000, 'pricing_unit' => 'per_booking', 'is_active' => true, 'max_qty' => 2, 'sort' => 5]);
+        $this->dep->trip->customAddons()->create(['name' => 'Switched off', 'price_cents' => 1000, 'pricing_unit' => 'per_booking', 'is_active' => false]);
+        $elsewhere = Trip::create(['title' => 'Other', 'slug' => 'other', 'destination_id' => $this->dep->trip->destination_id, 'duration_days' => 3])
+            ->customAddons()->create(['name' => 'Other trip porter', 'price_cents' => 5000, 'pricing_unit' => 'per_booking', 'is_active' => true]);
+
+        // the trip's own add-ons are listed before the shared ones; an inactive one is not listed
+        $shown = $this->getJson('/api/trips/ebc')->assertOk()->json('data.booking.addons');
+        $this->assertSame(['Sherpa porter', 'Extra night'], collect($shown)->pluck('name')->all());
+
+        $q = fn (int $id, int $qty = 1) => $this->postJson('/api/bookings/quote', ['departure_id' => $this->dep->id, 'pax' => 2, 'addons' => [['id' => $id, 'qty' => $qty]]]);
+        $q($mine->id)->assertOk()->assertJsonPath('quote.addonCents', 24000);
+        $q($mine->id, 3)->assertStatus(422)->assertJsonValidationErrors('addons');   // over its maximum
+        $q($elsewhere->id)->assertStatus(422)->assertJsonValidationErrors('addons');   // another trip's own add-on
+
+        // the Add-ons section lists the shared ones only
+        $this->assertSame(['Extra night'], Addon::shared()->pluck('name')->all());
+    }
+
     public function test_a_departure_without_a_seat_limit_takes_any_group_up_to_14_and_one_with_a_limit_refuses_more(): void
     {
         $dep = \App\Models\Departure::firstOrFail();

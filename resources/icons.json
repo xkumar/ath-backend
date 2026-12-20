@@ -641,6 +641,12 @@
   "label": "Home hero: check",
   "body": "<path d=\"m5 12.5 4.5 4.500L19 7.5\"/>"
  },
+ "hero-deposit-protection": {
+  "set": "hero",
+  "viewBox": "0 0 24 24",
+  "label": "Home hero: deposit protection",
+  "body": "<path d=\"M20 11V5.6L12 2.5 4 5.6v5.9c0 4.7 3.3 8.3 8 10\"/><path d=\"M10.5 5.6v1.3m0 7.2V15.4\"/><path d=\"M12.8 8.6c-.3-.8-1.1-1.3-2.3-1.3-1.2 0-2.1.6-2.1 1.5 0 2.2 4.6 1.1 4.6 3.3 0 .9-.9 1.5-2.3 1.5-1.2 0-2-.4-2.4-1.3\"/><circle cx=\"18\" cy=\"18\" r=\"4.3\"/><path d=\"m15.9 18.1 1.6 1.6 2.8-3.1\"/>"
+ },
  "hero-heart": {
   "set": "hero",
   "viewBox": "0 0 24 24",
@@ -1090,6 +1096,12 @@
   "viewBox": "0 0 24 24",
   "label": "Minus",
   "body": "<path d=\"M7 12h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+ },
+ "ui-more": {
+  "set": "ui",
+  "viewBox": "0 0 24 24",
+  "label": "More (three dots)",
+  "body": "<circle cx=\"5\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"19\" cy=\"12\" r=\"2\"/>"
  },
  "ui-pause": {
   "set": "ui",

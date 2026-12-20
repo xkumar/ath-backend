@@ -127,7 +127,7 @@ class TripController extends Controller
                 'min_participants' => $trip->minParticipants(),
                 'private_min_participants' => max(1, (int) $trip->private_min_pax),
                 'promo' => \App\Models\PromoCode::availableFor($trip),   // the booking form asks for a code only when there is one to use
-                'addons' => $trip->booking_provider === 'hbl' || $trip->private_show_dates ? $this->addons($trip) : [],
+                'addons' => $this->addons($trip),
                 'sources' => $this->sources(),
             ],
             'group' => ['enabled' => (bool) $trip->group_departures, 'note' => $this->richOrNull($trip->group_departure_note)],
@@ -337,10 +337,10 @@ class TripController extends Controller
         return ['title' => $get('different_title') ?: 'What makes this trip different?', 'items' => $items];
     }
 
-    /** Extras a traveler can add in our own checkout. Prices in whole dollars, as on the rest of the page. */
+    /** Extras a traveler can add in our own checkout: the add-ons written on the trip, then the shared ones ticked on it. Prices in whole dollars, as on the rest of the page. */
     private function addons(Trip $trip): array
     {
-        return $trip->addons()->where('addons.is_active', true)->orderBy('addons.sort')->orderBy('addons.id')->get()
+        return $trip->offeredAddons()   // the trip's own add-ons first, then the shared ones
             ->map(fn ($a) => ['id' => $a->id, 'name' => $a->name, 'description' => $a->description, 'price' => $a->price_cents / 100, 'unit' => $a->pricing_unit, 'max_qty' => $a->max_qty ?: null])->all();
     }
 

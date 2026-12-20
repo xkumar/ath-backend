@@ -70,6 +70,12 @@ class AddonResource extends Resource
             ->toolbarActions([\App\Filament\Support\Trash::bulkActions()]);
     }
 
+    /** Only the shared add-ons: the custom ones belong to a single trip and are edited in its editor. */
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->whereNull('addons.trip_id');
+    }
+
     public static function getPages(): array
     {
         return [

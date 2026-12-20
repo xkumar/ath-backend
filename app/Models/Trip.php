@@ -71,6 +71,21 @@ class Trip extends Model implements MenuLinkable
     {
         return $this->belongsTo(Activity::class);
     }
+    /** The other activities whose pages also list this trip (the main one is `activity`). */
+    public function moreActivities(): BelongsToMany
+    {
+        return $this->belongsToMany(Activity::class, 'activity_trip', 'trip_id', 'activity_id');
+    }
+    /** The trips of an activity: the ones with it as main activity and the ones that also show in it. */
+    public function scopeInActivity($q, int $activityId)
+    {
+        return $q->where(fn ($w) => $w->where('trips.activity_id', $activityId)->orWhereHas('moreActivities', fn ($a) => $a->where('activities.id', $activityId)));
+    }
+    /** Main activity first, then the others: the ids of every activity page this trip is on. @return array<int, int> */
+    public function activityIds(): array
+    {
+        return collect([$this->activity_id])->merge($this->moreActivities->pluck('id'))->filter()->unique()->values()->all();
+    }
     public function departures(): HasMany
     {
         return $this->hasMany(Departure::class)->orderBy('start_date');
@@ -141,9 +156,23 @@ class Trip extends Model implements MenuLinkable
     {
         return $this->belongsToMany(Trip::class, 'related_trips', 'trip_id', 'related_trip_id')->withPivot('sort');
     }
+    /** The shared add-ons ticked on this trip. */
     public function addons(): BelongsToMany
     {
         return $this->belongsToMany(Addon::class, 'addon_trip', 'trip_id', 'addon_id');
+    }
+    /** The add-ons written on this trip only. */
+    public function customAddons(): HasMany
+    {
+        return $this->hasMany(Addon::class)->orderBy('sort')->orderBy('id');
+    }
+    /** Every add-on a traveler can pick for this trip, in the order of the booking form: the custom ones first, then the shared ones. */
+    public function offeredAddons(): \Illuminate\Support\Collection
+    {
+        $own = $this->customAddons()->where('is_active', true)->get();
+        $shared = $this->addons()->where('addons.is_active', true)->orderBy('addons.sort')->orderBy('addons.id')->get();
+
+        return $own->concat($shared)->values();
     }
     public function videoReviews(): BelongsToMany
     {

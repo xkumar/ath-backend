@@ -278,6 +278,7 @@ class SiteSettings extends Page
                     ]),
                     Section::make('Search engines')->description('What search engines are told about the business, and which structured-data blocks (schema) are switched on. The phone, e-mail, address, opening hours, social links and logo are taken from the settings above, so they are not asked again.')->columns(2)->collapsible()->collapsed()->schema([
                         TextInput::make('seo_legal_name')->label('Business name')->maxLength(120),
+                        TextInput::make('seo_registered_name')->label('Legal Name')->maxLength(120)->placeholder('Ace the Himalaya Pvt. Ltd.'),
                         TextInput::make('seo_founding_year')->label('Founded in')->numeric()->minValue(1800)->maxValue((int) date('Y')),
                         TextInput::make('seo_founder')->label('Founder')->maxLength(120)->placeholder('Prem K. Khatry'),
                         Textarea::make('seo_description')->label('Short description of the business')->rows(3)->columnSpanFull(),
@@ -285,6 +286,7 @@ class SiteSettings extends Page
                         TextInput::make('seo_country_code')->label('Country code')->maxLength(2)->placeholder('NP')->helperText('Two letters, for example NP.'),
                         TextInput::make('seo_address_locality')->label('City'), TextInput::make('seo_address_region')->label('Province or region'),
                         TextInput::make('seo_postal_code')->label('Postal code'),
+                        TextInput::make('seo_map_link')->label('Map Link')->url()->maxLength(500)->placeholder('https://maps.app.goo.gl/...'),
                         Group::make([
                             TextInput::make('seo_latitude')->label('Latitude')->numeric()->placeholder('27.7152'),
                             TextInput::make('seo_longitude')->label('Longitude')->numeric()->placeholder('85.3123'),

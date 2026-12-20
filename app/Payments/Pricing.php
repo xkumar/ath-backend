@@ -31,7 +31,7 @@ class Pricing
         $base = $unit * $pax;
         $lines = [];
         $addonTotal = 0;
-        $allowed = $trip->addons()->where('addons.is_active', true)->get()->keyBy('id');
+        $allowed = $trip->offeredAddons()->keyBy('id');
         foreach ($addonQty as $id => $qty) {
             $qty = (int) $qty;
             if ($qty <= 0) {

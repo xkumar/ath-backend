@@ -24,7 +24,7 @@ class DestinationController extends Controller
     {
         $d = Destination::where('is_active', true)->where('slug', $slug)->with('heroMedia')->firstOrFail();
         $cards = app(TripController::class);
-        $load = ['cardImage', 'galleryMedia', 'priceTiers' => fn ($q) => $q->whereNull('departure_id')];
+        $load = ['cardImage', 'galleryMedia', 'moreActivities:activities.id', 'priceTiers' => fn ($q) => $q->whereNull('departure_id')];
         $trips = Trip::published()->where('destination_id', $d->id)->with($load)->orderBy('sort')->orderBy('id')->get();
         $card = fn ($t) => $cards->card($t);
 
@@ -33,7 +33,7 @@ class DestinationController extends Controller
         $featured = ($picked->isNotEmpty() ? $picked : $trips->take(6))->map($card)->values()->all();
 
         $activities = $d->activities()->where('is_active', true)->get()->map(function ($a) use ($trips, $card) {
-            $mine = $trips->where('activity_id', $a->id);
+            $mine = $trips->filter(fn ($t) => in_array($a->id, $t->activityIds(), true));   // the trips with it as main activity and the ones that also show in it
 
             return $mine->isEmpty() ? null : ['name' => $a->name, 'slug' => $a->slug, 'url' => '/'.$a->slug.'/', 'intro' => $a->intro ?: null, 'count' => $mine->count(), 'trips' => $mine->take(self::PER_ACTIVITY)->map($card)->values()->all()];   // at most six cards; "View all" shows the real number
         })->filter()->values()->all();

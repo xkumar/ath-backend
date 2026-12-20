@@ -586,21 +586,37 @@ class TripAdminTest extends TestCase
         $this->assertFalse($trip->fresh()->group_pricing);
     }
 
-    public function test_add_ons_are_picked_on_the_trip_and_only_for_hbl_trips(): void
+    public function test_add_ons_are_picked_on_the_trip_whatever_its_booking_provider(): void
     {
         $dest = \App\Models\Destination::where('slug', 'nepal')->first();
         $trip = Trip::create(['title' => 'Addon Trek', 'slug' => 'addon-trek', 'destination_id' => $dest->id, 'duration_days' => 10, 'booking_provider' => 'wetravel']);
         $a = \App\Models\Addon::create(['name' => 'Extra night', 'price_cents' => 6000, 'pricing_unit' => 'per_person', 'is_active' => true]);
         $b = \App\Models\Addon::create(['name' => 'Porter', 'price_cents' => 24000, 'pricing_unit' => 'per_booking', 'is_active' => true]);
 
-        Livewire::test(EditTrip::class, ['record' => $trip->id])->assertFormFieldHidden('addons')
+        // visible for every provider (and none), not only HBL
+        Livewire::test(EditTrip::class, ['record' => $trip->id])->assertFormFieldVisible('addons')
             ->fillForm(['booking_provider' => 'hbl'])->assertFormFieldVisible('addons')
-            ->fillForm(['addons' => [$a->id]])->call('save')->assertHasNoFormErrors();
+            ->fillForm(['booking_provider' => null])->assertFormFieldVisible('addons')
+            ->fillForm(['booking_provider' => 'hbl', 'addons' => [$a->id]])->call('save')->assertHasNoFormErrors();
         $this->assertSame([$a->id], $trip->fresh()->addons()->pluck('addons.id')->all());
 
         Livewire::test(EditTrip::class, ['record' => $trip->id])->fillForm(['addons' => [$a->id, $b->id]])->call('save')->assertHasNoFormErrors();
         $this->assertEqualsCanonicalizing([$a->id, $b->id], $trip->fresh()->addons()->pluck('addons.id')->all());
         $this->assertSame('Bookings', \App\Filament\Resources\Addons\AddonResource::getNavigationGroup());
+    }
+
+    public function test_custom_add_ons_are_written_on_the_trip_with_the_price_in_dollars(): void
+    {
+        $dest = \App\Models\Destination::where('slug', 'nepal')->first();
+        $trip = Trip::create(['title' => 'Custom Addon Trek', 'slug' => 'custom-addon-trek', 'destination_id' => $dest->id, 'duration_days' => 10, 'booking_provider' => 'hbl']);
+
+        Livewire::test(EditTrip::class, ['record' => $trip->id])
+            ->fillForm(['customAddons' => [['name' => 'Sherpa porter', 'price_cents' => 240.5, 'max_qty' => 2, 'is_active' => true, 'description' => 'Carries your bag.']]])
+            ->call('save')->assertHasNoFormErrors();
+
+        $a = $trip->fresh()->customAddons()->sole();
+        $this->assertSame([24050, 2, $trip->id], [$a->price_cents, $a->max_qty, $a->trip_id]);
+        $this->assertSame(0, \App\Models\Addon::shared()->count());   // not in the shared Add-ons section
     }
 
     public function test_the_booking_tab_links_to_the_trip_in_wetravel_when_it_has_a_wetravel_id(): void

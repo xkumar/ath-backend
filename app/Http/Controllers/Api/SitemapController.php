@@ -128,7 +128,7 @@ class SitemapController extends Controller
     public function page()
     {
         $link = fn (string $title, string $path) => ['title' => $title, 'url' => $path];
-        $trips = Trip::published()->orderBy('title')->get(['id', 'title', 'slug', 'destination_id', 'activity_id']);
+        $trips = Trip::published()->with('moreActivities:activities.id')->orderBy('title')->get(['id', 'title', 'slug', 'destination_id', 'activity_id']);
         $tripLink = fn ($t) => $link($t->title, '/trip/'.$t->slug.'/');
         $regions = Region::orderBy('sort')->orderBy('name')->get(['name', 'slug', 'destination_id']);
 
@@ -138,9 +138,9 @@ class SitemapController extends Controller
 
             return [
                 'name' => $d->name, 'url' => '/'.$d->slug.'/',
-                'activities' => $activities->map(fn ($a) => ['name' => $a->name, 'url' => '/'.$a->slug.'/', 'trips' => $own->where('activity_id', $a->id)->map($tripLink)->values()->all()])->values()->all(),
+                'activities' => $activities->map(fn ($a) => ['name' => $a->name, 'url' => '/'.$a->slug.'/', 'trips' => $own->filter(fn ($t) => in_array($a->id, $t->activityIds(), true))->map($tripLink)->values()->all()])->values()->all(),
                 'regions' => $regions->where('destination_id', $d->id)->map(fn ($r) => $link($r->name, '/'.$r->slug.'/'))->values()->all(),
-                'more_trips' => $own->reject(fn ($t) => $activities->contains('id', $t->activity_id))->map($tripLink)->values()->all(),   // trips that belong to no activity of the destination
+                'more_trips' => $own->reject(fn ($t) => $activities->pluck('id')->intersect($t->activityIds())->isNotEmpty())->map($tripLink)->values()->all(),   // trips that belong to no activity of the destination
             ];
         })->values();
 

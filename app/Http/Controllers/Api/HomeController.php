@@ -207,7 +207,7 @@ class HomeController extends Controller
                 'destination' => $a->destination->name,
                 'url' => '/'.$a->slug.'/',
                 'image' => $m ? ['url' => $m->url, 'alt' => $a->name] : null,
-                'trips' => Trip::published()->where('activity_id', $a->id)->count(),
+                'trips' => Trip::published()->inActivity($a->id)->count(),
             ];
         })->filter()->values();
 

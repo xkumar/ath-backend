@@ -20,6 +20,12 @@ class Addon extends Model
         ];
     }
 
+    /** The shared add-ons (Bookings > Add-ons), not the custom ones written on a single trip. */
+    public function scopeShared($q)
+    {
+        return $q->whereNull('addons.trip_id');
+    }
+
     public function trips(): BelongsToMany
     {
         return $this->belongsToMany(Trip::class, 'addon_trip', 'addon_id', 'trip_id');

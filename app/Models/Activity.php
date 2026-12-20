@@ -19,6 +19,12 @@ class Activity extends Model implements MenuLinkable
 
     protected $guarded = [];
 
+    /** The trips that have another activity as their main one but are also shown here. */
+    public function moreTrips(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Trip::class, 'activity_trip', 'activity_id', 'trip_id');
+    }
+
     protected static function booted(): void
     {
         // Keep the shared root-URL registry in step with this record's slug.

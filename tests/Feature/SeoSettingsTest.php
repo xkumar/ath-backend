@@ -25,10 +25,14 @@ class SeoSettingsTest extends TestCase
         $this->assertSame(['lat' => 27.7152, 'lng' => 85.3123], $seo['geo']);
 
         Setting::updateOrCreate(['key' => 'seo_legal_name'], ['value' => 'Ace the Himalaya Pvt. Ltd.']);
+        Setting::updateOrCreate(['key' => 'seo_registered_name'], ['value' => 'Ace the Himalaya Pvt. Ltd.']);
+        Setting::updateOrCreate(['key' => 'seo_map_link'], ['value' => 'https://maps.app.goo.gl/Et5BehHpgu1XPXBW9']);
         Setting::updateOrCreate(['key' => 'seo_faq_on'], ['value' => false]);
         Setting::updateOrCreate(['key' => 'seo_awards'], ['value' => ['Best of the Best 2026']]);   // a simple repeater saves plain texts
         $seo = $this->getJson('/api/site')->json('data.seo');
         $this->assertSame('Ace the Himalaya Pvt. Ltd.', $seo['legal_name']);
+        $this->assertSame('Ace the Himalaya Pvt. Ltd.', $seo['registered_name']);
+        $this->assertSame('https://maps.app.goo.gl/Et5BehHpgu1XPXBW9', $seo['map_link']);
         $this->assertFalse($seo['on']['faq']);
         $this->assertSame(['Best of the Best 2026'], $seo['awards']);
     }

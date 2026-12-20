@@ -64,7 +64,7 @@ class FindTripsTemplate extends PageTemplate
     {
         $cards = app(TripController::class);
         $trips = Trip::published()
-            ->with(['destination', 'activity', 'regions', 'cardImage', 'galleryMedia', 'priceTiers' => fn ($q) => $q->whereNull('departure_id')])
+            ->with(['destination', 'activity', 'moreActivities', 'regions', 'cardImage', 'galleryMedia', 'priceTiers' => fn ($q) => $q->whereNull('departure_id')])
             ->orderBy('sort')->orderBy('id')->get();
 
         // the filter uses the trip's level (1 easiest to 5 hardest); a trip that only has a name gets the level of that name in Settings > difficulty names
@@ -78,6 +78,7 @@ class FindTripsTemplate extends PageTemplate
             'trips' => $trips->map(fn (Trip $t) => $cards->card($t) + [
                 'destination' => $t->destination?->name,
                 'activity' => $t->activity?->name,
+                'activities' => collect([$t->activity?->name])->merge($t->moreActivities->pluck('name'))->filter()->unique()->values()->all(),   // the main activity first, then the others
                 'regions' => $t->regions->pluck('name')->values()->all(),
                 'difficulty' => self::difficulty($t, $names),
                 'months' => collect($t->best_months ?? [])->map(fn ($m) => (int) $m)->filter(fn ($m) => $m >= 1 && $m <= 12)->values()->all(),
