@@ -103,7 +103,10 @@ class AboutTemplate extends PageTemplate
             ])->columnSpanFull(),
 
             Section::make('Why travel with us')->collapsible()->collapsed()->schema([
-                Placeholder::make('why_note')->label('')->content('This section shows the "Why choose Ace" points and the link of the home page (Website > Homepage sections > Why Ace). Change them there; nothing is entered here.'),
+                Placeholder::make('why_note')->label('')->content('This section shows the "Why choose Ace" points and the link of the home page (Website > Homepage sections > Why Ace). Change them there. The video below is only for this page.'),
+                TextInput::make('sections.why_video_url')->label('Video (YouTube link)')->placeholder('https://www.youtube.com/watch?v=...')->url()
+                    ->helperText('Shown on the right of the points. Left empty, the points use the full width.'),
+                CuratorPicker::make('sections.why_media_id')->label('Video picture (optional)')->helperText('16:9 picture with the play button over it. Left empty, the YouTube picture is used.'),
             ])->columnSpanFull(),
 
             Section::make('Responsible travel')->columns(2)->collapsible()->collapsed()->schema([
@@ -159,7 +162,7 @@ class AboutTemplate extends PageTemplate
     {
         $s = (array) ($page->sections ?? []);
         $one = fn ($id) => is_array($id) ? ($id[0] ?? 0) : ($id ?: 0);
-        $ids = array_filter(array_map($one, [$s['hero_media_id'] ?? 0, $s['story_media_id'] ?? 0, $s['give_media_id'] ?? 0, $s['people_media_id'] ?? 0, ]));
+        $ids = array_filter(array_map($one, [$s['hero_media_id'] ?? 0, $s['story_media_id'] ?? 0, $s['give_media_id'] ?? 0, $s['people_media_id'] ?? 0, $s['why_media_id'] ?? 0, ]));
         $awardIds = collect($s['award_photos'] ?? [])->map(fn ($a) => $one($a['photo'] ?? 0))->filter()->all();
         $media = Media::whereIn('id', array_merge($ids, $awardIds))->get()->keyBy('id');
         $img = function ($id) use ($media, $one) {
@@ -167,7 +170,9 @@ class AboutTemplate extends PageTemplate
 
             return $m ? ['url' => $m->url, 'alt' => $m->alt ?: '', 'width' => $m->width, 'height' => $m->height] : null;
         };
-        $code = preg_match('~(?:v=|youtu\.be/|embed/)([\w-]{6,})~', (string) ($s['video_url'] ?? ''), $m) ? $m[1] : null;
+        $youtube = fn ($url) => preg_match('~(?:v=|youtu\.be/|embed/)([\w-]{6,})~', (string) $url, $m) ? $m[1] : null;
+        $code = $youtube($s['video_url'] ?? '');
+        $whyCode = $youtube($s['why_video_url'] ?? '');
 
         $featured = \App\Models\Review::where('is_featured', true)->exists();
         $reviews = \App\Models\Review::when($featured, fn ($q) => $q->where('is_featured', true))->orderByRaw('reviews.reviewed_at is null')->orderByDesc('reviews.reviewed_at')->orderByDesc('reviews.id')
@@ -181,11 +186,12 @@ class AboutTemplate extends PageTemplate
             'give_image' => $img($s['give_media_id'] ?? null),
             'people_image' => $img($s['people_media_id'] ?? null),
             // the same points as the "Why choose Ace" section of the home page
-            'why' => (function () {
+            'why' => (function () use ($whyCode, $s, $img) {
                 $d = \App\Models\HomepageSection::where('type', 'why_ace')->where('is_active', true)->value('data') ?: [];
                 $points = collect($d['points'] ?? [])->filter(fn ($p) => filled($p['title'] ?? null))->map(fn ($p) => ['title' => $p['title'], 'text' => $p['text'] ?? '', 'icon' => $p['icon'] ?? null])->values()->all();
 
                 return $points ? ['eyebrow' => $d['eyebrow'] ?? 'Why Ace?', 'heading' => $d['heading'] ?? 'Why choose Ace the Himalaya', 'intro' => $d['intro'] ?? null, 'points' => $points,
+                    'video' => $whyCode ? ['code' => $whyCode, 'thumb' => $img($s['why_media_id'] ?? null)] : null,
                     'link_label' => ($d['link_label'] ?? null) ?: null, 'link_url' => ($d['link_url'] ?? null) ?: null] : null;
             })(),
             'award_images' => collect($s['award_photos'] ?? [])->map(fn ($a) => ['image' => $img($a['photo'] ?? null)])->filter(fn ($a) => $a['image'])->values()->all(),
