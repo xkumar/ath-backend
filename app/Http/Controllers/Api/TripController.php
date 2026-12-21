@@ -79,7 +79,7 @@ class TripController extends Controller
         $data = [
             'slug' => $trip->slug,
             'title' => $trip->title,
-            'display_title' => $trip->title.' - '.$trip->duration_days.' Days',
+            'display_title' => $trip->title.' - '.$trip->duration_days.($trip->duration_days === 1 ? ' Day' : ' Days'),
             'lead' => $trip->summary,
             'travelers_choice' => $trip->is_travelers_choice,
             'destination' => ['name' => $trip->destination->name, 'slug' => $trip->destination->slug],
@@ -430,7 +430,7 @@ class TripController extends Controller
             'Content-Type' => 'application/pdf',
             // the same file for everyone: browsers and a CDN in front of the site may keep it as long as our own copy
             'Cache-Control' => 'public, max-age='.\App\Support\TripPdf::TTL_SECONDS,
-            'Content-Disposition' => 'attachment; filename="'.self::fileName($trip->title).'-'.$trip->duration_days.'-Days.pdf"',
+            'Content-Disposition' => 'attachment; filename="'.self::fileName($trip->title).'-'.$trip->duration_days.($trip->duration_days === 1 ? '-Day' : '-Days').'.pdf"',
         ]);
     }
 

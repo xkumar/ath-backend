@@ -24,7 +24,7 @@ class TripsTable
                 \App\Filament\Support\Trash::stateColumn(),
                 TextColumn::make('destination.name')->sortable(),
                 TextColumn::make('activity.name')->toggleable(),
-                TextColumn::make('duration_days')->suffix(' days')->sortable(),
+                TextColumn::make('duration_days')->formatStateUsing(fn ($state) => $state.($state == 1 ? ' day' : ' days'))->sortable(),
                 TextColumn::make('difficulty_name')->label('Difficulty')->toggleable(),
                 TextColumn::make('booking_provider')->badge()->formatStateUsing(fn ($state) => Options::PROVIDER[$state] ?? $state),
                 TextColumn::make('departures_count')->counts('departures')->label('Departures')->sortable(),

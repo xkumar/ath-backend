@@ -343,7 +343,7 @@ class TripPdf
         $f = $t['facts'];
         $rows = [
             ['Country', $f['country'] ?? null],
-            ['Duration', ($f['duration_days'] ?? null) ? $f['duration_days'].' days' : null],
+            ['Duration', ($f['duration_days'] ?? null) ? $f['duration_days'].((int) $f['duration_days'] === 1 ? ' day' : ' days') : null],
             ['Difficulty', $f['difficulty']['name'] ?? null],
             ['Activity', $f['activity'] ?? null],
             ['Max altitude', ($f['max_altitude_m'] ?? null) ? number_format($f['max_altitude_m']).' m / '.number_format($f['max_altitude_ft']).' ft' : null],

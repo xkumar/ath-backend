@@ -44,6 +44,6 @@ class MenuController extends Controller
         }
         $item = \Datlechin\FilamentMenuBuilder\Models\MenuItem::with('linkable')->find($n->id);
 
-        return $item?->linkable instanceof \App\Models\Trip ? $item->linkable->duration_days.' Days' : null;
+        return $item?->linkable instanceof \App\Models\Trip ? $item->linkable->duration_days.($item->linkable->duration_days === 1 ? ' Day' : ' Days') : null;
     }
 }
