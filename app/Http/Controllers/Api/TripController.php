@@ -102,6 +102,7 @@ class TripController extends Controller
             ],
             'highlights' => ['title' => $trip->highlights_title, 'html' => $trip->highlights],
             'overview_title' => $trip->overview_title,
+            'related_title' => $trip->related_title,
             'overview' => $trip->overview,
             'gallery' => $trip->galleryMedia->map(fn ($m) => $this->image($m))->values(),
             'card_image' => $trip->cardImage?->url,   // the picture of the trip card (the booking form uses it when the trip has no gallery)

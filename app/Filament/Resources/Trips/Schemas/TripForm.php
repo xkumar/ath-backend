@@ -426,6 +426,8 @@ class TripForm
         return Tab::make('Extras')->icon('heroicon-o-link')->key('extras-tab')->schema([
             Toggle::make('show_pdf')->label('Show Download PDF')->default(true)->columnSpanFull()
                 ->helperText('The "Download PDF" button under the price card. Turn it off to hide the button; the PDF itself is then no longer available either.'),
+            TextInput::make('related_title')->label('Section title')->placeholder('Other Similar Trips')->maxLength(120)->columnSpanFull()
+                ->helperText('The title above the row of trips. Leave empty to use "Other Similar Trips".'),
             Select::make('relatedTripIds')->label('Trips shown in "Other Similar Trips"')->multiple()->searchable()->preload()->maxItems(12)->visible(fn ($record) => (bool) $record?->exists)
                 ->options(fn ($record) => \App\Models\Trip::when($record, fn ($q) => $q->whereKeyNot($record->getKey()))->orderBy('title')->get()
                     ->mapWithKeys(fn ($t) => [$t->id => $t->title.($t->status === 'published' ? '' : ' (draft)')])->all())
