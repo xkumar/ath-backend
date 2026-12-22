@@ -320,7 +320,7 @@ class HomeController extends Controller
     /** "They Aced It!": the newest video reviews, with the first trip each one is about. */
     private function videoReviews(array $d): array
     {
-        $items = VideoReview::with(['thumbnailMedia', 'trips:id,title'])->orderBy('sort')->orderBy('id')->limit(max(1, (int) ($d['count'] ?? 20)))->get()
+        $items = VideoReview::with(['thumbnailMedia', 'trips:id,title'])->orderByDesc('created_at')->orderBy('sort')->orderByDesc('id')->limit(max(1, (int) ($d['count'] ?? 20)))->get()
             ->map(fn ($v) => [
                 'title' => $v->title,
                 'trip' => $v->trips->first()?->title,

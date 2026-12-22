@@ -54,7 +54,7 @@ class VideoReviewsTemplate extends PageTemplate
 
     public static function data(Page $page): array
     {
-        $items = VideoReview::with(['thumbnailMedia', 'trips:id,title'])->orderBy('sort')->orderBy('id')->get()
+        $items = VideoReview::with(['thumbnailMedia', 'trips:id,title'])->orderByDesc('created_at')->orderBy('sort')->orderByDesc('id')->get()
             ->map(fn ($v) => [
                 'title' => $v->title,
                 'trips' => $v->trips->pluck('title')->values()->all(),
