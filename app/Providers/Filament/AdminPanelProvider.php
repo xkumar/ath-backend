@@ -44,6 +44,8 @@ class AdminPanelProvider extends PanelProvider
             // an image chosen from the media library gets its caption typed after it in the text editor (see the view)
             ->renderHook(\Filament\View\PanelsRenderHook::BODY_END, fn () => view('filament.editor-image-caption'))
             ->login()
+            // the user menu (top right) gets "Profile": name, email and a new password for the person who is signed in
+            ->profile()
             ->brandName('Ace the Himalaya')
             ->colors([
                 'primary' => Color::Amber,
