@@ -65,7 +65,7 @@ class RegionResource extends Resource
                 TextInput::make('content_heading')->label('Main heading')->placeholder('Everest Region Treks: what to know'),
                 Repeater::make('content')->label('Blocks')->defaultItems(0)->addActionLabel('Add a block')->reorderable()->collapsible()->collapsed()
                     ->itemLabel(fn (array $state) => $state['title'] ?? null)
-                    ->schema([TextInput::make('title')->required()->maxLength(120), Textarea::make('text')->required()->rows(4)->maxLength(1200)]),
+                    ->schema([TextInput::make('title')->required()->maxLength(120), RichEditor::make('text')->required()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')]),
             ]),
             Section::make('FAQs')->columnSpanFull()->collapsible()->collapsed()->schema([
                 Repeater::make('faqs')->hiddenLabel()->defaultItems(0)->addActionLabel('Add a question')->reorderable()->collapsible()->collapsed()->maxItems(20)
