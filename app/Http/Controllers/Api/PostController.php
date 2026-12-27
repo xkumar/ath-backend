@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Support\InlineText;
 use App\Support\PostBody;
 use Illuminate\Support\Str;
 
@@ -44,7 +45,7 @@ class PostController extends Controller
             'read_minutes' => $body['minutes'],
             'body' => $body['html'],
             'toc' => $body['toc'],
-            'faqs' => collect((array) $post->faqs)->filter(fn ($f) => ! empty($f['question']) && ! empty($f['answer']))->map(fn ($f) => ['question' => $f['question'], 'answer' => $f['answer']])->values()->all(),
+            'faqs' => collect((array) $post->faqs)->filter(fn ($f) => ! empty($f['question']) && ! empty($f['answer']))->map(fn ($f) => ['question' => $f['question'], 'answer' => InlineText::paragraphs($f['answer'])])->values()->all(),
             'author' => $author ? [
                 'name' => $author->name, 'photo' => $author->photoMedia?->url,
                 'bio' => $author->bio ?: null,

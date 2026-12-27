@@ -52,7 +52,7 @@ class PostForm
             Repeater::make('faqs')->label('FAQs (optional)')->columnSpanFull()->defaultItems(0)->addActionLabel('Add a question')->reorderable()->collapsible()->maxItems(15)
                 ->itemLabel(fn (array $state) => $state['question'] ?? null)
                 ->helperText('Shown as questions and answers at the end of the post, and sent to search engines as FAQ markup. Keep them short and genuinely useful.')
-                ->schema([TextInput::make('question')->required()->maxLength(200), Textarea::make('answer')->required()->rows(3)->maxLength(2000)]),
+                ->schema([TextInput::make('question')->required()->maxLength(200), RichEditor::make('answer')->required()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')]),
 
             Select::make('status')->options(['draft'=>'Draft','published'=>'Published'])->required()->default('draft'),
             DateTimePicker::make('published_at')->native(false),
