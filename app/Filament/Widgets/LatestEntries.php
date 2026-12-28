@@ -14,12 +14,12 @@ class LatestEntries extends TableWidget
 
     protected int|string|array $columnSpan = 'full';
 
-    protected static ?string $heading = 'Latest entries';
+    protected static ?string $heading = 'Latest entries';   // newsletter sign-ups are left out: they are not enquiries
 
     public function table(Table $table): Table
     {
         return $table
-            ->query(FormSubmission::query()->where('is_spam', false)->with(['form', 'trip'])->latest())
+            ->query(FormSubmission::query()->where('is_spam', false)->whereDoesntHave('form', fn ($f) => $f->where('slug', 'newsletter'))->with(['form', 'trip'])->latest())
             ->paginated(false)->defaultPaginationPageOption(8)
             ->modifyQueryUsing(fn ($query) => $query->limit(8))
             ->recordUrl(fn ($record) => FormSubmissionResource::getUrl('view', ['record' => $record]))
