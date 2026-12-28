@@ -45,6 +45,7 @@ class PostController extends Controller
             'read_minutes' => $body['minutes'],
             'body' => $body['html'],
             'toc' => $body['toc'],
+            'faqs_title' => $post->faqs_title ?: null,
             'faqs' => collect((array) $post->faqs)->filter(fn ($f) => ! empty($f['question']) && ! empty($f['answer']))->map(fn ($f) => ['question' => $f['question'], 'answer' => InlineText::paragraphs($f['answer'])])->values()->all(),
             'author' => $author ? [
                 'name' => $author->name, 'photo' => $author->photoMedia?->url,

@@ -49,13 +49,15 @@ class PostForm
                 ])
                 ->helperText('Use Heading 2 for the sections of the article (they become the table of contents) and Heading 3 for the parts inside them. The photo button opens the media library.'),
             Select::make('trips')->relationship('trips','title')->multiple()->preload()->label('Linked trips')->columnSpanFull(),
+            TextInput::make('faqs_title')->label('FAQs section title')->maxLength(160)->placeholder('Frequently asked questions')->helperText('The heading above the questions. Leave empty to show "Frequently asked questions".')->columnSpanFull(),
             Repeater::make('faqs')->label('FAQs (optional)')->columnSpanFull()->defaultItems(0)->addActionLabel('Add a question')->reorderable()->collapsible()->maxItems(15)
                 ->itemLabel(fn (array $state) => $state['question'] ?? null)
                 ->helperText('Shown as questions and answers at the end of the post, and sent to search engines as FAQ markup. Keep them short and genuinely useful.')
                 ->schema([TextInput::make('question')->required()->maxLength(200), RichEditor::make('answer')->required()->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']])->minHeight('7rem')]),
 
-            Select::make('status')->options(['draft'=>'Draft','published'=>'Published'])->required()->default('draft'),
-            DateTimePicker::make('published_at')->native(false),
+            Select::make('status')->options(['draft'=>'Draft','published'=>'Published'])->required()->default('draft')->live()
+                ->afterStateUpdated(fn ($state, $get, $set) => $state === 'published' && blank($get('published_at')) ? $set('published_at', now()->toDateTimeString()) : null),   // publishing fills in the moment of publishing
+            DateTimePicker::make('published_at')->native(false)->helperText('Filled in with the time of publishing when the status becomes Published. Set a later time to schedule the post.'),
             \App\Filament\Support\Seo::title('seo.title'),
             \App\Filament\Support\Seo::description('seo.description', 2)
         ]);

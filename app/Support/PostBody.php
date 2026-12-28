@@ -95,10 +95,11 @@ class PostBody
             $link->setAttribute('rel', 'noopener');
             $link->setAttribute('aria-label', 'Play the video');
             $img = $doc->createElement('img');
-            $img->setAttribute('src', 'https://i.ytimg.com/vi/'.$id.'/hqdefault.jpg');   // 4:3 with black bars: the box is 16:9 and crops them
+            // the sharp 1280x720 picture; videos that have none (older, low-resolution ones) get the 480x360 one, which the page swaps in (PostVideos)
+            $img->setAttribute('src', 'https://i.ytimg.com/vi/'.$id.'/maxresdefault.jpg');
             $img->setAttribute('alt', '');
-            $img->setAttribute('width', '480');
-            $img->setAttribute('height', '360');
+            $img->setAttribute('width', '1280');
+            $img->setAttribute('height', '720');
             $img->setAttribute('loading', 'lazy');
             $img->setAttribute('decoding', 'async');
             $play = $doc->createElement('span');

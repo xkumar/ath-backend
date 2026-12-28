@@ -17,6 +17,16 @@ class Post extends Model implements MenuLinkable
 
     use SoftDeletes;
 
+    protected static function booted(): void
+    {
+        // a post that is published without a date gets the moment it was published
+        static::saving(function (Post $post) {
+            if ($post->status === 'published' && blank($post->published_at)) {
+                $post->published_at = now();
+            }
+        });
+    }
+
     protected $guarded = [];
 
     protected function casts(): array
