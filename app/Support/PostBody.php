@@ -71,7 +71,47 @@ class PostBody
     }
 
     /** @return array{html:string,toc:list<array{id:string,title:string}>,minutes:int} */
-    public static function prepare(?string $html): array
+    /**
+     * A paragraph that holds nothing but a YouTube link (what the importer leaves of an embedded video: "Watch the video on YouTube", and what an
+     * author pastes on a line of its own) becomes a video: the picture of the video with a play button, 16:9 and as wide as the text. The website
+     * swaps it for the player when it is clicked (src/components/blog/PostClient.tsx), so nothing of YouTube loads before that, and without
+     * scripting it is still a link to the video. The editor cannot keep an <iframe>, so the stored text stays a plain link.
+     */
+    private static function youtubePlayers(\DOMDocument $doc, \DOMXPath $xp, \DOMNode $root): void
+    {
+        foreach (iterator_to_array($xp->query('.//p[count(*)=1 and a and not(text()[normalize-space()])]', $root)) as $p) {
+            $a = $xp->query('./a', $p)->item(0);
+            if (! $a || ! preg_match('~^https?://(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#]*&)?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})(?![\w-])~i', trim($a->getAttribute('href')), $m)) {
+                continue;
+            }
+            $id = $m[1];
+            $box = $doc->createElement('div');
+            $box->setAttribute('class', 'bs-yt');
+            $box->setAttribute('data-yt', $id);
+            $link = $doc->createElement('a');
+            $link->setAttribute('class', 'bs-yt-a');
+            $link->setAttribute('href', 'https://www.youtube.com/watch?v='.$id);
+            $link->setAttribute('target', '_blank');
+            $link->setAttribute('rel', 'noopener');
+            $link->setAttribute('aria-label', 'Play the video');
+            $img = $doc->createElement('img');
+            $img->setAttribute('src', 'https://i.ytimg.com/vi/'.$id.'/hqdefault.jpg');   // 4:3 with black bars: the box is 16:9 and crops them
+            $img->setAttribute('alt', '');
+            $img->setAttribute('width', '480');
+            $img->setAttribute('height', '360');
+            $img->setAttribute('loading', 'lazy');
+            $img->setAttribute('decoding', 'async');
+            $play = $doc->createElement('span');
+            $play->setAttribute('class', 'bs-yt-play');
+            $play->setAttribute('aria-hidden', 'true');
+            $link->appendChild($img);
+            $link->appendChild($play);
+            $box->appendChild($link);
+            $p->parentNode->replaceChild($box, $p);
+        }
+    }
+
+    public static function prepare(?string $html, bool $videos = false): array
     {
         $html = trim((string) $html);
         $minutes = max(1, (int) ceil(str_word_count(strip_tags($html)) / 200));
@@ -102,6 +142,9 @@ class PostBody
             $used[$id] = true;
             $h->setAttribute('id', $id);
             $toc[] = ['id' => $id, 'title' => $title];
+        }
+        if ($videos) {
+            self::youtubePlayers($doc, $xp, $root);
         }
         foreach ($xp->query('.//table[not(.//th) and not(.//thead)]', $root) as $t) {   // a table whose first row is only bold cells gets a real header row
             $first = $xp->query('.//tr[1]', $t)->item(0);

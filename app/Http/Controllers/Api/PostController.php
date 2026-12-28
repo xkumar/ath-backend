@@ -24,7 +24,7 @@ class PostController extends Controller
     public function show(string $slug)
     {
         $post = $this->live()->with(['category', 'categories', 'author.photoMedia', 'featuredMedia', 'trips'])->where('slug', $slug)->firstOrFail();
-        $body = PostBody::prepare($post->body);
+        $body = PostBody::prepare($post->body, true);
         $trips = app(TripController::class);
 
         $author = $post->author;
