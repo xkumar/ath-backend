@@ -16,7 +16,18 @@ class SiteController extends Controller
         $get = fn (string $k, $d = null) => $s[$k] ?? $d;
         $countries = collect(json_decode(file_get_contents(database_path('data/countries.json')), true))->mapWithKeys(fn ($c) => [$c[0] => $c[1]]);
         $dial = collect(json_decode(file_get_contents(database_path('data/countries.json')), true))->mapWithKeys(fn ($c) => [$c[0] => $c[2]]);
-        $media = fn ($id, $alt = null) => ($m = Media::find(is_array($id) ? ($id[0] ?? null) : $id)) ? ['url' => $m->url, 'alt' => $alt ?: ($m->alt ?? ''), 'width' => $m->width, 'height' => $m->height] : null;
+        $media = function ($id, $alt = null) {
+            $m = Media::find(is_array($id) ? ($id[0] ?? null) : $id);
+            if (! $m) {
+                return null;
+            }
+            [$w, $h] = [$m->width, $m->height];
+            if ((! $w || ! $h) && strtolower(pathinfo((string) $m->path, PATHINFO_EXTENSION)) === 'svg') {
+                [$w, $h] = self::svgSize($m) ?? [$w, $h];   // an SVG has no pixel size in the library: it is read from the file, so the page can keep room for the picture
+            }
+
+            return ['url' => $m->url, 'alt' => $alt ?: ($m->alt ?? ''), 'width' => $w, 'height' => $h];
+        };
         $digits = fn (?string $n) => preg_replace('/\D+/', '', (string) $n);
 
         $week = \App\Support\OfficeHours::week($get('office_hours_week'));
@@ -71,5 +82,25 @@ class SiteController extends Controller
             ],
             'co2' => ['show' => (bool) $get('co2_show', false), 'logo' => $media($get('co2_logo'), 'Websites supporting climate projects'), 'url' => $get('co2_url')],
         ]]);
+    }
+
+    /** The size of an SVG from its width and height, or else its viewBox; null when it cannot be read. */
+    private static function svgSize(Media $m): ?array
+    {
+        try {
+            $head = substr((string) \Illuminate\Support\Facades\Storage::disk($m->disk ?: 'public')->get($m->path), 0, 4096);
+        } catch (\Throwable) {
+            return null;
+        }
+        if (! preg_match('~<svg\b[^>]*>~is', $head, $tag)) {
+            return null;
+        }
+        $num = fn (string $a) => preg_match('~\s'.$a.'\s*=\s*["\']\s*([\d.]+)(?:px)?\s*["\']~i', $tag[0], $x) ? (float) $x[1] : null;
+        [$w, $h] = [$num('width'), $num('height')];
+        if ((! $w || ! $h) && preg_match('~viewBox\s*=\s*["\']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)~i', $tag[0], $v)) {
+            [$w, $h] = [(float) $v[1], (float) $v[2]];
+        }
+
+        return $w && $h ? [(int) round($w), (int) round($h)] : null;
     }
 }
